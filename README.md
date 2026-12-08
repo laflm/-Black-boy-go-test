@@ -1,23 +1,33 @@
-# Black Boy Go! — iPhone Home Screen Web App
+# Black Boy Go!
 
-This package prepares the supplied HTML5 game as a Progressive Web App (PWA). It is not an App Store binary. Host these files on an HTTPS website before installing from iPhone Safari.
+2D beat'em-up (canvas, vanilla JavaScript ES modules, no build step) — part of the GENESIS ARCADE bundle.
 
-## Included
-- `index.html` — original game with PWA metadata and improved touch pointer handling
-- `manifest.webmanifest` — standalone display, portrait preference and app icons
-- `service-worker.js` — offline caching after the first successful load
-- `icons/` — Home Screen icons
+## Run
+```bash
+python3 -m http.server 8000      # then open http://localhost:8000
+```
+ES modules need a web server (GitHub Pages works as is); double-clicking `index.html` does not.
 
-## Publish
-Upload the **contents** of this folder to an HTTPS static host, keeping the directory structure.
+## Folder layout
+```
+index.html               page shell (canvas + menu layers), loads src/main.js
+styles/main.css          layout, menus, touch controls (colors/fonts = CSS variables from src/config/identity.js)
+src/main.js              entry point
+src/config/              ALL settings: identity, controls, gameplay, save, audio, network, hud, screen, asset contract
+src/data/                content tables: items, sets, recipes, enemies, levels, hints, skill tree
+src/core/                state, canvas, loop, screen fit, utils
+src/render/              hand-drawn renderer, skins, effects, title, boss intro
+src/entities/  src/enemies/  src/abilities/  src/combat/  src/items/  src/levels/
+src/buildings/  src/mechanics/  src/audio/  src/input/  src/ui/  src/save/  src/multiplayer/  src/pwa/
+sprites/                 optional sprite pack (pack.json + PNGs), falls back to drawn art
+tests/                   bot-test.js (Node), browser-test.js (Playwright), lib/bundle.js
+tools/export-sprites.js  regenerates sprites/ from the drawn art
+service-worker.js, manifest.webmanifest, icons/   PWA (offline + install)
+GUIDE_MODIFICATIONS.md   how to change anything, with examples
+DEPLOY.md                hosting notes
+```
 
-## Install on iPhone
-1. Open the hosted HTTPS URL in Safari.
-2. Tap Share, then **Add to Home Screen**.
-3. If shown, enable **Open as Web App**, then tap Add.
-
-## Notes
-- HTTPS is required for service-worker caching (except local development).
-- The existing `localStorage` save key `bbg` is retained where used by the game. Save data stays associated with the same website origin; keep the same domain and URL.
-- Portrait is declared as a preference; iOS may not strictly lock orientation for every Home Screen web app.
-- The game is cached for offline launches after the first successful online load. Removing the web app or clearing website data can erase local save data.
+## Tests
+```bash
+node tests/bot-test.js && TOUCH=1 node tests/bot-test.js && node tests/browser-test.js
+```

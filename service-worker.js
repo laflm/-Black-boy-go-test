@@ -1,104 +1,17 @@
-
-const CACHE_NAME = 'black-boy-go-v4';
-
-const APP_FILES = [
-  './',
-  './index.html',
-  './manifest.webmanifest'
-];
-
-// Install the new service worker and cache the app files.
-self.addEventListener('install', event => {
-  event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
-  );
-});
-
-// Activate the new worker and remove older game caches.
-self.addEventListener('activate', event => {
-  event.waitUntil(
-    (async () => {
-      const keys = await caches.keys();
-
-      await Promise.all(
-        keys
-          .filter(key =>
-            key.startsWith('black-boy-go-') &&
-            key !== CACHE_NAME
-          )
-          .map(key => caches.delete(key))
-      );
-
-      await self.clients.claim();
-    })()
-  );
-});
-
-// Activate the update only when the page requests it.
-self.addEventListener('message', event => {
-  if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting();
-  }
-});
-
-// Network-first strategy: prefer the latest version online,
-// but use cached files when the network is unavailable.
-self.addEventListener('fetch', event => {
-  const request = event.request;
-
-  if (request.method !== 'GET') return;
-
-  const url = new URL(request.url);
-
-  if (url.origin !== self.location.origin) return;
-
-  // Always check the network first for page navigations.
-  if (request.mode === 'navigate') {
-    event.respondWith(
-      fetch(request, { cache: 'no-store' })
-        .then(response => {
-          if (response && response.ok) {
-            const copy = response.clone();
-
-            caches.open(CACHE_NAME)
-              .then(cache => cache.put('./index.html', copy))
-              .catch(() => {});
-          }
-
-          return response;
-        })
-        .catch(async () => {
-          return (
-            await caches.match(request) ||
-            await caches.match('./index.html') ||
-            Response.error()
-          );
-        })
-    );
-
-    return;
-  }
-
-  // For other same-origin files, try the network first.
-  event.respondWith(
-    fetch(request)
-      .then(response => {
-        if (response && response.ok) {
-          const copy = response.clone();
-
-          caches.open(CACHE_NAME)
-            .then(cache => cache.put(request, copy))
-            .catch(() => {});
-        }
-
-        return response;
-      })
-      .catch(async () => {
-        return (
-          await caches.match(request) ||
-          Response.error()
-        );
-      })
-  );
-});
+// Black Boy Go! service worker: offline play + update prompt (index.html asks "Reload now?" and sends SKIP_WAITING).
+// RELEASE CHECKLIST: change VERSION every time you upload new code (src/, styles/) or sprites, so players get the update prompt.
+const VERSION='bbg-v2';
+const CORE=['./','./index.html','./manifest.webmanifest','./styles/main.css','./icons/icon-192.png','./icons/icon-512.png','./sprites/pack.json',
+ './src/abilities/abilities.js','./src/audio/music.js','./src/audio/sfx.js','./src/audio/synth.js','./src/buildings/arcade.js','./src/buildings/blacksmith.js','./src/buildings/building.js','./src/buildings/chest.js','./src/buildings/church.js','./src/buildings/gate.js','./src/buildings/portal.js','./src/buildings/shop.js','./src/combat/hits.js','./src/config/asset-contract.js','./src/config/audio.js','./src/config/controls.js','./src/config/gameplay.js','./src/config/hud.js','./src/config/identity.js','./src/config/network.js','./src/config/save.js','./src/config/screen.js','./src/core/apply-identity.js','./src/core/canvas.js','./src/core/loop.js','./src/core/screen-fit.js','./src/core/state.js','./src/core/utils.js','./src/data/enemies.js','./src/data/hints.js','./src/data/items.js','./src/data/levels.js','./src/data/recipes.js','./src/data/sets.js','./src/data/skill-tree.js','./src/enemies/patterns.js','./src/enemies/telegraph.js','./src/entities/enemy.js','./src/entities/entity.js','./src/entities/player.js','./src/game/loot.js','./src/game/scenes.js','./src/game/stage-flow.js','./src/game/update.js','./src/input/keyboard.js','./src/input/touch.js','./src/items/forge.js','./src/items/item-stats.js','./src/items/sets.js','./src/levels/stage-types.js','./src/main.js','./src/mechanics/mechanics.js','./src/multiplayer/mp-render.js','./src/multiplayer/multiplayer.js','./src/multiplayer/peer-room.js','./src/multiplayer/revive.js','./src/pwa/register-sw.js','./src/render/body-deco.js','./src/render/boss-intro.js','./src/render/draw-entity.js','./src/render/ink.js','./src/render/paper.js','./src/render/skins.js','./src/render/title-screen.js','./src/render/vfx.js','./src/render/world.js','./src/save/save.js','./src/sprites/sprite-loader.js','./src/ui/actions.js','./src/ui/arcade-menu.js','./src/ui/dialogs.js','./src/ui/forge-menu.js','./src/ui/hud.js','./src/ui/inline-handlers.js','./src/ui/item-format.js','./src/ui/menu.js','./src/ui/messages.js','./src/ui/party-menu.js','./src/ui/rules-popup.js','./src/ui/shop-menu.js','./src/ui/skill-menus.js','./src/ui/title-menu.js']; // every ES module (regenerate this list when you add or rename a file in src/)
+self.addEventListener('install',e=>e.waitUntil((async()=>{
+  const c=await caches.open(VERSION);await c.addAll(CORE);
+  try{const j=await (await fetch('./sprites/pack.json',{cache:'no-store'})).json();   // pre-cache every sprite listed in pack.json
+    const files=[...Object.values(j.sheets||{}),...Object.values(j.sprites||{})].map(f=>'./sprites/'+f);
+    await Promise.all(files.map(f=>c.add(f).catch(()=>{})));}catch(_){}
+})()));
+self.addEventListener('message',e=>{if(e.data&&e.data.type==='SKIP_WAITING')self.skipWaiting()});
+self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k!==VERSION)await caches.delete(k);await self.clients.claim()})()));
+self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;
+  e.respondWith((async()=>{const c=await caches.open(VERSION),hit=await c.match(r,{ignoreSearch:true});
+    const net=fetch(r).then(res=>{if(res&&(res.ok||res.type==='opaque'))c.put(r,res.clone());return res}).catch(()=>null);   // stale-while-revalidate (also for the PeerJS script and fonts)
+    return hit||(await net)||(r.mode==='navigate'?await c.match('./index.html'):Response.error())})())});
