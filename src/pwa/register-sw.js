@@ -1,6 +1,7 @@
 // src/pwa/register-sw.js — registers the service worker and offers to reload when a new version is ready.
 // It never clears localStorage, so saves are kept.
 import { IDENTITY } from '../config/identity.js';
+import { tr } from '../i18n/i18n.js';
 
 if('serviceWorker' in navigator){
  let acceptedUpdate=false,reloadingForUpdate=false;
@@ -8,7 +9,7 @@ if('serviceWorker' in navigator){
  async function checkForGameUpdate(registration){
   try{await registration.update()}catch(_){}
   const waitingWorker=registration.waiting;
-  if(waitingWorker&&!acceptedUpdate&&window.confirm('A new version of '+IDENTITY.title+' is ready. Reload now? Your saved game will be kept.')){acceptedUpdate=true;waitingWorker.postMessage({type:'SKIP_WAITING'})}
+  if(waitingWorker&&!acceptedUpdate&&window.confirm(tr('pwa.update',{title:IDENTITY.title}))){acceptedUpdate=true;waitingWorker.postMessage({type:'SKIP_WAITING'})}
  }
  window.addEventListener('load',async()=>{
   try{

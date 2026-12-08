@@ -2,6 +2,7 @@
 // 1) evaluate every feature module in the original order
 // (this keeps start-up side effects in the same sequence as the single-file version)
 import './core/utils.js';
+import './i18n/i18n.js';
 import './config/identity.js';
 import './config/screen.js';
 import './config/gameplay.js';
@@ -62,6 +63,7 @@ import './core/screen-fit.js';
 import './ui/messages.js';
 import './game/loot.js';
 import './save/save.js';
+import './save/sanitize.js';
 import './game/scenes.js';
 import './game/update.js';
 import './render/world.js';
@@ -83,6 +85,8 @@ import './input/action-state.js';
 import './input/bindings.js';
 import './input/gamepad.js';
 import './ui/controls-menu.js';
+import './ui/language-menu.js';
+import './i18n/bind-data.js';
 // 2) names used by the boot code below
 import { autoPack } from './sprites/sprite-loader.js';
 import { fitScreen } from './core/screen-fit.js';

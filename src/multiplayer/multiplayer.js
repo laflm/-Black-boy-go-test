@@ -13,20 +13,21 @@ import { fx, say } from '../ui/messages.js';
 import { goStage } from '../game/scenes.js';
 import { closeUI } from '../ui/dialogs.js';
 import { openShop } from '../ui/shop-menu.js';
+import { tr } from '../i18n/i18n.js';
 
 export const MP={on:0,room:null,code:'',na:0,menu:0,fr:0,sf:0,rt:undefined};
 export const mpName=()=>P.nick||'Hero';
-export async function mpRoom(create,code){if(!window.Peer){try{const r=window.claude&&await claude.use('room');if(r)return r}catch(e){}MP.na=1;return null}try{const id='bbg-'+code;const peer=create?new Peer(id):new Peer();await new Promise((resolve,reject)=>{peer.once('open',resolve);peer.once('error',reject)});return {peer,join:async()=>{const room=new BBGPeerRoom(peer,code,!!create);if(!create){const conn=peer.connect(id,{reliable:true});await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error('Party not found or connection timed out')),10000);conn.once('open',()=>{clearTimeout(timer);room.peerConns.set(id,conn);conn.on('data',msg=>room._receive(id,msg));conn.on('close',()=>{room.peerConns.delete(id)});conn.on('error',()=>{});resolve()});conn.once('error',e=>{clearTimeout(timer);reject(e)})});}return room}}}catch(e){MP.na=2;return null}}
+export async function mpRoom(create,code){if(!window.Peer){try{const r=window.claude&&await claude.use('room');if(r)return r}catch(e){}MP.na=1;return null}try{const id='bbg-'+code;const peer=create?new Peer(id):new Peer();await new Promise((resolve,reject)=>{peer.once('open',resolve);peer.once('error',reject)});return {peer,join:async()=>{const room=new BBGPeerRoom(peer,code,!!create);if(!create){const conn=peer.connect(id,{reliable:true});await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(new Error(tr('mp.joinTimeout'))),10000);conn.once('open',()=>{clearTimeout(timer);room.peerConns.set(id,conn);conn.on('data',msg=>room._receive(id,msg));conn.on('close',()=>{room.peerConns.delete(id)});conn.on('error',()=>{});resolve()});conn.once('error',e=>{clearTimeout(timer);reject(e)})});}return room}}}catch(e){MP.na=2;return null}}
 export async function mpJoin(code,create){const rt=await mpRoom(!!create,code);if(!rt)return false;try{const nr=await rt.join('bbg-'+code);MP.room=nr;MP.code=code;MP.on=1;MP.t0=Date.now();MP.id=Math.random().toString(36).slice(2,10);if(nr.local)nr.local.presence={n:mpName(),t0:MP.t0};
  nr.on('hit',m=>{if(m.isMe||!S)return;const d=m.data||{},e=S.ents.find(x=>x.id==d.i&&!x.dead&&x.team==1);if(e){e.hp-=d.d;e.hit=.2;fx(e.x,e.y-90,''+d.d,'#fff');if(e.hp<=0)e.die({x:e.x})}});
  nr.on('obs',m=>{if(m.isMe||!S)return;const d=m.data||{},o=S.obs[d.i];if(o){MP.ap=1;hitObs(o,d.d);MP.ap=0}});
  nr.on('pj',m=>{if(m.isMe||!S)return;const d=m.data||{};S.proj.push({x:d.x,y:d.y,gz:d.gz,vx:d.vx,dmg:0,team:0,col:d.col||'#fff',t:2,vis:1})});
- nr.on('go',m=>{if(m.isMe)return;const d=m.data||{};if(d.lv==null)return;closeUI();P.cur=d.lv;goStage(d.si,d.seed);say('The party leader started the stage!')});
- nr.on('shop',m=>{if(m.isMe||!S||S.lobby)return;const d=m.data||{};if(d.o){const b=S.blds[d.i];if(b instanceof Shop&&G=='play'){MP.shopRx=1;openShop(b);say('A party member opened the shop: everyone shops while the world waits.')}}else if(MP.shopRx&&$('#ui').style.display=='block')closeUI()});
+ nr.on('go',m=>{if(m.isMe)return;const d=m.data||{};if(d.lv==null)return;closeUI();P.cur=d.lv;goStage(d.si,d.seed);say(tr('mp.leaderStarted'))});
+ nr.on('shop',m=>{if(m.isMe||!S||S.lobby)return;const d=m.data||{};if(d.o){const b=S.blds[d.i];if(b instanceof Shop&&G=='play'){MP.shopRx=1;openShop(b);say(tr('mp.sharedShop'))}}else if(MP.shopRx&&$('#ui').style.display=='block')closeUI()});
  nr.on('pdmg',m=>{const d=m.data||{};if(m.isMe||d.to!==MP.id||!S||P.dead)return;P.hurt(d.d,{x:d.sx||P.x})});
- nr.on('rev',m=>{const d=m.data||{};if(m.isMe||d.to!==MP.id||!P.dead||!S)return;P.dead=false;P.hp=Math.max(1,P.maxHp*REVIVE.hpPct|0);P.iframes=2;MP.dn=0;vfx(P.x,P.y-60,'plus',{c:'#6f6',d:.9});vfx(P.x,P.y-40,'ring',{c:'#6f6',r:90,d:.7});SFX.heal();say('You were revived by an ally!')});
+ nr.on('rev',m=>{const d=m.data||{};if(m.isMe||d.to!==MP.id||!P.dead||!S)return;P.dead=false;P.hp=Math.max(1,P.maxHp*REVIVE.hpPct|0);P.iframes=2;MP.dn=0;vfx(P.x,P.y-60,'plus',{c:'#6f6',d:.9});vfx(P.x,P.y-40,'ring',{c:'#6f6',r:90,d:.7});SFX.heal();say(tr('mp.revivedByAlly'))});
  nr.on('sn',m=>{if(m.isMe||!S||mpAuth())return;mpApplySnap(m.data||{})});
- nr.onPeers(()=>{if(MP.menu&&MP.on)refreshPartyIfChanged()});mpPres();if(create)say('Party created! Share the code '+code);return true}catch(e){try{await rt.peer?.destroy?.()}catch(_){}MP.na=2;return false}}
+ nr.onPeers(()=>{if(MP.menu&&MP.on)refreshPartyIfChanged()});mpPres();if(create)say(tr('mp.partyCreated',{code}));return true}catch(e){try{await rt.peer?.destroy?.()}catch(_){}MP.na=2;return false}}
 export async function mpLeave(){if(MP.room)try{await MP.room.leave()}catch(e){}MP.on=0;MP.room=null;MP.code='';MP.rt=undefined}
 export const mpSend=(t,d)=>{if(MP.on&&MP.room)MP.room.emit(t,d).catch(()=>{})};
 export const mpPeers=()=>MP.on&&MP.room?MP.room.peers().filter(p=>!p.isMe):[];

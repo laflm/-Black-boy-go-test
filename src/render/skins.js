@@ -26,9 +26,9 @@ export const SKINS={ // (flyer + pinata skins added below)
      else if(k=='megahead'){box(-31,-124,62,34,g,18);cross(0,-108,8,'#e11',1);c.fillStyle='#222';[-14,-5,5,14].forEach(x=>c.fillRect(x-2,-96,4,7))}
      else if(k=='sewerhat'){box(-30,-122,60,28,g,16);crc(-12,-104,7,'#cfe');crc(12,-104,7,'#cfe');lim(-12,-95,-12,-84,'#6c4');lim(8,-95,8,-78,'#6c4')}
      else if(k=='ceohat'){box(-26,-152,52,42,g,6);box(-26,-126,52,8,'#fd3',2);box(-38,-114,76,10,g,4)}
-     else if(k=='dj'){c.strokeStyle='#000';c.lineWidth=10;c.beginPath();c.arc(0,-92,32,Math.PI,0);c.stroke();c.strokeStyle=g;c.lineWidth=5;c.stroke();crc(-34,-76,12,g);crc(34,-76,12,g);box(-26,-88,52,10,'#222',4)}
-     else if(k=='cryohood'){box(-31,-122,62,42,g,20);poly('#eaffff',[[-22,-120],[-13,-148],[-4,-120]]);poly('#eaffff',[[4,-120],[13,-152],[22,-120]])}
-     else if(k=='motherdome'){poly(g,[[-34,-94],[-26,-130],[0,-138],[26,-130],[34,-94]]);crc(0,-112,9,'#e11');lim(0,-138,0,-154,'#9f9');crc(0,-156,4,'#6f9')}
+     
+     
+     
      else if(k=='visor')box(-30,-90,60,14,g,7);else if(k=='phones'){c.strokeStyle='#000';c.lineWidth=9;c.beginPath();c.arc(0,-92,30,Math.PI,0);c.stroke();c.strokeStyle=g;c.lineWidth=4;c.stroke();crc(-31,-76,10,g);crc(31,-76,10,g)}
      else{box(-29,-124,58,28,g,16);box(6,-100,38,9,g,4)}}}
    if(q=='shield'&&t){if(t.look=='round')crc(-30,-42,12,t.color);else{poly(t.color,[[-27,-62],[-17,-57],[-17,-37],[-27,-28],[-37,-37],[-37,-57]]);txt('**',-27,-40,11,'#000','center')}}
@@ -36,9 +36,9 @@ export const SKINS={ // (flyer + pinata skins added below)
     if(k=='sun'){poly(t.color,[[-6,0],[6,0],[10,-44],[0,-70],[-10,-44]]);for(let a=0;a<5;a++)poly('#fd3',[[(a-2)*7,-26],[(a-2)*9,-46-(a%2)*10],[(a-2)*7+5,-26]]);poly('#f93',[[-17,-4],[0,-15],[17,-4],[10,7],[0,1],[-10,7]])}
     else if(k=='bolt'){box(-3,-20,6,24,'#753',2);poly('#ff6',[[0,-72],[11,-48],[3,-46],[13,-22],[-6,-44],[1,-47],[-9,-30]])}
     else if(k=='lance'){box(-3,-84,6,88,'#556',2);poly(t.color,[[0,-102],[9,-84],[0,-74],[-9,-84]]);crc(0,-62,7,'#c8f')}
-    else if(k=='speaker'){box(-4,-18,8,22,'#444',2);box(-15,-52,30,34,t.color,6);crc(0,-44,8,'#222');crc(0,-27,5,'#222')}
-    else if(k=='iceaxe'){box(-3,-54,6,58,'#9ab',2);poly(t.color,[[3,-54],[24,-60],[30,-40],[24,-24],[3,-30]]);poly(t.color,[[-3,-54],[-24,-60],[-30,-40],[-24,-24],[-3,-30]])}
-    else if(k=='circuit'){poly(t.color,[[-7,0],[7,0],[9,-50],[0,-74],[-9,-50]]);c.strokeStyle='#fff';c.lineWidth=2;c.beginPath();c.moveTo(0,-4);c.lineTo(0,-30);c.lineTo(5,-38);c.lineTo(5,-54);c.moveTo(0,-30);c.lineTo(-5,-40);c.stroke();poly('#264',[[-15,-4],[15,-4],[10,6],[-10,6]])}
+    
+    
+    
     else if(k=='axe'){box(-3,-48,6,50,'#753',2);poly(t.color,[[3,-48],[26,-42],[26,-20],[3,-28]])}
     else if(k=='wand'){box(-3,-44,6,46,'#753',2);poly(t.color,[[0,-70],[6,-56],[20,-56],[9,-47],[13,-33],[0,-41],[-13,-33],[-9,-47],[-20,-56],[-6,-56]])}
     else{poly(t.color,[[-6,0],[6,0],[8,-44],[0,-64],[-8,-44]]);c.fillStyle='#fff8';c.fillRect(-2,-50,3,40);poly('#9cd',[[-17,-4],[0,-15],[17,-4],[10,7],[0,1],[-10,7]])}c.restore()}};

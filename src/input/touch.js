@@ -6,6 +6,7 @@ import { ABIL } from '../abilities/abilities.js';
 import { G, P } from '../core/state.js';
 import { BIND, LAST } from './bindings.js';
 import { setAction, clearSource } from './action-state.js';
+import { tr } from '../i18n/i18n.js';
 
 export const isTouchDevice=()=>matchMedia('(pointer:coarse)').matches;
 let jid=null,knob=null;
@@ -27,7 +28,7 @@ export function layoutTouch(){
  jb.addEventListener('touchmove',e=>{e.preventDefault();const q=jfind(e);if(q)jset(q.clientX,q.clientY)},{passive:false});
  const jend=e=>{if(jfind(e))window.joyReset()};jb.addEventListener('touchend',jend);jb.addEventListener('touchcancel',jend);
  // action buttons (other thumb)
- window.TB=[];TOUCH.buttons.forEach(([l,a,x,y,sz,sl])=>{const b=document.createElement('button');b.innerHTML=l;b.dataset.act=a;
+ window.TB=[];TOUCH.buttons.forEach(([l,a,x,y,sz,sl])=>{l=tr('touch.'+a,null,l);const b=document.createElement('button');b.innerHTML=l;b.dataset.act=a;
   b.style[side]=Math.round(x*s)+'px';b.style[other]='auto';b.style.bottom=Math.round(y*s)+'px';b.style.width=b.style.height=Math.round(sz*s)+'px';if(sz>=58)b.style.fontSize='18px';
   b.ontouchstart=e=>{e.preventDefault();LAST.dev='touch';setAction('touch',a,1)};b.ontouchend=b.ontouchcancel=e=>{e.preventDefault();setAction('touch',a,0)};
   t.appendChild(b);if(sl!=null||a=='sp')TB.push([b,a,sl,l])})}

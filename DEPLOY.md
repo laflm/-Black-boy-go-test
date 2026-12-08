@@ -31,4 +31,4 @@ your-site/                      <- upload THIS folder to any static host (GitHub
 `cd your-site && python3 -m http.server 8000` then open http://localhost:8000 (do not double-click index.html: browsers block `fetch` and service workers on file://, so sprites/pack.json would not load).
 
 ## Releasing a new version
-1. Replace the changed files (src/, styles/, sprites/). 2. Run `node tools/update-sw.js bbg-v4` (next number). 3. Upload. Players get "A new version is ready. Reload now?" and keep their saves (localStorage).
+1. Replace the changed files (src/, styles/, sprites/). 2. Run `node tools/update-sw.js bbg-v6` (next number). 3. Upload. Players get "A new version is ready. Reload now?" and keep their saves (localStorage).

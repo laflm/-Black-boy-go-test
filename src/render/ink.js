@@ -1,6 +1,7 @@
 // src/render/ink.js — hand-drawn rendering primitives: ink() outlines with wobble ("boil"), box, circle, limbs, text.
-import { IDENTITY } from '../config/identity.js';
+import { langFonts } from '../i18n/i18n.js';
 import { c } from '../core/canvas.js';
+import { tr } from '../i18n/i18n.js';
 
 export function box(x,y,w,h,col,r=6){ink(rr(x,y,w,h,r),col,1)} // hand-inked
 export const crc=(x,y,r,col)=>ink(Array.from({length:14},(_,i)=>[x+Math.cos(i*.4488)*r,y+Math.sin(i*.4488)*r]),col,0);
@@ -15,7 +16,7 @@ export function ink(pts,fill,hatch){const w=wob(pts),tr=()=>{c.beginPath();w.for
   if(bw*bh>500){c.strokeStyle='#0003';c.lineWidth=1.3;c.beginPath();for(let k=0;k<Math.min(9,bw/5);k++){const hx=x0+bw*.1+k*5;c.moveTo(hx,y1);c.lineTo(hx+bh*.22,y0+bh*.66)}c.stroke()}c.restore()}
  tr();c.lineJoin='round';c.strokeStyle='#000';c.lineWidth=5.5;c.stroke();c.save();c.translate(.9,.7);c.globalAlpha=.5;c.lineWidth=1.6;c.stroke();c.restore()} // marker outline + pencil echo + hatching
 export function poly(col,pts){ink(pts,col,1)}
-export function txt(s,x,y,sz=16,col='#fff',al='left'){c.font=sz>=20?`${sz}px ${IDENTITY.fonts.title}`:`bold ${sz}px ${IDENTITY.fonts.body}`;c.textAlign=al;c.lineWidth=4;c.strokeStyle='#000';c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)}
+export function txt(s,x,y,sz=16,col='#fff',al='left'){const F=langFonts();c.font=sz>=20?`${sz}px ${F.title}`:`bold ${sz}px ${F.body}`;c.textAlign=al;c.lineWidth=4;c.strokeStyle='#000';c.strokeText(s,x,y);c.fillStyle=col;c.fillText(s,x,y)}
 export function eyes(a,b,col){c.strokeStyle=col;c.lineWidth=4;[[a,-62,1],[b,-62,0]].forEach(([x,y,t])=>{c.beginPath();if(t){c.moveTo(x-5,y-5);c.lineTo(x+5,y+5);c.moveTo(x+5,y-5);c.lineTo(x-5,y+5)}else c.arc(x,y,5,0,7);c.stroke()})}
 
 // Setters: other modules cannot reassign an imported binding, so they call these.

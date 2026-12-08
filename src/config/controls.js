@@ -6,10 +6,7 @@
 // never "is key Y down?", so any input device can drive any action.
 export const ACTIONS=['left','right','up','down','jump','a1','a2','a3','sp','use','next','act','menu','mute'];
 
-// Names shown in the CONTROLS menu.
-export const ACTION_NAMES={left:'Move left',right:'Move right',up:'Move up (back lane)',down:'Move down (front lane)',
- jump:'Jump',a1:'Ability 1',a2:'Ability 2',a3:'Ability 3',sp:'Set skill (boss set)',use:'Use item',next:'Switch item',
- act:'Interact / revive',menu:'Menu',mute:'Music on/off'};
+// Names shown in the CONTROLS menu: controls.actions.<action> in src/i18n/lang/*.js
 
 // ---- KEYBOARD (AZERTY): ZQSD move on both axes, SPACE jumps. Values are KeyboardEvent.key in lower case.
 export const KEYS={left:'q',right:'d',up:'z',down:'s',jump:' ',a1:'j',a2:'k',a3:'l',use:'i',next:'o',act:'e',menu:'m',mute:'n',sp:'h'};

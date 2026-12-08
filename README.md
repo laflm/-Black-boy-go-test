@@ -6,6 +6,9 @@
 Touch (joystick + buttons), keyboard (AZERTY by default) and gamepad (standard mapping). Everything is remappable
 in the CONTROLS menu (tab of the in-game menu, or 🎮 Controls on the title screen).
 
+## Languages
+English and French (🌐 button). All texts: `src/i18n/lang/en.js`, `src/i18n/lang/fr.js`.
+
 ## Run
 ```bash
 python3 -m http.server 8000      # then open http://localhost:8000
@@ -17,6 +20,7 @@ ES modules need a web server (GitHub Pages works as is); double-clicking `index.
 index.html               page shell (canvas + menu layers), loads src/main.js
 styles/main.css          layout, menus, touch controls (colors/fonts = CSS variables from src/config/identity.js)
 src/main.js              entry point
+src/i18n/                translation system + language files (lang/en.js, lang/fr.js)
 src/config/              ALL settings: identity, controls, gameplay, save, audio, network, hud, screen, asset contract
 src/data/                content tables: items, sets, recipes, enemies, levels, hints, skill tree
 src/core/                state, canvas, loop, screen fit, utils
@@ -27,6 +31,8 @@ sprites/                 optional sprite pack (pack.json + PNGs), falls back to 
 tests/                   bot-test.js (Node), browser-test.js (Playwright), lib/bundle.js
 tools/export-sprites.js  regenerates sprites/ from the drawn art
 tools/update-sw.js       refreshes the offline file list of service-worker.js
+tools/make-genesis.js    regenerates genesis/adapter.json
+genesis/                 adapter.json + PATCH_NOTES.md for GENESIS Engine
 service-worker.js, manifest.webmanifest, icons/   PWA (offline + install)
 GUIDE_MODIFICATIONS.md   how to change anything, with examples
 DEPLOY.md                hosting notes

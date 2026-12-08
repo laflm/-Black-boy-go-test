@@ -1,6 +1,7 @@
 // src/input/bindings.js — the player's current controls (defaults from config/controls.js + their remaps), saved in localStorage.
 // setKey/setPad swap with the action that already used that key/button, so two actions never share one.
 import { KEYS, KEYS_RESERVED, PAD, PAD_NAMES, TOUCH, CONTROLS_SAVE_KEY } from '../config/controls.js';
+import { tr } from '../i18n/i18n.js';
 
 export const BIND={keys:{...KEYS},pad:{...PAD},touch:{scale:TOUCH.scale,leftHanded:TOUCH.leftHanded}};
 // which device the player used last: 'key' | 'pad' | 'touch' (decides which labels the HUD shows)
@@ -16,12 +17,12 @@ export function setTouch(o){Object.assign(BIND.touch,o);saveBindings()}
 export function resetBindings(){Object.assign(BIND.keys,KEYS);Object.assign(BIND.pad,PAD);Object.assign(BIND.touch,{scale:TOUCH.scale,leftHanded:TOUCH.leftHanded});saveBindings()}
 
 const ARROWS={arrowleft:'←',arrowright:'→',arrowup:'↑',arrowdown:'↓'};
-export const keyLabel=k=>k==' '?'SPACE':k==null?'—':ARROWS[k]||(k.length==1?k.toUpperCase():k[0].toUpperCase()+k.slice(1));
-export const padLabel=b=>b==null?'—':PAD_NAMES[b]||('#'+b);
-const touchLabel=a=>(TOUCH.buttons.find(b=>b[1]==a)||[])[0];
+export const keyLabel=k=>k==' '?tr('keys.space'):k==null?'—':ARROWS[k]||(k.length==1?k.toUpperCase():k[0].toUpperCase()+k.slice(1));
+export const padLabel=b=>b==null?'—':tr('pad.'+b,null,PAD_NAMES[b]||('#'+b));
+const touchLabel=a=>{const b=TOUCH.buttons.find(b=>b[1]==a);return b?tr('touch.'+a,null,b[0]):undefined};
 // label of an action for on-screen hints, in the device the player is using
 export function keyName(a){if(LAST.dev=='pad')return padLabel(BIND.pad[a]);if(LAST.dev=='touch'&&touchLabel(a))return touchLabel(a);return keyLabel(BIND.keys[a])}
 // one-line controls summary (title screen)
-export function controlsHint(){const n=keyName,mv=LAST.dev=='touch'?'Joystick':LAST.dev=='pad'?'Stick':['up','left','down','right'].map(n).join('/');return `${mv} move · ${n('jump')} jump · ${n('a1')} ${n('a2')} ${n('a3')} abilities · ${n('sp')} set skill · ${n('use')} use · ${n('next')} switch · ${n('act')} interact · ${n('menu')} menu`}
+export function controlsHint(){const n=keyName,mv=LAST.dev=='touch'?tr('hint.joystick'):LAST.dev=='pad'?tr('hint.stick'):['up','left','down','right'].map(n).join('/');return tr('hint.line',{move:mv,jump:n('jump'),a1:n('a1'),a2:n('a2'),a3:n('a3'),sp:n('sp'),use:n('use'),next:n('next'),act:n('act'),menu:n('menu')})}
 
 loadBindings();

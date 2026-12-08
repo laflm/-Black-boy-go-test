@@ -7,7 +7,7 @@ comment saying what it holds. Values you are expected to tune live in `src/confi
 **After every change, run the tests from the project root:**
 
 ```bash
-node tests/bot-test.js            # bot plays all 6 levels + checks every menu → "ALL BOT TESTS PASSED"
+node tests/bot-test.js            # bot plays every level + checks every menu → "ALL BOT TESTS PASSED"
 TOUCH=1 node tests/bot-test.js    # same with the phone controls (joystick + buttons)
 node tests/browser-test.js        # real Chromium, desktop + phone (needs: npm i playwright && npx playwright install chromium)
 ```
@@ -37,6 +37,9 @@ ES modules do not load from a double-clicked `index.html` (file://).
 | Character drawings (skins, gear looks) | `src/render/skins.js`, `src/render/body-deco.js` |
 | Buildings | `src/buildings/*.js` (+ placement in `src/game/scenes.js`) |
 | Menus | `src/ui/*.js` (button actions in `src/ui/actions.js`) |
+| **Every text** (menus, items, enemies, dialogues, jokes, hints) | `src/i18n/lang/en.js` and `src/i18n/lang/fr.js` |
+| Languages offered | `src/config/languages.js` |
+| Sprites for GENESIS Engine | `genesis/adapter.json` (generated), `genesis/PATCH_NOTES.md` |
 | Sounds / music | `src/audio/sfx.js`, `src/audio/music.js` |
 | Online play | `src/multiplayer/*.js` |
 | Page layout / menu CSS | `styles/main.css` |
@@ -102,26 +105,34 @@ It appears in the CONTROLS menu automatically.
 `controlsHint()` in `src/input/bindings.js`: they follow the remaps and switch to gamepad names (X, RT…) when a
 gamepad is used, or to the touch button labels on phones.
 
-## 3. Add an item — `src/data/items.js`
+## 3. Add an item — `src/data/items.js` + texts
 ```js
-pizza:{name:'Pizza Hat',slot:'head',stats:{def:2,chance:3},color:'#e84',look:'cap',price:90,shop:1},
+pizza:{slot:'head',stats:{def:2,chance:3},color:'#e84',look:'cap',price:90,shop:1},
+```
+Then its name in **each language file** (`src/i18n/lang/en.js`, `src/i18n/lang/fr.js`), inside `items`:
+```js
+pizza:{name:'Pizza Hat'},        // en.js
+pizza:{name:'Chapeau pizza'},    // fr.js
 ```
 - `slot`: one of `SLOTS` (weapon, shield, head, body, foot, talisman). `shop:1` = sold in shops.
-- Potion: `potion_x:{name:'Mega Juice',use:e=>heal(e,80),price:30,pot:1,desc:'+80 HP'}`.
-- Material: `gem:{name:'Gem',mat:1,price:50}`.
+- Potion: `potion_x:{use:e=>heal(e,80),price:30,pot:1}` + texts `potion_x:{name:'Mega Juice',desc:'+80 HP'}`.
+- Material: `gem:{mat:1,price:50}` + text `gem:{name:'Gem'}`.
 - Item that grants an ability: `abil:'dash'`.
 - Craft it: in `src/data/recipes.js` add `{out:'pizza',lv:2,need:{scrap:5,cog:2}}` (`lv` = bosses beaten).
 - Drop it: in `src/data/enemies.js`, `drops:{pizza:.1}` on an enemy.
 - Custom sprite: put `sprites/gear/item_pizza.png` + `sprites/icons/pizza.png` and list them in `sprites/pack.json`.
 - New look drawn by code: in `src/render/skins.js` (head branch) add `else if(k=='pizza'){...}` and use `look:'pizza'`.
 
-**Boss set:** give items `set:'myset'`, add `myset:{name:'My Set',abil:'myult'}` to `SETS` and `myset:'core6'` to
-`SETCORE` (`src/data/sets.js`), and write `ABIL.myult` (section 6).
+**Boss set:** give items `set:'myset'`, add `myset:{abil:'myult'}` to `SETS` and `myset:'core6'` to
+`SETCORE` (`src/data/sets.js`), its name `sets.myset` in the language files, and write `ABIL.myult` (section 6).
+
+Also run `node tools/export-sprites.js` (new gear picture + icon) and `node tools/make-genesis.js`.
 
 ## 4. Add an enemy — `src/data/enemies.js`
 ```js
-goblin:{name:'Goblin',skin:'robot',col:'#6a6',base:{str:5,def:1,spd:4,haste:1,int:0,acc:0},hpMul:.5,xp:10,gold:[2,6],drops:{scrap:.5}},
+goblin:{skin:'robot',col:'#6a6',base:{str:5,def:1,spd:4,haste:1,int:0,acc:0},hpMul:.5,xp:10,gold:[2,6],drops:{scrap:.5}},
 ```
+Name in the language files, inside `enemies`: `goblin:'Goblin'` (en.js), `goblin:'Gobelin'` (fr.js).
 Then put `'goblin'` in a stage pool (section 5). Behaviour: `pat:'wander'` uses `PAT.wander` from
 `src/enemies/patterns.js`; write your own:
 ```js
@@ -129,27 +140,33 @@ Then put `'goblin'` in a stage pool (section 5). Behaviour: `pat:'wander'` uses 
 hopper(e,dt){e.pt=(e.pt??1)-dt;if(e.pt<=0){e.pt=1.5;e.jv=500}return false}, // return true = you control movement
 ```
 Other flags: `guard:1` (blocks from the front), `split:1` (splits on death), `boss:1`.
-A one-time hint when it first appears: `goblin:'Goblins hop!'` in `src/data/hints.js` (`HINTS`).
+A one-time hint when it first appears: add `goblin:''` to `HINTS` (`src/data/hints.js`) and the text `hints.goblin` in the language files.
 
 ## 5. Add a level — `src/data/levels.js`
 ```js
-{name:'Candy Land',lvl:20,sky:['#fcd','#fef'],
+{lvl:20,sky:['#fcd','#fef'],
  stages:[stg('normal',10,['goblin','robot']),stg('pinata',0,null,{len:1800}),stg('normal',12,['goblin'],{shop:1})],
- boss:{kind:'boss',name:'Sugar Bot',lines:['Sweet dreams, hero.','Your teeth are mine!']}},
+ boss:{kind:'boss'}},
+```
+Texts in the language files, inside `levels` (key = position in the list: levels 1-3 are `"0"`-`"2"`, a 4th level is `"3"`):
+```js
+"3":{name:'Candy Land',boss:'Sugar Bot',lines:['Sweet dreams, hero.','Your teeth are mine!']},       // en.js
+"3":{name:'Pays des bonbons',boss:'Sucre-Bot',lines:['Fais de beaux rêves, héros.','Tes dents sont à moi !']}, // fr.js
 ```
 `stg(type, enemyCount, enemyPool, extras)`. Stage types live in `src/levels/stage-types.js`:
 ```js
-wind:{name:'Gale',rules:'Wind pushes you!',bonus:1,init(S){},update(S,dt){P.x-=40*dt},draw(){}},
+wind:{bonus:1,init(S){},update(S,dt){P.x-=40*dt},draw(){}},
 ```
+with `stages.wind:{name:'Gale',rules:'Wind pushes you!'}` in the language files,
 then `stg('wind',8,['robot'])` (a rules popup appears automatically for `bonus:1`). Chests and walls are placed in
 `goStage0()` in `src/game/scenes.js`.
 
 ## 6. Add an ability — `src/abilities/abilities.js` + `src/data/skill-tree.js`
 ```js
-ABIL.zap={name:'Zap',icon:'⚡',cd:4,run(e,l){proj(e,e.stat('int')*2*(1+.2*(l-1)),'#ff6')}};
+ABIL.zap={icon:'⚡',cd:4,run(e,l){proj(e,e.stat('int')*2*(1+.2*(l-1)),'#ff6')}};
 ```
-Skill tree node in `src/data/skill-tree.js`: `zap:{req:'magic',cost:3,desc:'Zap!'}`. Tooltip: `ABILDESC.zap` in
-`src/ui/skill-menus.js`. New effect: `VFX.myfx=(v,p)=>{...}` in `src/render/vfx.js`, then `vfx(x,y,'myfx',{c:'#fff'})`.
+Skill tree node in `src/data/skill-tree.js`: `zap:{req:'magic',cost:3}`. Texts in the language files:
+`abilities.zap:{name:'Zap',desc:'Electric shot (INT x2).'}` and `tree.zap:'Zap!'`. New effect: `VFX.myfx=(v,p)=>{...}` in `src/render/vfx.js`, then `vfx(x,y,'myfx',{c:'#fff'})`.
 Costs: `upCost` / `stCost` in `src/config/gameplay.js`.
 
 ## 7. Add or change a skin (character look)
@@ -162,11 +179,49 @@ Costs: `upCost` / `stCost` in `src/config/gameplay.js`.
   inside `SKINS`, then `skin:'knight'` on an enemy. A sheet for it: add `knight:{fw:160,fh:200,ax:80,ay:180}` to
   `SHEETDIM` and `"knight":"knight_sheet.png"` to `pack.json` → `sheets`.
 
-## 8. Add a language
-The 5-language system (FR, EN, ES, KO, JA) is **step 3** of the charter; until then texts are written directly in
-the modules (menus in `src/ui/`, item names in `src/data/items.js`, boss lines in `src/data/levels.js`,
-jokes in `src/entities/enemy.js` and `src/data/hints.js`). This section will explain how to add a translation file
-once step 3 is delivered.
+## 8. Texts and languages (English, French)
+**Every text the player sees is in `src/i18n/lang/en.js` and `src/i18n/lang/fr.js`** (same keys in both files):
+menus, buttons, messages, item / enemy / ability / level names, boss lines, jokes, hints, stage rules.
+The game picks the saved language, else the browser language, else English. Players change it with the 🌐 button
+(title screen and menu bar); the choice is stored in localStorage `bbg_lang` (the save `bbg` is not touched).
+
+**Change a text:** search the sentence in `en.js` / `fr.js` and edit it. Example — the chapel joke in French:
+in `fr.js`, `"chapel": {"0": "La chapelle te soigne. Dîme : une (1) bonne blague.", ...}` → edit the string.
+Numbered entries (`"0"`, `"1"`…) are variants picked at random: add `"3": "..."` to get one more.
+
+**Add a text in the code:** use `tr('key')` and add `key` to BOTH files:
+```js
+import { tr } from '../i18n/i18n.js';
+say(tr('game.taunt',{name:P.nick}));          // en.js: game:{taunt:'Come at me, {name}!'}
+                                              // fr.js: game:{taunt:'Viens te battre, {name} !'}
+```
+`{name}` placeholders must be the same in every language (the bot test checks it). Lists (several jokes):
+`pick(tl('jokes.robotDown'))` with an array in the files. A missing key shows its name and a console warning;
+missing in French falls back to English.
+
+**Add a language** (Spanish, Korean, Japanese are planned): copy `en.js` to `es.js`, rename the export
+`LANG_EN` → `LANG_ES`, translate the values, import it in `src/i18n/i18n.js` (`DICT`), add `es:{name:'Español'}`
+to `src/config/languages.js`. Korean / Japanese also need `fonts` (ready-made lines are in the comments of
+`src/config/languages.js`): the game loads those fonts only when the language is chosen.
+
+**Fonts:** canvas and menus use `langFonts()` (identity fonts, or the language's own fonts). Long sentences in
+the message box shrink and wrap on 2 lines automatically (`sayBox` in `src/ui/hud.js`).
+
+## 8b. Graphics for GENESIS Engine
+- `genesis/adapter.json` lists every editable picture (key, file, frame size, grid, animations, anchor, notes).
+  Regenerate it with `node tools/make-genesis.js` after changing `sprites/pack.json` or `src/config/asset-contract.js`.
+- `genesis/PATCH_NOTES.md` explains the format and what GENESIS Engine must support.
+- Default pack = `sprites/` (`node tools/export-sprites.js` redraws it from the code art).
+- The bot test fails if the adapter is out of date and checks that an edited `pack.json` is used by the game.
+
+## 8c. Current content and old saves
+The game currently has **3 levels** (Downtown Rustville, Sewer Circuit, Overlord Tower) and the 3 boss sets that go
+with them (M.E.G.A., Sewer, CEO). Kept for later use but not placed in a level: enemy kinds `splitter`, `medic`,
+`drone`, `frostbot`, `sentinel` and the bonus stage type `slip` — put them in a stage pool / `stg('slip',...)` to use them.
+Recipes with `lv:4` (riot, neonjacket, elixir) unlock only after a 4th boss.
+
+When content is removed, old saves are cleaned when loaded (`src/save/sanitize.js`): unknown items leave the bag,
+equipment and forge levels, unknown abilities leave the skills, mission progress is capped to the existing levels.
 
 ## 9. Other common changes
 | Change | Where / example |
@@ -189,5 +244,5 @@ side and `nr.on('boom',m=>{...})` inside `mpJoin()`. Revive: `src/multiplayer/re
 Transport: `src/multiplayer/peer-room.js` (PeerJS, script tag in `index.html`).
 
 ## 11. Release checklist
-1. Run the three tests. 2. Run `node tools/update-sw.js bbg-vN` (N = next number; current: `bbg-v3`).
+1. Run the three tests. 2. Run `node tools/make-genesis.js` then `node tools/update-sw.js bbg-vN` (N = next number; current: `bbg-v5`).
 3. (nothing else to bump) 4. Upload the folder (file names are lowercase, no spaces).

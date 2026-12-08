@@ -17,6 +17,13 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
   await pg.goto('http://localhost:8765/index.html');await pg.waitForTimeout(800);
   const st=()=>pg.evaluate(async()=>{const s=await import('./src/core/state.js');return {G:s.G,x:s.P&&s.P.x,lvl:s.P&&s.P.lvl,stage:!!(s.S&&s.S.stage),ui:document.querySelector('#ui').style.display,title:document.title,font:getComputedStyle(document.body).fontFamily,tfont:getComputedStyle(document.querySelector('button')||document.body).fontFamily}});
   let s=await st();ok(s.G=='title'&&s.title=='Black Boy Go!',mode+': title screen up, page title from config');
+  // ---- language: pick French on the title screen, it must stay after a reload
+  await pg.evaluate(()=>window.A.lang());await pg.click('#ask button[lang="fr"]');await pg.waitForTimeout(150);
+  let fr=await pg.evaluate(()=>({btn:document.querySelector('#ui button.big').textContent,lang:document.documentElement.lang,saved:localStorage.getItem('bbg_lang')}));
+  ok(/JOUER|CONTINUER/.test(fr.btn)&&fr.lang=='fr'&&fr.saved=='fr',mode+': title menu switches to French ('+fr.btn.trim()+')');
+  await pg.reload();await pg.waitForTimeout(700);fr=await pg.evaluate(()=>document.querySelector('#ui button.big').textContent);ok(/JOUER|CONTINUER/.test(fr),mode+': French kept after reload');
+  await pg.evaluate(()=>window.A.lang());await pg.click('#ask button[lang="en"]');await pg.waitForTimeout(150);
+
   ok(/Comic Neue/.test(s.font)&&/Anton/.test(s.tfont),mode+': body + title fonts from identity config');
   const btn=await pg.$$eval('#ui button',bs=>bs.map(b=>b.textContent));ok(btn.length>0,mode+': title menu buttons: '+btn.join(' | ').slice(0,80));
   await pg.evaluate(()=>{const b=[...document.querySelectorAll('#ui button')].find(b=>/new|start|play/i.test(b.textContent));b&&b.click()});await pg.waitForTimeout(300);
@@ -64,6 +71,10 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
    await pg.evaluate(()=>window.CA.hand());const jr=await pg.evaluate(()=>{const j=document.querySelector('#joy').getBoundingClientRect();return j.left>innerWidth/2});
    ok(jr,mode+': left-handed puts the joystick on the right');await pg.evaluate(()=>window.CA.reset());
    const jl=await pg.evaluate(()=>document.querySelector('#joy').getBoundingClientRect().left<innerWidth/2);ok(jl,mode+': reset puts it back on the left')}
+  // French screenshots of the main screens (layout check)
+  await pg.evaluate(async()=>{(await import('./src/i18n/i18n.js')).setLang('fr');(await import('./src/game/scenes.js')).goLobby();window.closeUI()});await pg.waitForTimeout(400);await pg.screenshot({path:'/tmp/fr-'+mode+'-lobby.png'});
+  for(const t of ['equip','tree','controls']){await pg.evaluate(t=>window.menu(t),t);await pg.waitForTimeout(150);await pg.screenshot({path:'/tmp/fr-'+mode+'-'+t+'.png'})}
+  await pg.evaluate(async()=>{window.closeUI();(await import('./src/i18n/i18n.js')).setLang('en')});
   await pg.evaluate(async()=>{const m=await import('./src/save/save.js');m.save()});const sv=await pg.evaluate(()=>localStorage.getItem('bbg'));ok(sv&&JSON.parse(sv).lvl>=1,mode+': save written to localStorage "bbg"');
   
   ok(errs.length==0,mode+': no JS errors'+(errs.length?' -> '+errs.slice(0,3).join(' || '):''));

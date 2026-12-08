@@ -1,2 +1,2 @@
 // src/data/hints.js — DATA — one-time hints shown when a new enemy type appears.
-export const HINTS={shield:'Shield-Bots block hits from the front: wait for them to turn, or hit them from behind!',bat:'Flying enemies hover out of reach: jump to hit them, use magic, or wait for their dive.',bomber:'Drop-Bots hover and drop bombs: stay out of the red circles!',exploder:'Boom-Bots explode after a short fuse: kill them first or back away!',splitter:'Split-Bots break into 2 mini-bots when they die.',medic:'Medic-Bots heal other enemies: take them out first!'},RS={};
+export const HINTS={shield:'',bat:'',bomber:'',exploder:'',splitter:'',medic:''},RS={}; // texts: hints.<key> in src/i18n/lang/*.js
