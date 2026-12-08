@@ -6,7 +6,7 @@ your-site/                      <- upload THIS folder to any static host (GitHub
 ├─ styles/main.css              REQUIRED  page + menu styles
 ├─ src/                         REQUIRED  the game code, one feature per file (see README.md)
 ├─ manifest.webmanifest         PWA: name, colours, fullscreen landscape, icon list
-├─ service-worker.js            PWA: offline play + update prompt. Bump VERSION on every release; CORE lists every file of src/
+├─ service-worker.js            PWA: offline play + update prompt. node tools/update-sw.js bbg-vN on every release (file list + version)
 ├─ .nojekyll                    only for GitHub Pages
 ├─ icons/                       install icons (manifest) + apple-touch-icon.png
 ├─ sprites/                     OPTIONAL  your art; anything missing falls back to the drawn version
@@ -31,4 +31,4 @@ your-site/                      <- upload THIS folder to any static host (GitHub
 `cd your-site && python3 -m http.server 8000` then open http://localhost:8000 (do not double-click index.html: browsers block `fetch` and service workers on file://, so sprites/pack.json would not load).
 
 ## Releasing a new version
-1. Replace the changed files (src/, styles/, sprites/). New file in src/? add it to CORE in service-worker.js. 2. Change `VERSION` in service-worker.js (e.g. `bbg-v2`). 3. Upload. Players get "A new version is ready. Reload now?" and keep their saves (localStorage).
+1. Replace the changed files (src/, styles/, sprites/). 2. Run `node tools/update-sw.js bbg-v4` (next number). 3. Upload. Players get "A new version is ready. Reload now?" and keep their saves (localStorage).

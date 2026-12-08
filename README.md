@@ -2,6 +2,10 @@
 
 2D beat'em-up (canvas, vanilla JavaScript ES modules, no build step) — part of the GENESIS ARCADE bundle.
 
+## Controls
+Touch (joystick + buttons), keyboard (AZERTY by default) and gamepad (standard mapping). Everything is remappable
+in the CONTROLS menu (tab of the in-game menu, or 🎮 Controls on the title screen).
+
 ## Run
 ```bash
 python3 -m http.server 8000      # then open http://localhost:8000
@@ -22,6 +26,7 @@ src/buildings/  src/mechanics/  src/audio/  src/input/  src/ui/  src/save/  src/
 sprites/                 optional sprite pack (pack.json + PNGs), falls back to drawn art
 tests/                   bot-test.js (Node), browser-test.js (Playwright), lib/bundle.js
 tools/export-sprites.js  regenerates sprites/ from the drawn art
+tools/update-sw.js       refreshes the offline file list of service-worker.js
 service-worker.js, manifest.webmanifest, icons/   PWA (offline + install)
 GUIDE_MODIFICATIONS.md   how to change anything, with examples
 DEPLOY.md                hosting notes

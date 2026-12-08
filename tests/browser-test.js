@@ -13,6 +13,7 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
   const pg=await ctx.newPage();const errs=[];
   pg.on('pageerror',e=>errs.push('pageerror '+e.message));pg.on('console',m=>{if(m.type()=='error'&&!/fonts\.g|unpkg|ERR_|Failed to load resource/.test(m.text()+m.location().url))errs.push('console '+m.text())});
   await pg.route(/fonts\.googleapis|fonts\.gstatic|unpkg\.com/,r=>r.abort());
+  await ctx.addInitScript(()=>{window.__pad={id:'Fake pad',on:false,connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};Object.defineProperty(navigator,'getGamepads',{value:()=>window.__pad.on?[window.__pad]:[],configurable:true})});
   await pg.goto('http://localhost:8765/index.html');await pg.waitForTimeout(800);
   const st=()=>pg.evaluate(async()=>{const s=await import('./src/core/state.js');return {G:s.G,x:s.P&&s.P.x,lvl:s.P&&s.P.lvl,stage:!!(s.S&&s.S.stage),ui:document.querySelector('#ui').style.display,title:document.title,font:getComputedStyle(document.body).fontFamily,tfont:getComputedStyle(document.querySelector('button')||document.body).fontFamily}});
   let s=await st();ok(s.G=='title'&&s.title=='Black Boy Go!',mode+': title screen up, page title from config');
@@ -39,6 +40,30 @@ const srv=http.createServer((q,r)=>{let f=path.join(ROOT,decodeURIComponent(q.ur
    window.closeUI();document.querySelector('#ask').style.display='none';
    const bad=[];found.forEach(h=>{if(h.startsWith('ERR')){bad.push(h);return}const id=(h.match(/^[A-Za-z_$][\w$]*/)||[])[0];if(id&&typeof window[id]==='undefined')bad.push(h)});return {n:found.size,bad}});
   ok(miss.bad.length==0,mode+': all '+miss.n+' inline onclick handlers resolve'+(miss.bad.length?' -> '+miss.bad.join(' | '):''));
+  // ---- controls: keyboard remap in the real CONTROLS menu
+  await pg.evaluate(async()=>{(await import('./src/game/scenes.js')).goLobby();window.menu('controls')});
+  await pg.click('button[onclick="CA.key(\'jump\')"]');await pg.keyboard.press('p');
+  let bk=await pg.evaluate(async()=>{const b=await import('./src/input/bindings.js');return {j:b.BIND.keys.jump,saved:JSON.parse(localStorage.getItem('bbg_controls')||'{}').keys?.jump,label:document.querySelector('button[onclick="CA.key(\'jump\')"]').textContent}});
+  ok(bk.j=='p'&&bk.saved=='p'&&/P/.test(bk.label),mode+': remap jump to P in CONTROLS (saved, label updated)');
+  await pg.evaluate(()=>{window.CA.reset();window.closeUI()});
+  if(mode=='desktop'){
+   const btn=(i,v)=>pg.evaluate(([i,v])=>{const b=window.__pad.buttons[i];b.pressed=v;b.value=v?1:0},[i,v]);
+   await pg.evaluate(()=>{window.__pad.on=true});await pg.waitForTimeout(100);
+   await btn(9,1);await pg.waitForTimeout(120);await btn(9,0);await pg.waitForTimeout(120);
+   s=await st();ok(s.ui=='block',mode+': gamepad Start opens the menu');
+   await btn(15,1);await pg.waitForTimeout(80);await btn(15,0);await pg.waitForTimeout(80);await btn(15,1);await pg.waitForTimeout(80);await btn(15,0);await pg.waitForTimeout(80);
+   const foc=await pg.evaluate(()=>{const f=document.querySelector('#ui .padfocus');return f&&f.textContent});ok(!!foc,mode+': D-pad moves a highlight over menu buttons ('+foc+')');
+   await btn(0,1);await pg.waitForTimeout(80);await btn(0,0);await pg.waitForTimeout(150);
+   await btn(1,1);await pg.waitForTimeout(80);await btn(1,0);await pg.waitForTimeout(150);
+   s=await st();ok(s.ui!='block',mode+': gamepad B closes the menu');
+   const x1=s.x;await pg.evaluate(()=>{window.__pad.axes[0]=1});await pg.waitForTimeout(600);await pg.evaluate(()=>{window.__pad.axes[0]=0});await pg.waitForTimeout(100);
+   s=await st();ok(s.x>x1+50,mode+': left stick walks ('+(x1|0)+' -> '+(s.x|0)+')');
+   const lab=await pg.evaluate(async()=>(await import('./src/input/bindings.js')).keyName('act'));ok(lab=='RT',mode+': hints show gamepad buttons while the pad is used');
+   await pg.evaluate(()=>{window.__pad.on=false});await pg.waitForTimeout(100)}
+  else{
+   await pg.evaluate(()=>window.CA.hand());const jr=await pg.evaluate(()=>{const j=document.querySelector('#joy').getBoundingClientRect();return j.left>innerWidth/2});
+   ok(jr,mode+': left-handed puts the joystick on the right');await pg.evaluate(()=>window.CA.reset());
+   const jl=await pg.evaluate(()=>document.querySelector('#joy').getBoundingClientRect().left<innerWidth/2);ok(jl,mode+': reset puts it back on the left')}
   await pg.evaluate(async()=>{const m=await import('./src/save/save.js');m.save()});const sv=await pg.evaluate(()=>localStorage.getItem('bbg'));ok(sv&&JSON.parse(sv).lvl>=1,mode+': save written to localStorage "bbg"');
   
   ok(errs.length==0,mode+': no JS errors'+(errs.length?' -> '+errs.slice(0,3).join(' || '):''));

@@ -20,9 +20,10 @@ import { Portal } from '../buildings/portal.js';
 import { G, I, P, S, cam, fadeT, setCam, setFadeT, setG, setI, setS } from '../core/state.js';
 import { say } from '../ui/messages.js';
 import { save } from '../save/save.js';
+import { keyName } from '../input/bindings.js';
 
 export function scene(w,blds){setS({w,blds,ents:[P],proj:[],drops:[],fx:[],vfx:[],tel:[],obs:[]});P.x=100;P.hp=P.hp>0?P.hp:Math.max(1,(MP.on?P.maxHp*REVIVE.nextStageHpPct:1)|0);P.dead=false;MP.dn=0;MP.rv=null;setCam(0);setG('play');setFadeT(1)}
-export function goLobby(){SHOPTAKEN.clear();scene(1700,[new Portal(150),new House(300),new Shop(620),new Arcade(1000),new Blacksmith(820),new Church(1300),new Gate(1580)]);S.lobby=1;say('Welcome to Rustville Lobby! Gate = missions, Shop = stuff, Arcade = craft. Also: menu is [M].');save()}
+export function goLobby(){SHOPTAKEN.clear();scene(1700,[new Portal(150),new House(300),new Shop(620),new Arcade(1000),new Blacksmith(820),new Church(1300),new Gate(1580)]);S.lobby=1;say('Welcome to Rustville Lobby! Gate = missions, Shop = stuff, Arcade = craft. Also: menu is ['+keyName('menu')+'].');save()}
 export function mul(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}} // seeded RNG: same seed = same stage on every player's screen
 export function goStage(i,seed){const sv=R;setR(mul(seed==null?(Math.random()*1e9|0):seed));try{goStage0(i)}finally{setR(sv)}S.ents.forEach((e,k)=>{e.id=k});S.nid=S.ents.length}
 export function goStage0(i){const L=LEVELS[P.cur];const boss=i>=L.stages.length,st=boss?{type:'normal',len:900,boss:1}:L.stages[i];

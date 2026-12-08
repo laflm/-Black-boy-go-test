@@ -11,7 +11,7 @@ const ctx=new Proxy(function(){},{get:(t,k)=>k=='createLinearGradient'?()=>({add
 const el=s=>E[s]||(E[s]={dataset:{},toDataURL:()=>'data:x',getBoundingClientRect:()=>({left:0,top:0,width:140,height:140}),firstChild:{style:{}},style:{},innerHTML:'',appendChild(){},getContext:()=>ctx,addEventListener(){}});
 const par={setValueAtTime(){},exponentialRampToValueAtTime(){}};
 globalThis.window=globalThis;globalThis.AudioContext=class{constructor(){this.currentTime=0;this.state='running';this.sampleRate=44100;this.destination={}}resume(){}createOscillator(){return{type:'',frequency:par,connect(){},start(){},stop(){}}}createGain(){return{gain:par,connect(){}}}createBuffer(a,n){return{getChannelData:()=>new Float32Array(n)}}createBufferSource(){return{connect(){},start(){}}}createBiquadFilter(){return{frequency:{},connect(){}}}};
-Object.assign(globalThis,{document:{documentElement:{style:{setProperty(){}}},querySelector:el,createElement:()=>el('x'+Math.random())},addEventListener(){},matchMedia:()=>({matches:!!process.env.TOUCH}),
+Object.assign(globalThis,{document:{documentElement:{style:{setProperty(){}}},querySelector:el,querySelectorAll:()=>[],createElement:()=>el('x'+Math.random())},addEventListener(){},matchMedia:()=>({matches:!!process.env.TOUCH}),
  localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v},requestAnimationFrame(){},Image:class{constructor(){this.complete=true;this.naturalWidth=256}set src(v){}}});
 process.on('uncaughtException',e=>{console.log('CRASH',e.message,e.stack.split('\n').slice(0,4).join('\n'));process.exit(1)});
 process.on('unhandledRejection',e=>{console.log('CRASH',e&&e.stack||e);process.exit(1)});
@@ -20,9 +20,40 @@ let fails=0;const ok=(c,m)=>{if(!c){fails++;console.log('FAIL',m)}else console.l
 loadSheet('hero','x.png',{fw:64,fh:96,anims:{idle:{row:0,n:4,fps:6},walk:{row:1,n:6,fps:10},attack:{row:2,n:4,fps:14},hurt:{row:3,n:2,fps:8}}});
 loadSheet('item_sword','x.png',{fw:64,fh:96,anims:{idle:{row:0,n:4,fps:6},walk:{row:1,n:6,fps:10},attack:{row:2,n:4,fps:14},hurt:{row:3,n:2,fps:8}}});
 newGame();draw();
-if(window.joySet){joySet(130,70);ok(K.d&&KP.d&&!K.q&&!K.z&&!K.s,'joystick: right');joySet(70,10);ok(K.z&&!K.d,'joystick: up');joySet(70,70);ok(!K.d&&!K.q&&!K.z&&!K.s,'joystick: centred = stop');joySet(10,70);ok(K.q,'joystick: left');joySet(70,130);ok(K.s,'joystick: down');
- delete KP.d;joySet(130,70);joySet(70,70);delete KP.d;joySet(130,70);ok(KP.d,'joystick: second flick registers a fresh press (dash)');
- tbUpdate();ok(TB.length==4&&TB[0][3]=='J'&&TB[1][3]=='K'&&TB[2][3]=='L'&&TB[3][3]=='H','skill buttons ordered J K L H like the HUD');process.exit(fails?1:0)}
+if(window.joySet){const D=['left','right','up','down'];joySet(130,70);ok(down('right')&&press('right')&&!down('left')&&!down('up')&&!down('down'),'joystick: right');joySet(70,10);ok(down('up')&&!down('right'),'joystick: up');joySet(70,70);ok(!D.some(down),'joystick: centred = stop');joySet(10,70);ok(down('left'),'joystick: left');joySet(70,130);ok(down('down'),'joystick: down');
+ endFrame();joySet(130,70);joySet(70,70);endFrame();joySet(130,70);ok(press('right'),'joystick: second flick registers a fresh press (dash)');joyReset();endFrame();
+ tbUpdate();ok(TB.length==4&&TB[0][3]=='J'&&TB[1][3]=='K'&&TB[2][3]=='L'&&TB[3][3]=='H','skill buttons ordered J K L H like the HUD');
+ const bj=TB[0][0];bj.ontouchstart({preventDefault(){}});ok(press('a1')&&down('a1'),'touch button J = ability 1 action');bj.ontouchend({preventDefault(){}});ok(!down('a1'),'touch button released');endFrame();
+ setKey('a1','u');bj.ontouchstart({preventDefault(){}});ok(press('a1'),'touch button still works after the key is remapped');bj.ontouchend({preventDefault(){}});endFrame();resetBindings();
+ const acts=new Set(TOUCH.buttons.map(b=>b[1]).concat(D));ok(ACTIONS.filter(a=>a!='mute').every(a=>acts.has(a)),'touch covers every action (mute is in the menu)');
+ CA.size(1);ok(BIND.touch.scale==1.1&&TB[0][0].style.width==Math.round(76*1.1)+'px','touch size +10% rebuilds the pad');CA.hand();ok(BIND.touch.leftHanded&&TB[0][0].style.left==Math.round(22*1.1)+'px'&&TB[0][0].style.right=='auto','left-handed: buttons move to the left');CA.reset();ok(!BIND.touch.leftHanded&&BIND.touch.scale==1,'reset restores touch layout');
+ process.exit(fails?1:0)}
+// ---- CONTROLS: remapping, gamepad, labels ----
+{const kd=k=>kdown({key:k,target:{},preventDefault(){}}),ku=k=>kup({key:k,target:{}});
+ ok(keyName('act')=='E'&&controlsHint().includes('Z/Q/S/D move'),'default AZERTY labels');
+ ok(setKey('jump','u')===null&&BIND.keys.jump=='u','remap jump to U');kd('u');ok(press('jump')&&down('jump'),'U now jumps');ku('u');for(const k in KP)delete KP[k];
+ ok(setKey('a1','k')=='a2'&&BIND.keys.a2=='j','binding a used key swaps the two actions');ok(setKey('a1','escape')===false&&BIND.keys.a1=='k','reserved keys refused');
+ ok(JSON.parse(store['bbg_controls']).keys.jump=='u'&&!JSON.parse(store['bbg']||'{}').keys,'controls saved apart from the game save');
+ BIND.keys.jump='x';loadBindings();ok(BIND.keys.jump=='u','controls reload from storage');
+ setKey('act','f');ok(keyName('act')=='F'&&controlsHint().includes('F interact'),'hints follow the remap');
+ resetBindings();ok(BIND.keys.jump==' '&&BIND.keys.a1=='j'&&BIND.keys.act=='e','reset to defaults');
+ menu('controls');ok(E['#ui'].innerHTML.includes('Controls')&&ACTIONS.every(a=>E['#ui'].innerHTML.includes(ACTION_NAMES[a])),'CONTROLS tab lists every action');
+ CA.key('jump');menu('controls');ok(E['#ui'].innerHTML.includes('press a key'),'waiting for a key');kd('p');ok(BIND.keys.jump=='p'&&!KP.p,'captured key is not sent to the game');resetBindings();
+ CA.key('jump');closeUI();kd('p');ok(BIND.keys.jump==' '&&KP.p,'closing the menu cancels the capture');for(const k in KP)delete KP[k];K.p=0;
+ // gamepad (standard mapping) — fake navigator.getGamepads
+ const pad={id:'Test pad',connected:true,axes:[0,0,0,0],buttons:Array.from({length:17},()=>({pressed:false,value:0}))};
+ Object.defineProperty(globalThis.navigator,'getGamepads',{value:()=>[pad],configurable:true});
+ const bt=(i,v)=>{pad.buttons[i].pressed=v;pad.buttons[i].value=v?1:0};const frame=()=>{pollGamepad();};
+ frame();ok(PADSTATE.connected,'gamepad detected');
+ bt(2,1);frame();ok(press('a1')&&down('a1'),'X = ability 1');endFrame();frame();ok(!press('a1')&&down('a1'),'held, pressed only once');bt(2,0);frame();ok(!down('a1'),'released');endFrame();
+ pad.axes[0]=.9;frame();ok(down('right'),'left stick right = move right');pad.axes[0]=0;bt(14,1);frame();ok(down('left'),'D-pad left = move left');bt(14,0);frame();endFrame();
+ ok(keyName('a1')=='X'&&keyName('act')=='RT','HUD labels switch to the gamepad');
+ CA.pad('jump');frame();bt(3,1);frame();ok(BIND.pad.jump==3&&BIND.pad.a2==0,'remap gamepad: Y now jumps, A takes the old Y action');bt(3,0);frame();endFrame();
+ const x0=P.x;pad.axes[0]=1;for(let i=0;i<30;i++){frame();update(1/60);endFrame()}pad.axes[0]=0;frame();ok(P.x>x0+20,'player walks with the stick');
+ bt(9,1);frame();update(1/60);endFrame();ok(E['#ui'].style.display=='block','Start opens the menu');frame();update(1/60);endFrame();bt(9,0);frame();endFrame();
+ bt(9,1);frame();update(1/60);endFrame();ok(E['#ui'].style.display!='block','Start closes the menu');bt(9,0);frame();endFrame();
+ {const J=BIND.pad.jump;menu('equip');bt(J,1);frame();endFrame();closeUI();frame();ok(!press('jump')&&!down('jump'),'jump button held while a menu closes does not jump');bt(J,0);frame();bt(J,1);frame();ok(press('jump'),'pressed again: jumps');bt(J,0);frame();endFrame()}
+ resetBindings();Object.defineProperty(globalThis.navigator,'getGamepads',{value:()=>[],configurable:true});frame();ok(!PADSTATE.connected&&keyName('a1')=='J','unplugged: back to keyboard labels');}
 startMusic();clearInterval(mus);mus=null;for(let i=0;i<64;i++)playStep(i,0);Object.keys(SFX).forEach(k=>{if(k!='cast')SFX[k]()});Object.keys(ABIL).forEach(id=>SFX.cast(id));ok(true,'sound synth runs (music steps + all sfx)');
 menu('items');ok(E['#ui'].innerHTML.includes('<img'),'item icons in menus');
 menu('tree');ok(E['#ui'].innerHTML.includes('data-t=')&&!E['#ui'].innerHTML.includes('Storm Call'),'tree has hover text; boss skill hidden until equipped');

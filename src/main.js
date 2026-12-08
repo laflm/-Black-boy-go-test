@@ -79,6 +79,10 @@ import './ui/shop-menu.js';
 import './ui/arcade-menu.js';
 import './ui/title-menu.js';
 import './core/loop.js';
+import './input/action-state.js';
+import './input/bindings.js';
+import './input/gamepad.js';
+import './ui/controls-menu.js';
 // 2) names used by the boot code below
 import { autoPack } from './sprites/sprite-loader.js';
 import { fitScreen } from './core/screen-fit.js';

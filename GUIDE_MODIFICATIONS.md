@@ -22,7 +22,7 @@ ES modules do not load from a double-clicked `index.html` (file://).
 | I want to change… | File |
 |---|---|
 | Title, colors, fonts (identity) | `src/config/identity.js` |
-| Keys (AZERTY), touch buttons | `src/config/controls.js` |
+| Default controls: keys (AZERTY), gamepad buttons, touch layout | `src/config/controls.js` (remap screen: `src/ui/controls-menu.js`) |
 | Player start kit, revive rules, stat list, XP curve, upgrade costs | `src/config/gameplay.js` |
 | Save key / saved fields | `src/config/save.js` |
 | Volume | `src/config/audio.js` |
@@ -51,9 +51,9 @@ ES modules do not load from a double-clicked `index.html` (file://).
   the mute flags (`setMuteS`, `setMuteM`).
 - **Menu buttons** are HTML strings with `onclick="..."`. Those run in the global scope, so any function they call
   must be listed in `src/ui/inline-handlers.js`. Easiest: add your action to the `A` object in
-  `src/ui/actions.js` (already global) and write `onclick="A.myAction()"`.
-- **New file?** Add `import './folder/my-file.js';` to `src/main.js` and its path to the `CORE` list in
-  `service-worker.js` (offline cache), then bump `VERSION` there.
+  `src/ui/actions.js` (already global) and write `onclick="A.myAction()"`. The CONTROLS screen uses `CA` the same way.
+- **New file?** Add `import './folder/my-file.js';` to `src/main.js`, then run `node tools/update-sw.js bbg-vN`
+  (adds every file to the offline cache list of `service-worker.js` and bumps its version).
 
 ---
 
@@ -72,15 +72,35 @@ export const IDENTITY={
 To use another web font, also change the Google Fonts `<link>` in `index.html`. The install name/colors of the PWA are
 in `manifest.webmanifest` and `<meta name="theme-color">` in `index.html`.
 
-## 2. Keys and touch buttons — `src/config/controls.js`
-```js
-export const KEYS={left:'q',right:'d',up:'z',down:'s',jump:' ',a1:'j',a2:'k',a3:'l',use:'i',next:'o',act:'e',menu:'m',mute:'n',sp:'h'};
-```
-**Example — set skill on U instead of H:** `sp:'u'`. Arrow keys always work too (`src/input/keyboard.js`).
+## 2. Controls: touch, keyboard, gamepad — `src/config/controls.js`
+The game never reads a key directly: it asks `down('jump')` / `press('jump')` (`src/input/keyboard.js`), and three
+devices feed those **actions**: keyboard (`KEYS`), touch (`TOUCH.buttons` + joystick), gamepad (`PAD`).
+Actions: `left right up down jump a1 a2 a3 sp use next act menu mute` (`ACTIONS`, names in `ACTION_NAMES`).
 
-Touch buttons: `TOUCH.buttons` = `[label, key, right px, bottom px, size px, ability slot]`.
-**Example — bigger jump button:** `['JMP',' ',104,96,70]`. `TOUCH.joyThreshold` = how far the joystick must be pushed (0..1).
-(Step 2 of the charter will add remapping and gamepad support.)
+**Players remap everything in-game**: menu (M / ☰ / Start) → **CONTROLS** tab, or **🎮 Controls** on the title screen.
+Click a ⌨️ or 🎮 button, then press the new key / gamepad button (Esc cancels). If that key is already used, the two
+actions swap. Touch: button size (70–140 %) and left-handed mode. Choices are saved in localStorage `bbg_controls`
+(separate from the game save `bbg`). "Reset all controls" restores the defaults below.
+
+**Change a default key:** `KEYS={...,sp:'u'}` (values are `KeyboardEvent.key` in lower case: `' '` = space,
+`'arrowleft'`, `'enter'`…). Arrow keys always move (`KEYS_ALT`). Keys players may not take: `KEYS_RESERVED`.
+
+**Change a default gamepad button:** `PAD={...,jump:1}` (standard mapping: 0 A, 1 B, 2 X, 3 Y, 4 LB, 5 RB, 6 LT, 7 RT,
+8 Back, 9 Start, 12–15 D-pad). Stick dead zone: `PAD_STICK.deadzone`. In menus the D-pad/stick moves a yellow
+highlight, `PAD_MENU.confirm` (A) clicks, `PAD_MENU.back` (B) closes, Start opens/closes the menu.
+
+**Change the touch layout:** `TOUCH.buttons` = `[label, action, right px, bottom px, size px, ability slot]`.
+Example — bigger jump button: `['JMP','jump',104,96,70]`. Add a mute button: `['🎵','mute',190,182,44]`.
+Joystick: `TOUCH.joySize`, `TOUCH.joyThreshold` (0..1). Size limits: `TOUCH.scaleMin/scaleMax`.
+
+**Add a new action** (example: taunt on T / button R3):
+1. `ACTIONS` add `'taunt'`, `ACTION_NAMES.taunt='Taunt'`, `KEYS.taunt='t'`, `PAD.taunt=11`, optionally a touch button `['😜','taunt',...]`.
+2. Use it in the game: `if(press('taunt'))say('Come at me!')` (e.g. in `Player.update`, `src/entities/player.js`).
+It appears in the CONTROLS menu automatically.
+
+**On-screen key hints** (`[E]`, `J K L` under the skills, title help line) come from `keyName(action)` /
+`controlsHint()` in `src/input/bindings.js`: they follow the remaps and switch to gamepad names (X, RT…) when a
+gamepad is used, or to the touch button labels on phones.
 
 ## 3. Add an item — `src/data/items.js`
 ```js
@@ -169,5 +189,5 @@ side and `nr.on('boom',m=>{...})` inside `mpJoin()`. Revive: `src/multiplayer/re
 Transport: `src/multiplayer/peer-room.js` (PeerJS, script tag in `index.html`).
 
 ## 11. Release checklist
-1. Run the three tests. 2. New/renamed file in `src/`? update `CORE` in `service-worker.js`.
-3. Bump `VERSION` in `service-worker.js`. 4. Upload the folder (file names are lowercase, no spaces).
+1. Run the three tests. 2. Run `node tools/update-sw.js bbg-vN` (N = next number; current: `bbg-v3`).
+3. (nothing else to bump) 4. Upload the folder (file names are lowercase, no spaces).

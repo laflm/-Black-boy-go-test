@@ -4,9 +4,11 @@ import { MP, mpSend } from '../multiplayer/multiplayer.js';
 import { cur } from '../core/state.js';
 import { save } from '../save/save.js';
 import { A } from './actions.js';
+import { CA } from './controls-menu.js';
+import { clearPadFocus } from '../input/gamepad.js';
 
 export const ui=h=>{$('#ui').innerHTML=h;$('#ui').style.display='block';const n=$('#ui .nav');(document.documentElement||{style:{setProperty(){}}}).style.setProperty('--nh',((n&&n.offsetHeight)||56)+14+'px')}; // --nh = navbar height so sticky parts stay below it
-export function closeUI(){MP.menu=0;if(MP.shopOn){MP.shopOn=0;mpSend('shop',{o:0})}MP.shopRx=0;$('#ui').style.display='none';$('#ask').style.display='none';$('#inf').style.display='none'}
+export function closeUI(){CA.cancel();clearPadFocus();MP.menu=0;if(MP.shopOn){MP.shopOn=0;mpSend('shop',{o:0})}MP.shopRx=0;$('#ui').style.display='none';$('#ask').style.display='none';$('#inf').style.display='none'}
 export let QN=1,QMAX=1,QF=null;export function QA(d){QN=d==99?QMAX:cl(QN+d,1,QMAX);QF()}
 export function askQ(label,max,info,yes){QN=1;QMAX=Math.max(1,max);const a=$('#ask');QF=()=>{a.innerHTML=`<div class="p"><h3>${label}</h3><div>Quantity: <button onclick="QA(-1)">−</button> <b>${QN}</b> <button onclick="QA(1)">+</button> <button onclick="QA(99)">Max (${QMAX})</button></div><div>${info(QN)}</div><button onclick="A.y()">Confirm</button> <button class="x" onclick="$('#ask').style.display='none'">Cancel</button></div>`};QF();a.style.display='flex';A.y=()=>{a.style.display='none';yes(QN);save();cur&&cur()}}
 export function ask(m,yes){const a=$('#ask');a.innerHTML=`<div class="p"><h3>${m}</h3><button onclick="A.y()">Yes!</button><button class="x" onclick="$('#ask').style.display='none'">Nope</button></div>`;a.style.display='flex';A.y=()=>{a.style.display='none';yes();save();cur&&cur()}}

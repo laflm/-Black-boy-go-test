@@ -8,6 +8,7 @@ import { openShop, SH } from './shop-menu.js';
 import { openArcade } from './arcade-menu.js';
 import { menu } from './menu.js';
 import { cont, newGame } from './title-menu.js';
+import { CA } from './controls-menu.js';
 
-Object.assign(window,{A,closeUI,ask,QA,$,openShop,openArcade,menu,cont,newGame});
+Object.assign(window,{A,closeUI,ask,QA,$,openShop,openArcade,menu,cont,newGame,CA});
 Object.defineProperty(window,'SH',{get:()=>SH,configurable:true}); // current shop (reassigned at runtime)
