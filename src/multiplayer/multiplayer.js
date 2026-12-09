@@ -14,6 +14,7 @@ import { goStage } from '../game/scenes.js';
 import { closeUI } from '../ui/dialogs.js';
 import { openShop } from '../ui/shop-menu.js';
 import { tr } from '../i18n/i18n.js';
+import { baseId } from '../items/instances.js';
 
 export const MP={on:0,room:null,code:'',na:0,menu:0,fr:0,sf:0,rt:undefined};
 export const mpName=()=>P.nick||'Hero';
@@ -33,7 +34,7 @@ export const mpSend=(t,d)=>{if(MP.on&&MP.room)MP.room.emit(t,d).catch(()=>{})};
 export const mpPeers=()=>MP.on&&MP.room?MP.room.peers().filter(p=>!p.isMe):[];
 export function mpHost(){if(!MP.on)return true;const ps=MP.room.peers().filter(p=>p.presence&&p.presence.t0!=null).sort((a,b)=>a.presence.t0-b.presence.t0||(a.peer<b.peer?-1:1));return !ps.length||ps[0].sameTab}
 export const mpSc=()=>S?(S.lobby?'L':P.cur+':'+S.si):'';
-export function mpPres(){if(!MP.on||!S)return;MP.room.presence({n:mpName(),x:P.x|0,z:P.gz|0,j:P.jh|0,f:P.face,v:P.vx|0,s:+P.swing.toFixed(2),ht:P.hit>0?1:0,h:P.hp|0,m:P.maxHp,l:P.lvl,e:P.equip,sc:mpSc(),t0:MP.t0,id:MP.id,sh:MP.shopOn?1:0,ig:G=='intro'?1:0,ir:MP.ir?1:0,rv:MP.rv?[MP.rv.id,+(MP.rv.t/3).toFixed(2)]:null}).catch(()=>{})}
+export function mpPres(){if(!MP.on||!S)return;MP.room.presence({n:mpName(),x:P.x|0,z:P.gz|0,j:P.jh|0,f:P.face,v:P.vx|0,s:+P.swing.toFixed(2),ht:P.hit>0?1:0,h:P.hp|0,m:P.maxHp,l:P.lvl,e:Object.fromEntries(Object.entries(P.equip).map(([s,id])=>[s,baseId(id)])),sc:mpSc(),t0:MP.t0,id:MP.id,sh:MP.shopOn?1:0,ig:G=='intro'?1:0,ir:MP.ir?1:0,rv:MP.rv?[MP.rv.id,+(MP.rv.t/3).toFixed(2)]:null}).catch(()=>{})}
 export let PR=null;export const mpAuth=()=>!MP.on||MP.auth;
 export const reviveCost=REVIVE.cost,mpAllDown=()=>mpPeers().filter(q=>q.presence&&q.presence.sc==mpSc()).every(q=>(q.presence.h|0)<=0);
 export const mpHostPeer=()=>{if(!MP.on)return null;const ps=MP.room.peers().filter(q=>q.presence&&q.presence.t0!=null).sort((a,b)=>a.presence.t0-b.presence.t0||(a.peer<b.peer?-1:1));return ps[0]||null};

@@ -14,6 +14,7 @@ your-site/                      <- upload THIS folder to any static host (GitHub
 │  ├─ hero_sheet.png  citizen_sheet.png  robot_sheet.png  flyer_sheet.png  pinata_sheet.png  boss_sheet.png
 │  ├─ gear/item_<id>.png  icons/<id>.png  buildings/*.png
 │  └─ README.md  _overview.png  (not loaded by the game)
+├─ content/                     OPTIONAL  content.json made with GENESIS Engine (levels, items, enemies, texts...)
 ├─ tests/                       NOT needed online: bot-test.js, browser-test.js, lib/bundle.js
 ├─ tools/export-sprites.js      NOT needed online: regenerates sprites/ from the drawn art
 ├─ README.md  GUIDE_MODIFICATIONS.md  DEPLOY.md
@@ -31,4 +32,4 @@ your-site/                      <- upload THIS folder to any static host (GitHub
 `cd your-site && python3 -m http.server 8000` then open http://localhost:8000 (do not double-click index.html: browsers block `fetch` and service workers on file://, so sprites/pack.json would not load).
 
 ## Releasing a new version
-1. Replace the changed files (src/, styles/, sprites/). 2. Run `node tools/update-sw.js bbg-v6` (next number). 3. Upload. Players get "A new version is ready. Reload now?" and keep their saves (localStorage).
+1. Replace the changed files (src/, styles/, sprites/). 2. Run `node tools/update-sw.js bbg-v7` (next number). 3. Upload. Players get "A new version is ready. Reload now?" and keep their saves (localStorage).

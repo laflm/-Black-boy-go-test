@@ -115,7 +115,8 @@ pizza:{name:'Pizza Hat'},        // en.js
 pizza:{name:'Chapeau pizza'},    // fr.js
 ```
 - `slot`: one of `SLOTS` (weapon, shield, head, body, foot, talisman). `shop:1` = sold in shops.
-- Potion: `potion_x:{use:e=>heal(e,80),price:30,pot:1}` + texts `potion_x:{name:'Mega Juice',desc:'+80 HP'}`.
+- Potion: `potion_x:{effect:{heal:80},price:30,pot:1}` + texts `potion_x:{name:'Mega Juice',desc:'+80 HP'}`.
+  Effects are data (`src/items/effects.js` builds them): `{heal:50}`, `{heal:'full'}`, `{buff:{str:5},time:20}`, `{buff:{all:3},time:30}`.
 - Material: `gem:{mat:1,price:50}` + text `gem:{name:'Gem'}`.
 - Item that grants an ability: `abil:'dash'`.
 - Craft it: in `src/data/recipes.js` add `{out:'pizza',lv:2,need:{scrap:5,cog:2}}` (`lv` = bosses beaten).
@@ -144,7 +145,7 @@ A one-time hint when it first appears: add `goblin:''` to `HINTS` (`src/data/hin
 
 ## 5. Add a level — `src/data/levels.js`
 ```js
-{lvl:20,sky:['#fcd','#fef'],
+{lvl:20,theme:'candy',obstacles:['crate'],
  stages:[stg('normal',10,['goblin','robot']),stg('pinata',0,null,{len:1800}),stg('normal',12,['goblin'],{shop:1})],
  boss:{kind:'boss'}},
 ```
@@ -158,8 +159,32 @@ Texts in the language files, inside `levels` (key = position in the list: levels
 wind:{bonus:1,init(S){},update(S,dt){P.x-=40*dt},draw(){}},
 ```
 with `stages.wind:{name:'Gale',rules:'Wind pushes you!'}` in the language files,
-then `stg('wind',8,['robot'])` (a rules popup appears automatically for `bonus:1`). Chests and walls are placed in
-`goStage0()` in `src/game/scenes.js`.
+then `stg('wind',8,['robot'])` (a rules popup appears automatically for `bonus:1`). Chests are placed in
+`goStage0()` in `src/game/scenes.js`; barriers in `src/game/obstacles.js` (see section 5b).
+
+**Order of play (game loop):** levels are played in the order of `LEVELS`. Each level has its lobby (with that level's
+background); the **GO!** gate starts that level (no level choice). Win the boss → lobby of the next level. Die → lobby of
+level 1 (you keep loot, gold and XP). After the last level → back to level 1. Code: `finish()` in `src/game/scenes.js`,
+death in `src/game/update.js`, the gate in `src/buildings/gate.js`. The current level is saved (`P.cur`).
+
+## 5b. Barriers and backgrounds
+**Barriers** — `src/data/obstacles.js`:
+```js
+crate:{hits:1,width:56,gold:[1,4],colors:{body:'#b98a52',dark:'#7a5530',edge:'#000'}},
+```
+`hits` 1 to 3 (each hit counts as 1, whatever the damage). Add a type = add an entry (+ its drawing in `LOOKS` of
+`src/render/obstacles.js`, or just a pack image `obstacle_<type>`). How many: `OBSTACLE_RULES.chance` (one barrier per
+normal stage, default 60 %), `secondChance` for long stages. A level can limit the types: `obstacles:['crate','wall']`.
+
+**Backgrounds** — `src/data/themes.js`: every colour of a level's background (sky gradient, stars, moon, the far
+buildings, windows, red roof trim, ground). Level 1 uses `night`:
+```js
+night:{sky:{top:'#03040b',bottom:'#1a1d3a'},stars:{count:110,color:'#ffffff',minSize:.8,maxSize:2.4,twinkle:2.2,area:.78},
+ moon:{x:540,y:60,r:22,color:'#f4f0d6',glow:'#f4f0d622'},
+ buildings:{colors:['#1b1b21','#26262e','#7a141c'],windows:'#ff2a3d',trim:'#c4161f',...},ground:{color:'#d8c6a4',...}},
+```
+Example — darker ground at night: `ground:{color:'#3a3440'}`. New theme = new entry, then `theme:'name'` on a level.
+Pictures instead of drawings: `sky.image` / `buildings.image` = a sprite key of `sprites/pack.json`.
 
 ## 6. Add an ability — `src/abilities/abilities.js` + `src/data/skill-tree.js`
 ```js
@@ -207,12 +232,41 @@ to `src/config/languages.js`. Korean / Japanese also need `fonts` (ready-made li
 **Fonts:** canvas and menus use `langFonts()` (identity fonts, or the language's own fonts). Long sentences in
 the message box shrink and wrap on 2 lines automatically (`sayBox` in `src/ui/hud.js`).
 
-## 8b. Graphics for GENESIS Engine
-- `genesis/adapter.json` lists every editable picture (key, file, frame size, grid, animations, anchor, notes).
-  Regenerate it with `node tools/make-genesis.js` after changing `sprites/pack.json` or `src/config/asset-contract.js`.
-- `genesis/PATCH_NOTES.md` explains the format and what GENESIS Engine must support.
-- Default pack = `sprites/` (`node tools/export-sprites.js` redraws it from the code art).
-- The bot test fails if the adapter is out of date and checks that an edited `pack.json` is used by the game.
+## 8b. GENESIS Engine: graphics AND content
+Two kinds of files come out of GENESIS Engine, and the game reads both without code changes:
+1. **Sprite pack** → `sprites/` (`pack.json` + PNG): characters, gear, icons, buildings, and optional images for
+   barriers (`obstacle_<type>`), effects (`fx_<kind>`), backgrounds (theme images). Per-sheet animations
+   (`pack.json` → `"anims"`, e.g. a boss with more frames or `intro` / `cast` rows) and sizes (`"dims"`).
+2. **Content pack** → `content/content.json`: levels (order, theme, barriers, stages with mobs / stage types, boss),
+   items (stats, slot, set, ability given, consumable effect, price, shop), enemies and bosses (stats, skin, colour,
+   behaviour pattern, drops, XP, gold), sets, recipes, backgrounds, barriers, spell effects, ability icons / cooldowns,
+   HUD layout, menu look, identity, boss intro, and **every text** in every language. Try one with `?content=<url>`.
+   See `content/README.md` and `content/example-content.json`.
+
+Files for GENESIS: `genesis/adapter.json` (what is editable: sprites + `content.schema` / `content.enums`),
+`genesis/default-content.json` (the game's current content, to open in GENESIS), `genesis/PATCH_NOTES.md`.
+Regenerate them with `node tools/make-genesis.js` after any change to data, config or the pack (the bot test fails if
+they are out of date, applies `default-content.json` to check it changes nothing, and tests an edited content pack).
+
+What GENESIS can NOT create (code needed): new ability behaviours, new boss attack patterns, new stage mechanics,
+new procedural drawings. It picks among the existing ones (`content.enums`).
+
+**Look settings used by GENESIS (also editable by hand):**
+| What | File |
+|---|---|
+| HUD layout (position, size, colour of HP bar, XP, skills, item line, message box, boss bar, cards) | `HUD` in `src/config/hud.js` (negative x/y = from the right/bottom) |
+| Menu look (buttons, outlines, radius, rarity colours) | `src/config/ui-theme.js` |
+| Effects (slash, ring, burst, plus, bolt, projectiles) | `EFFECTS` in `src/data/effects.js` |
+| One spell's effects (tint, size, speed, pack image) | `ABILITY_FX` in `src/data/effects.js`, e.g. `fire:{tint:'#33ccff',scale:1.3}` |
+| Boss intro (timings, size, sheet animation) | `src/config/boss-intro.js` |
+| Per-sheet animations | `SHEET_ANIMS` in `src/config/asset-contract.js` (or `pack.json` → `anims`) |
+
+## 8d. Forge: upgrades are per item
+Upgrading at the forge improves ONE copy only. A plain copy becomes its own item `<id>~<n>` (e.g. `sword~3`) with its
+level in `P.up` (`src/items/instances.js`); it reads name, stats, look, set... from its base item, is drawn with the
+base sprite, and is never listed in shops. Merging consumes one spare plain copy. Old saves (one upgrade shared by every
+copy) are converted on load: each copy becomes its own upgraded item (`src/save/sanitize.js`). Rules / costs:
+`A.upg` in `src/ui/actions.js`, `forgeCost` in `src/items/forge.js`, `itemStat` (+15 % per level) in `src/items/item-stats.js`.
 
 ## 8c. Current content and old saves
 The game currently has **3 levels** (Downtown Rustville, Sewer Circuit, Overlord Tower) and the 3 boss sets that go
@@ -221,7 +275,7 @@ with them (M.E.G.A., Sewer, CEO). Kept for later use but not placed in a level: 
 Recipes with `lv:4` (riot, neonjacket, elixir) unlock only after a 4th boss.
 
 When content is removed, old saves are cleaned when loaded (`src/save/sanitize.js`): unknown items leave the bag,
-equipment and forge levels, unknown abilities leave the skills, mission progress is capped to the existing levels.
+equipment and forge levels, unknown abilities leave the skills, progress / current level are capped to the existing levels.
 
 ## 9. Other common changes
 | Change | Where / example |
@@ -244,5 +298,5 @@ side and `nr.on('boom',m=>{...})` inside `mpJoin()`. Revive: `src/multiplayer/re
 Transport: `src/multiplayer/peer-room.js` (PeerJS, script tag in `index.html`).
 
 ## 11. Release checklist
-1. Run the three tests. 2. Run `node tools/make-genesis.js` then `node tools/update-sw.js bbg-vN` (N = next number; current: `bbg-v5`).
+1. Run the three tests. 2. Run `node tools/make-genesis.js` then `node tools/update-sw.js bbg-vN` (N = next number; current: `bbg-v6`).
 3. (nothing else to bump) 4. Upload the folder (file names are lowercase, no spaces).

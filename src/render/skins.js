@@ -5,12 +5,13 @@ import { IMG, img } from '../sprites/sprite-loader.js';
 import { box, crc, cross, lim, poly, txt } from './ink.js';
 import { BODYDECO } from './body-deco.js';
 import { ITEMS } from '../data/items.js';
+import { baseId } from '../items/instances.js';
 
 export const SKINS={ // (flyer + pinata skins added below)
  flyer(e){const fl=Math.sin(e.t*22)*16;[-1,1].forEach(d=>poly('#cde',[[d*10,-52],[d*40,-70+fl],[d*46,-48+fl*.6],[d*12,-40]]));box(-14,-62,28,26,e.col||'#fff',12);cross(-5,-50,4,'#e11',1);c.strokeStyle='#000';c.lineWidth=7;c.beginPath();c.arc(7,-50,4,0,7);c.stroke();c.strokeStyle='#e11';c.lineWidth=3;c.stroke();lim(0,-62,0,-74,'#999');box(-10,-78,20,5,'#999',2)},
  pinata(e){const w=Math.sin(e.t*8)*4;box(-12+w,-24,9,24,'#fc3',4);box(4-w,-24,9,24,'#f6a',4);box(-22,-62,44,40,'#f6a',16);[[-14,-48],[0,-40],[14,-52]].forEach(a=>crc(a[0],a[1],5,'#fd3'));box(-16,-86,32,28,'#fc3',12);cross(-6,-74,4,'#000',1);cross(6,-74,4,'#000',1);poly('#f6a',[[-12,-86],[-8,-100],[-2,-86]]);poly('#6cf',[[2,-86],[8,-100],[12,-86]])}, // each draws one entity with feet at (0,0), facing right
  hero(e){const L=e.equip,it=q=>L[q]&&ITEMS[L[q]],ic=q=>it(q)?.color,w=Math.abs(e.vx)>20?Math.sin(e.t*14)*6:0,sk=e.skinCol||'#8a6a4f',red=e.eyec;
-  const part=q=>{const t=it(q);if(t&&IMG['item_'+L[q]]){img('item_'+L[q],0,0,60,90);return}
+  const part=q=>{const t=it(q);if(t&&IMG['item_'+baseId(L[q])]){img('item_'+baseId(L[q]),0,0,60,90);return}
    if(q=='foot')[-14+w,14-w].forEach(x=>{box(x-13,-17,28,17,ic('foot')||'#4a4a4e',9);c.strokeStyle='#fff7';c.lineWidth=3;c.beginPath();c.arc(x+6,-8,4,0,5);c.stroke();c.lineWidth=2;c.beginPath();c.moveTo(x-6,-14);c.lineTo(x,-12);c.moveTo(x-4,-10);c.lineTo(x+2,-8);c.stroke()});
    if(q=='body'){if(t&&t.look=='cape')poly(t.color,[[-12,-58],[-36,-14],[-6,-22],[10,-22],[36,-14],[12,-58]]);lim(-16,-54,-27,-34+w*.6,sk);lim(16,-54,27,-34-w*.6,sk);crc(-27,-32+w*.6,5,sk);crc(27,-32-w*.6,5,sk);
     box(-17,-34,34,18,e.pants||'#55565a',7);box(-17,-62,34,34,t&&t.look!='cape'?t.color:(e.shirt||'#a0a0a4'),8);c.strokeStyle='#000';c.lineWidth=3;c.beginPath();c.moveTo(-8,-62);c.lineTo(0,-54);c.lineTo(8,-62);c.stroke();if(t&&BODYDECO[t.look])BODYDECO[t.look]();}

@@ -1,5 +1,7 @@
-// src/data/items.js — DATA — every item: equipment, potions, materials (name, slot, stats, color, price, look, set).
-import { STATS } from '../config/gameplay.js';
+// src/data/items.js — DATA — every item (texts in src/i18n/lang/*.js under items.<id>).
+// Equipment: slot (weapon shield head body foot talisman), stats {str,def,spd,haste,int,acc,chance}, color, look (drawing),
+//   price, shop:1 (sold in shops), set:'mega' (boss set piece), abil:'storm' (ability given while equipped).
+// Consumable: pot:1 + effect {heal:50 | heal:'full', buff:{str:5} (or {all:3}), time:20 (seconds)}. Material: mat:1.
 export const heal=(e,n)=>{e.hp=Math.min(e.maxHp,e.hp+n)};
 export const ITEMS={
  sword:{slot:'weapon',stats:{str:3},color:'#bbb',price:30,shop:1},
@@ -51,9 +53,9 @@ export const ITEMS={
  gearheart:{slot:'talisman',stats:{def:5,chance:2},color:'#fb4',price:240},
  quantum:{slot:'talisman',stats:{acc:5,chance:5},color:'#6ff',price:300},
  cryocore:{slot:'talisman',stats:{int:6,def:2},color:'#9df',price:260,shop:1},
- potion_luck:{use:e=>e.buffs.push({s:'chance',v:8,t:25}),price:45,pot:1},
- potion_mega:{use:e=>heal(e,9999),price:110,pot:1},
- elixir:{use:e=>STATS.forEach(q=>e.buffs.push({s:q,v:3,t:30})),price:120,pot:1},
+ potion_luck:{effect:{buff:{chance:8},time:25},price:45,pot:1},
+ potion_mega:{effect:{heal:'full'},price:110,pot:1},
+ elixir:{effect:{buff:{all:3},time:30},price:120,pot:1},
  megahelm:{slot:'head',stats:{def:6,str:2},color:'#eee',look:'megahead',price:420,set:'mega'},
  megaplate:{slot:'body',stats:{def:9,str:2},color:'#ddd',look:'megaplate',price:460,set:'mega'},
  sewerhat:{slot:'head',stats:{def:6,int:3},color:'#7a6',look:'sewerhat',price:500,set:'sewer'},
@@ -65,11 +67,11 @@ export const ITEMS={
  
  
  
- potion_haste:{use:e=>e.buffs.push({s:'haste',v:4,t:20}),price:35,pot:1},
- potion_big:{use:e=>heal(e,150),price:60,pot:1},
- potion_def:{use:e=>e.buffs.push({s:'def',v:5,t:20}),price:35,pot:1},
- potion_int:{use:e=>e.buffs.push({s:'int',v:5,t:20}),price:35,pot:1},
- potion_hp:{use:e=>heal(e,50),price:20,pot:1},
- potion_str:{use:e=>e.buffs.push({s:'str',v:5,t:20}),price:35,pot:1},
- potion_spd:{use:e=>e.buffs.push({s:'spd',v:3,t:20}),price:35,pot:1},
+ potion_haste:{effect:{buff:{haste:4},time:20},price:35,pot:1},
+ potion_big:{effect:{heal:150},price:60,pot:1},
+ potion_def:{effect:{buff:{def:5},time:20},price:35,pot:1},
+ potion_int:{effect:{buff:{int:5},time:20},price:35,pot:1},
+ potion_hp:{effect:{heal:50},price:20,pot:1},
+ potion_str:{effect:{buff:{str:5},time:20},price:35,pot:1},
+ potion_spd:{effect:{buff:{spd:3},time:20},price:35,pot:1},
  core:{mat:1,price:80},core2:{mat:1,price:100},core3:{mat:1,price:140},scrap:{mat:1,price:4},cog:{mat:1,price:8},chip:{mat:1,price:20}};

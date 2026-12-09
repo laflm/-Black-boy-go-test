@@ -1,0 +1,2971 @@
+{
+ "format": "bbg-content",
+ "version": 1,
+ "items": {
+  "sword": {
+   "slot": "weapon",
+   "stats": {
+    "str": 3
+   },
+   "color": "#bbb",
+   "price": 30,
+   "shop": 1
+  },
+  "goldsword": {
+   "slot": "weapon",
+   "stats": {
+    "str": 7
+   },
+   "color": "#fd2",
+   "price": 120,
+   "shop": 1
+  },
+  "sunblade": {
+   "slot": "weapon",
+   "stats": {
+    "str": 9,
+    "haste": 2
+   },
+   "color": "#f93",
+   "look": "sun",
+   "price": 300,
+   "set": "mega",
+   "abil": "dash"
+  },
+  "stormrod": {
+   "slot": "weapon",
+   "stats": {
+    "str": 6,
+    "int": 6
+   },
+   "color": "#ff6",
+   "look": "bolt",
+   "price": 450,
+   "set": "sewer",
+   "abil": "storm"
+  },
+  "voidlance": {
+   "slot": "weapon",
+   "stats": {
+    "str": 13,
+    "def": 2
+   },
+   "color": "#a3f",
+   "look": "lance",
+   "price": 650,
+   "set": "ceo",
+   "abil": "voidpull"
+  },
+  "wshield": {
+   "slot": "shield",
+   "stats": {
+    "def": 2
+   },
+   "color": "#a86",
+   "price": 30,
+   "shop": 1
+  },
+  "bshield": {
+   "slot": "shield",
+   "stats": {
+    "def": 4
+   },
+   "color": "#9cd",
+   "price": 90,
+   "shop": 1
+  },
+  "cap": {
+   "slot": "head",
+   "stats": {
+    "acc": 2
+   },
+   "color": "#c33",
+   "price": 25,
+   "shop": 1
+  },
+  "helm": {
+   "slot": "head",
+   "stats": {
+    "def": 3
+   },
+   "color": "#999",
+   "look": "helm",
+   "price": 80,
+   "shop": 1
+  },
+  "tunic": {
+   "slot": "body",
+   "stats": {
+    "def": 2
+   },
+   "color": "#47a",
+   "price": 40,
+   "shop": 1
+  },
+  "plate": {
+   "slot": "body",
+   "stats": {
+    "def": 5
+   },
+   "color": "#bbb",
+   "price": 110,
+   "shop": 1
+  },
+  "boots": {
+   "slot": "foot",
+   "stats": {
+    "spd": 2
+   },
+   "color": "#3b5",
+   "price": 40,
+   "shop": 1
+  },
+  "greaves": {
+   "slot": "foot",
+   "stats": {
+    "def": 2,
+    "spd": -1
+   },
+   "color": "#555",
+   "price": 50,
+   "shop": 1
+  },
+  "charm": {
+   "slot": "talisman",
+   "stats": {
+    "int": 4
+   },
+   "color": "#a6f",
+   "price": 90,
+   "shop": 1
+  },
+  "clover": {
+   "slot": "talisman",
+   "stats": {
+    "acc": 4,
+    "haste": 1,
+    "chance": 3
+   },
+   "color": "#4d4",
+   "price": 100,
+   "shop": 1
+  },
+  "axe": {
+   "slot": "weapon",
+   "stats": {
+    "str": 6,
+    "haste": -1
+   },
+   "color": "#c96",
+   "look": "axe",
+   "price": 70,
+   "shop": 1
+  },
+  "katana": {
+   "slot": "weapon",
+   "stats": {
+    "str": 5,
+    "haste": 2
+   },
+   "color": "#8ef",
+   "price": 110,
+   "shop": 1
+  },
+  "wand": {
+   "slot": "weapon",
+   "stats": {
+    "int": 5,
+    "acc": 1
+   },
+   "color": "#e8f",
+   "look": "wand",
+   "price": 85,
+   "shop": 1
+  },
+  "vampfang": {
+   "slot": "weapon",
+   "stats": {
+    "str": 8,
+    "haste": 1
+   },
+   "color": "#c24",
+   "price": 500,
+   "set": "mega",
+   "abil": "drain"
+  },
+  "meteorstaff": {
+   "slot": "weapon",
+   "stats": {
+    "int": 9
+   },
+   "color": "#f80",
+   "look": "wand",
+   "price": 700,
+   "set": "ceo",
+   "abil": "meteor"
+  },
+  "tower": {
+   "slot": "shield",
+   "stats": {
+    "def": 6,
+    "spd": -1
+   },
+   "color": "#aab",
+   "price": 140,
+   "shop": 1
+  },
+  "lid": {
+   "slot": "shield",
+   "stats": {
+    "def": 1,
+    "haste": 1
+   },
+   "color": "#ccc",
+   "look": "round",
+   "price": 20,
+   "shop": 1
+  },
+  "crown": {
+   "slot": "head",
+   "stats": {
+    "int": 3,
+    "acc": 3
+   },
+   "color": "#fd3",
+   "look": "crown",
+   "price": 130,
+   "shop": 1
+  },
+  "wizhat": {
+   "slot": "head",
+   "stats": {
+    "int": 5
+   },
+   "color": "#85c",
+   "look": "cone",
+   "price": 100,
+   "shop": 1
+  },
+  "visor": {
+   "slot": "head",
+   "stats": {
+    "acc": 4
+   },
+   "color": "#3cf",
+   "look": "visor",
+   "price": 70,
+   "shop": 1
+  },
+  "hoodie": {
+   "slot": "body",
+   "stats": {
+    "def": 3,
+    "haste": 1
+   },
+   "color": "#e85",
+   "price": 60,
+   "shop": 1
+  },
+  "cape": {
+   "slot": "body",
+   "stats": {
+    "def": 3,
+    "spd": 1
+   },
+   "color": "#d33",
+   "look": "cape",
+   "price": 120,
+   "shop": 1
+  },
+  "robe": {
+   "slot": "body",
+   "stats": {
+    "int": 4,
+    "def": 1
+   },
+   "color": "#85c",
+   "price": 75,
+   "shop": 1
+  },
+  "rocket": {
+   "slot": "foot",
+   "stats": {
+    "spd": 4
+   },
+   "color": "#f63",
+   "price": 130,
+   "shop": 1
+  },
+  "slippers": {
+   "slot": "foot",
+   "stats": {
+    "def": 1,
+    "spd": 1
+   },
+   "color": "#fbd",
+   "price": 25,
+   "shop": 1
+  },
+  "rabbit": {
+   "slot": "talisman",
+   "stats": {
+    "chance": 6
+   },
+   "color": "#e9c",
+   "price": 90,
+   "shop": 1
+  },
+  "amulet": {
+   "slot": "talisman",
+   "stats": {
+    "def": 3
+   },
+   "color": "#f55",
+   "price": 110,
+   "shop": 1
+  },
+  "dice": {
+   "slot": "talisman",
+   "stats": {
+    "acc": 3,
+    "haste": 2,
+    "chance": 3
+   },
+   "color": "#fff",
+   "price": 120,
+   "shop": 1
+  },
+  "mace": {
+   "slot": "weapon",
+   "stats": {
+    "str": 9
+   },
+   "color": "#bbb",
+   "look": "axe",
+   "price": 150,
+   "shop": 1
+  },
+  "rapier": {
+   "slot": "weapon",
+   "stats": {
+    "str": 5,
+    "haste": 3,
+    "acc": 2
+   },
+   "color": "#cfe",
+   "price": 170,
+   "shop": 1
+  },
+  "riot": {
+   "slot": "shield",
+   "stats": {
+    "def": 8,
+    "spd": -1
+   },
+   "color": "#68a",
+   "price": 260,
+   "shop": 1
+  },
+  "mirror": {
+   "slot": "shield",
+   "stats": {
+    "def": 5,
+    "int": 4
+   },
+   "color": "#dff",
+   "price": 240,
+   "shop": 1
+  },
+  "phones": {
+   "slot": "head",
+   "stats": {
+    "haste": 3,
+    "acc": 3
+   },
+   "color": "#f6d",
+   "look": "phones",
+   "price": 190,
+   "shop": 1
+  },
+  "icecrown": {
+   "slot": "head",
+   "stats": {
+    "def": 4,
+    "int": 6
+   },
+   "color": "#9df",
+   "look": "crown",
+   "price": 300
+  },
+  "neonjacket": {
+   "slot": "body",
+   "stats": {
+    "def": 6,
+    "haste": 2
+   },
+   "color": "#f6d",
+   "price": 220,
+   "shop": 1
+  },
+  "frostplate": {
+   "slot": "body",
+   "stats": {
+    "def": 10
+   },
+   "color": "#9df",
+   "price": 300
+  },
+  "neonkicks": {
+   "slot": "foot",
+   "stats": {
+    "spd": 3,
+    "haste": 3
+   },
+   "color": "#6ff",
+   "price": 210,
+   "shop": 1
+  },
+  "mecha": {
+   "slot": "foot",
+   "stats": {
+    "spd": 5,
+    "def": 2
+   },
+   "color": "#778",
+   "price": 280,
+   "shop": 1
+  },
+  "gearheart": {
+   "slot": "talisman",
+   "stats": {
+    "def": 5,
+    "chance": 2
+   },
+   "color": "#fb4",
+   "price": 240
+  },
+  "quantum": {
+   "slot": "talisman",
+   "stats": {
+    "acc": 5,
+    "chance": 5
+   },
+   "color": "#6ff",
+   "price": 300
+  },
+  "cryocore": {
+   "slot": "talisman",
+   "stats": {
+    "int": 6,
+    "def": 2
+   },
+   "color": "#9df",
+   "price": 260,
+   "shop": 1
+  },
+  "potion_luck": {
+   "price": 45,
+   "pot": 1,
+   "effect": {
+    "buff": {
+     "chance": 8
+    },
+    "time": 25
+   }
+  },
+  "potion_mega": {
+   "price": 110,
+   "pot": 1,
+   "effect": {
+    "heal": "full"
+   }
+  },
+  "elixir": {
+   "price": 120,
+   "pot": 1,
+   "effect": {
+    "buff": {
+     "all": 3
+    },
+    "time": 30
+   }
+  },
+  "megahelm": {
+   "slot": "head",
+   "stats": {
+    "def": 6,
+    "str": 2
+   },
+   "color": "#eee",
+   "look": "megahead",
+   "price": 420,
+   "set": "mega"
+  },
+  "megaplate": {
+   "slot": "body",
+   "stats": {
+    "def": 9,
+    "str": 2
+   },
+   "color": "#ddd",
+   "look": "megaplate",
+   "price": 460,
+   "set": "mega"
+  },
+  "sewerhat": {
+   "slot": "head",
+   "stats": {
+    "def": 6,
+    "int": 3
+   },
+   "color": "#7a6",
+   "look": "sewerhat",
+   "price": 500,
+   "set": "sewer"
+  },
+  "sewercoat": {
+   "slot": "body",
+   "stats": {
+    "def": 10,
+    "haste": 1
+   },
+   "color": "#6a5",
+   "look": "sewercoat",
+   "price": 540,
+   "set": "sewer"
+  },
+  "ceohat": {
+   "slot": "head",
+   "stats": {
+    "int": 6,
+    "acc": 3
+   },
+   "color": "#333",
+   "look": "ceohat",
+   "price": 600,
+   "set": "ceo"
+  },
+  "ceosuit": {
+   "slot": "body",
+   "stats": {
+    "def": 12,
+    "int": 3
+   },
+   "color": "#446",
+   "look": "ceosuit",
+   "price": 640,
+   "set": "ceo"
+  },
+  "potion_haste": {
+   "price": 35,
+   "pot": 1,
+   "effect": {
+    "buff": {
+     "haste": 4
+    },
+    "time": 20
+   }
+  },
+  "potion_big": {
+   "price": 60,
+   "pot": 1,
+   "effect": {
+    "heal": 150
+   }
+  },
+  "potion_def": {
+   "price": 35,
+   "pot": 1,
+   "effect": {
+    "buff": {
+     "def": 5
+    },
+    "time": 20
+   }
+  },
+  "potion_int": {
+   "price": 35,
+   "pot": 1,
+   "effect": {
+    "buff": {
+     "int": 5
+    },
+    "time": 20
+   }
+  },
+  "potion_hp": {
+   "price": 20,
+   "pot": 1,
+   "effect": {
+    "heal": 50
+   }
+  },
+  "potion_str": {
+   "price": 35,
+   "pot": 1,
+   "effect": {
+    "buff": {
+     "str": 5
+    },
+    "time": 20
+   }
+  },
+  "potion_spd": {
+   "price": 35,
+   "pot": 1,
+   "effect": {
+    "buff": {
+     "spd": 3
+    },
+    "time": 20
+   }
+  },
+  "core": {
+   "price": 80,
+   "mat": 1
+  },
+  "core2": {
+   "price": 100,
+   "mat": 1
+  },
+  "core3": {
+   "price": 140,
+   "mat": 1
+  },
+  "scrap": {
+   "price": 4,
+   "mat": 1
+  },
+  "cog": {
+   "price": 8,
+   "mat": 1
+  },
+  "chip": {
+   "price": 20,
+   "mat": 1
+  }
+ },
+ "enemies": {
+  "robot": {
+   "skin": "robot",
+   "base": {
+    "str": 4,
+    "def": 1,
+    "spd": 2,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.5,
+   "xp": 8,
+   "gold": [
+    2,
+    6
+   ],
+   "drops": {
+    "scrap": 0.6,
+    "cog": 0.2,
+    "potion_hp": 0.08,
+    "cap": 0.06,
+    "boots": 0.05,
+    "tunic": 0.05,
+    "greaves": 0.04,
+    "potion_haste": 0.03,
+    "slippers": 0.05,
+    "lid": 0.05,
+    "hoodie": 0.04
+   }
+  },
+  "citizen": {
+   "skin": "citizen",
+   "base": {
+    "str": 3,
+    "def": 0,
+    "spd": 2,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.45,
+   "xp": 6,
+   "gold": [
+    1,
+    5
+   ],
+   "drops": {
+    "scrap": 0.4,
+    "chip": 0.05,
+    "wshield": 0.06,
+    "tunic": 0.05,
+    "potion_hp": 0.05,
+    "robe": 0.04,
+    "visor": 0.04,
+    "potion_def": 0.04
+   }
+  },
+  "shooter": {
+   "skin": "robot",
+   "ranged": 1,
+   "base": {
+    "str": 3,
+    "def": 0,
+    "spd": 2,
+    "haste": 1,
+    "int": 0,
+    "acc": 2
+   },
+   "hpMul": 0.4,
+   "xp": 10,
+   "gold": [
+    3,
+    8
+   ],
+   "drops": {
+    "cog": 0.4,
+    "chip": 0.1,
+    "potion_spd": 0.06,
+    "charm": 0.05,
+    "clover": 0.04,
+    "helm": 0.04,
+    "bshield": 0.03,
+    "wand": 0.03,
+    "wizhat": 0.03,
+    "dice": 0.03,
+    "potion_int": 0.04
+   }
+  },
+  "boss": {
+   "skin": "boss",
+   "boss": 1,
+   "pat": "mega",
+   "base": {
+    "str": 8,
+    "def": 4,
+    "spd": 2,
+    "haste": 3,
+    "int": 0,
+    "acc": 2
+   },
+   "hpMul": 6,
+   "xp": 120,
+   "gold": [
+    80,
+    120
+   ],
+   "drops": {
+    "core": 1,
+    "chip": 1,
+    "cog": 1,
+    "potion_str": 1,
+    "plate": 1,
+    "goldsword": 0.7,
+    "megahelm": 0.35,
+    "megaplate": 0.35
+   }
+  },
+  "boss2": {
+   "skin": "boss",
+   "col": "#9e9",
+   "boss": 1,
+   "pat": "charge",
+   "base": {
+    "str": 11,
+    "def": 6,
+    "spd": 3,
+    "haste": 3,
+    "int": 0,
+    "acc": 2
+   },
+   "hpMul": 7,
+   "xp": 300,
+   "gold": [
+    150,
+    220
+   ],
+   "drops": {
+    "core2": 1,
+    "chip": 2,
+    "cog": 2,
+    "bshield": 0.5,
+    "potion_hp": 1,
+    "katana": 0.4,
+    "cape": 0.4,
+    "amulet": 0.3,
+    "sewerhat": 0.35,
+    "sewercoat": 0.35
+   }
+  },
+  "boss3": {
+   "skin": "boss",
+   "col": "#fb7",
+   "boss": 1,
+   "pat": "ceo",
+   "base": {
+    "str": 11,
+    "def": 7,
+    "spd": 3,
+    "haste": 3,
+    "int": 0,
+    "acc": 3
+   },
+   "hpMul": 6,
+   "xp": 700,
+   "gold": [
+    250,
+    350
+   ],
+   "drops": {
+    "core3": 1,
+    "chip": 3,
+    "cog": 3,
+    "potion_str": 1,
+    "potion_spd": 1,
+    "crown": 0.5,
+    "potion_big": 1,
+    "rocket": 0.4,
+    "ceohat": 0.35,
+    "ceosuit": 0.35
+   }
+  },
+  "bat": {
+   "skin": "flyer",
+   "col": "#bbd",
+   "pat": "fly",
+   "base": {
+    "str": 6,
+    "def": 0,
+    "spd": 5,
+    "haste": 2,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.3,
+   "xp": 12,
+   "gold": [
+    3,
+    8
+   ],
+   "drops": {
+    "scrap": 0.4,
+    "cog": 0.2,
+    "potion_haste": 0.04
+   }
+  },
+  "bomber": {
+   "skin": "flyer",
+   "col": "#fa6",
+   "pat": "bomber",
+   "base": {
+    "str": 9,
+    "def": 1,
+    "spd": 4,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.45,
+   "xp": 20,
+   "gold": [
+    6,
+    14
+   ],
+   "drops": {
+    "cog": 0.4,
+    "chip": 0.12,
+    "potion_spd": 0.05
+   }
+  },
+  "shield": {
+   "skin": "robot",
+   "col": "#8ac",
+   "guard": 1,
+   "base": {
+    "str": 7,
+    "def": 5,
+    "spd": 2,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 1,
+   "xp": 20,
+   "gold": [
+    6,
+    14
+   ],
+   "drops": {
+    "scrap": 0.6,
+    "cog": 0.3,
+    "riot": 0.03,
+    "lid": 0.1
+   }
+  },
+  "exploder": {
+   "skin": "robot",
+   "col": "#fa5",
+   "pat": "bomb",
+   "base": {
+    "str": 8,
+    "def": 0,
+    "spd": 5,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.35,
+   "xp": 16,
+   "gold": [
+    4,
+    10
+   ],
+   "drops": {
+    "scrap": 0.5,
+    "cog": 0.25,
+    "chip": 0.08
+   }
+  },
+  "splitter": {
+   "skin": "robot",
+   "col": "#cfc",
+   "split": 1,
+   "base": {
+    "str": 6,
+    "def": 2,
+    "spd": 3,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.8,
+   "xp": 18,
+   "gold": [
+    5,
+    12
+   ],
+   "drops": {
+    "scrap": 0.5,
+    "cog": 0.3
+   }
+  },
+  "mini": {
+   "skin": "robot",
+   "col": "#cfc",
+   "sc": 0.6,
+   "base": {
+    "str": 4,
+    "def": 0,
+    "spd": 5,
+    "haste": 2,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.2,
+   "xp": 4,
+   "gold": [
+    1,
+    3
+   ],
+   "drops": {
+    "scrap": 0.2
+   }
+  },
+  "medic": {
+   "skin": "robot",
+   "col": "#fcc",
+   "pat": "medic",
+   "base": {
+    "str": 2,
+    "def": 1,
+    "spd": 2,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.6,
+   "xp": 24,
+   "gold": [
+    8,
+    16
+   ],
+   "drops": {
+    "chip": 0.2,
+    "potion_hp": 0.2,
+    "potion_big": 0.05
+   }
+  },
+  "pinata": {
+   "skin": "pinata",
+   "pat": "wander",
+   "base": {
+    "str": 0,
+    "def": 0,
+    "spd": 3,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 0.25,
+   "xp": 2,
+   "gold": [
+    5,
+    11
+   ],
+   "drops": {
+    "chip": 0.15
+   }
+  },
+  "drone": {
+   "skin": "robot",
+   "col": "#fc6",
+   "ranged": 1,
+   "base": {
+    "str": 5,
+    "def": 0,
+    "spd": 6,
+    "haste": 3,
+    "int": 0,
+    "acc": 2
+   },
+   "hpMul": 0.35,
+   "xp": 14,
+   "gold": [
+    4,
+    9
+   ],
+   "drops": {
+    "cog": 0.4,
+    "chip": 0.12,
+    "potion_haste": 0.05,
+    "neonkicks": 0.03
+   }
+  },
+  "frostbot": {
+   "skin": "robot",
+   "col": "#9df",
+   "base": {
+    "str": 8,
+    "def": 5,
+    "spd": 2,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 1.3,
+   "xp": 22,
+   "gold": [
+    8,
+    16
+   ],
+   "drops": {
+    "scrap": 0.6,
+    "cog": 0.4,
+    "chip": 0.15,
+    "frostplate": 0.03,
+    "cryocore": 0.03
+   }
+  },
+  "sentinel": {
+   "skin": "robot",
+   "col": "#e99",
+   "ranged": 1,
+   "base": {
+    "str": 7,
+    "def": 3,
+    "spd": 2,
+    "haste": 2,
+    "int": 0,
+    "acc": 3
+   },
+   "hpMul": 0.8,
+   "xp": 26,
+   "gold": [
+    10,
+    20
+   ],
+   "drops": {
+    "cog": 0.5,
+    "chip": 0.2,
+    "potion_big": 0.05,
+    "mirror": 0.04,
+    "mecha": 0.03
+   }
+  },
+  "brute": {
+   "skin": "robot",
+   "col": "#aab",
+   "base": {
+    "str": 6,
+    "def": 4,
+    "spd": 1,
+    "haste": 1,
+    "int": 0,
+    "acc": 0
+   },
+   "hpMul": 1.2,
+   "xp": 16,
+   "gold": [
+    6,
+    12
+   ],
+   "drops": {
+    "scrap": 0.6,
+    "cog": 0.4,
+    "greaves": 0.08,
+    "plate": 0.04,
+    "bshield": 0.05,
+    "tower": 0.04,
+    "axe": 0.04,
+    "rocket": 0.03
+   }
+  }
+ },
+ "sets": {
+  "mega": {
+   "abil": "orbital",
+   "core": "core"
+  },
+  "sewer": {
+   "abil": "flood",
+   "core": "core2"
+  },
+  "ceo": {
+   "abil": "takeover",
+   "core": "core3"
+  }
+ },
+ "itemCores": {
+  "vampfang": "core",
+  "meteorstaff": "core3"
+ },
+ "recipes": [
+  {
+   "out": "sunblade",
+   "need": {
+    "core": 1,
+    "cog": 5,
+    "chip": 3
+   }
+  },
+  {
+   "out": "stormrod",
+   "need": {
+    "core2": 1,
+    "cog": 6,
+    "chip": 5
+   }
+  },
+  {
+   "out": "voidlance",
+   "need": {
+    "core3": 1,
+    "cog": 8,
+    "chip": 8
+   }
+  },
+  {
+   "out": "vampfang",
+   "need": {
+    "core": 2,
+    "cog": 4,
+    "chip": 4
+   }
+  },
+  {
+   "out": "meteorstaff",
+   "need": {
+    "core3": 2,
+    "cog": 6,
+    "chip": 6
+   }
+  },
+  {
+   "out": "plate",
+   "need": {
+    "scrap": 6,
+    "cog": 2
+   }
+  },
+  {
+   "out": "potion_hp",
+   "need": {
+    "scrap": 2
+   }
+  },
+  {
+   "out": "bshield",
+   "need": {
+    "scrap": 4,
+    "chip": 1
+   }
+  },
+  {
+   "out": "katana",
+   "lv": 1,
+   "need": {
+    "scrap": 6,
+    "cog": 4,
+    "chip": 2
+   }
+  },
+  {
+   "out": "tower",
+   "lv": 1,
+   "need": {
+    "scrap": 10,
+    "cog": 4
+   }
+  },
+  {
+   "out": "potion_big",
+   "lv": 1,
+   "need": {
+    "scrap": 4,
+    "chip": 1
+   }
+  },
+  {
+   "out": "cape",
+   "lv": 2,
+   "need": {
+    "cog": 6,
+    "chip": 3
+   }
+  },
+  {
+   "out": "rocket",
+   "lv": 2,
+   "need": {
+    "cog": 5,
+    "chip": 2,
+    "scrap": 6
+   }
+  },
+  {
+   "out": "amulet",
+   "lv": 2,
+   "need": {
+    "chip": 4,
+    "cog": 3
+   }
+  },
+  {
+   "out": "crown",
+   "lv": 3,
+   "need": {
+    "chip": 6,
+    "cog": 6
+   }
+  },
+  {
+   "out": "dice",
+   "lv": 3,
+   "need": {
+    "chip": 5,
+    "cog": 4
+   }
+  },
+  {
+   "out": "riot",
+   "lv": 4,
+   "need": {
+    "scrap": 12,
+    "cog": 6,
+    "chip": 3
+   }
+  },
+  {
+   "out": "neonjacket",
+   "lv": 4,
+   "need": {
+    "cog": 8,
+    "chip": 4
+   }
+  },
+  {
+   "out": "elixir",
+   "lv": 4,
+   "need": {
+    "chip": 3,
+    "cog": 3
+   }
+  },
+  {
+   "out": "megahelm",
+   "lv": 1,
+   "need": {
+    "core": 1,
+    "chip": 6,
+    "cog": 6
+   }
+  },
+  {
+   "out": "megaplate",
+   "lv": 1,
+   "need": {
+    "core": 1,
+    "chip": 6,
+    "cog": 8,
+    "scrap": 10
+   }
+  },
+  {
+   "out": "sewerhat",
+   "lv": 2,
+   "need": {
+    "core2": 1,
+    "chip": 6,
+    "cog": 6
+   }
+  },
+  {
+   "out": "sewercoat",
+   "lv": 2,
+   "need": {
+    "core2": 1,
+    "chip": 6,
+    "cog": 8,
+    "scrap": 10
+   }
+  },
+  {
+   "out": "ceohat",
+   "lv": 3,
+   "need": {
+    "core3": 1,
+    "chip": 8,
+    "cog": 8
+   }
+  },
+  {
+   "out": "ceosuit",
+   "lv": 3,
+   "need": {
+    "core3": 1,
+    "chip": 8,
+    "cog": 10
+   }
+  }
+ ],
+ "levels": [
+  {
+   "lvl": 1,
+   "theme": "night",
+   "stages": [
+    {
+     "type": "normal",
+     "n": 6,
+     "pool": [
+      "robot",
+      "citizen"
+     ],
+     "len": 2400
+    },
+    {
+     "type": "normal",
+     "n": 8,
+     "pool": [
+      "robot",
+      "citizen",
+      "shooter"
+     ],
+     "len": 2700,
+     "shop": 1
+    },
+    {
+     "type": "hazard",
+     "n": 8,
+     "pool": [
+      "robot",
+      "citizen",
+      "shooter",
+      "bat"
+     ],
+     "len": 2700
+    }
+   ],
+   "boss": {
+    "kind": "boss"
+   }
+  },
+  {
+   "lvl": 4,
+   "theme": "sewer",
+   "stages": [
+    {
+     "type": "normal",
+     "n": 8,
+     "pool": [
+      "robot",
+      "brute",
+      "shooter"
+     ],
+     "len": 2700
+    },
+    {
+     "type": "pinata",
+     "n": 0,
+     "pool": null,
+     "len": 1800
+    },
+    {
+     "type": "hazard",
+     "n": 9,
+     "pool": [
+      "citizen",
+      "robot",
+      "shooter",
+      "bat"
+     ],
+     "len": 2850,
+     "shop": 1
+    },
+    {
+     "type": "normal",
+     "n": 10,
+     "pool": [
+      "brute",
+      "shooter",
+      "shield"
+     ],
+     "len": 3000
+    },
+    {
+     "type": "hazard",
+     "n": 10,
+     "pool": [
+      "brute",
+      "shooter",
+      "robot",
+      "bat"
+     ],
+     "len": 3000
+    }
+   ],
+   "boss": {
+    "kind": "boss2"
+   }
+  },
+  {
+   "lvl": 7,
+   "theme": "tower",
+   "stages": [
+    {
+     "type": "conveyor",
+     "n": 10,
+     "pool": [
+      "robot",
+      "brute",
+      "shooter",
+      "exploder"
+     ],
+     "len": 3000
+    },
+    {
+     "type": "normal",
+     "n": 10,
+     "pool": [
+      "brute",
+      "shield",
+      "shooter"
+     ],
+     "len": 3000,
+     "shop": 1
+    },
+    {
+     "type": "rain",
+     "n": 0,
+     "pool": null,
+     "len": 1800
+    },
+    {
+     "type": "conveyor",
+     "n": 11,
+     "pool": [
+      "brute",
+      "shooter",
+      "bomber"
+     ],
+     "len": 3150
+    },
+    {
+     "type": "hazard",
+     "n": 12,
+     "pool": [
+      "brute",
+      "shooter",
+      "shield",
+      "exploder"
+     ],
+     "len": 3300
+    }
+   ],
+   "boss": {
+    "kind": "boss3"
+   }
+  }
+ ],
+ "themes": {
+  "day": {
+   "sky": {
+    "top": "#cfe9f3",
+    "bottom": "#f3ead6"
+   },
+   "stars": {
+    "count": 0
+   },
+   "moon": null,
+   "buildings": {
+    "colors": [
+     "#a89888",
+     "#8a7aa0"
+    ],
+    "windows": "#fd38",
+    "trim": null,
+    "count": 14,
+    "spacing": 140,
+    "width": 90,
+    "minHeight": 90,
+    "heightVariation": 80,
+    "parallax": 0.4
+   },
+   "ground": {
+    "color": "#d8c6a4",
+    "line": "#000",
+    "marks": "#0002",
+    "top": 320
+   }
+  },
+  "sewer": {
+   "sky": {
+    "top": "#3d5a4a",
+    "bottom": "#7a8a5a"
+   },
+   "stars": {
+    "count": 0
+   },
+   "moon": null,
+   "buildings": {
+    "colors": [
+     "#a89888",
+     "#8a7aa0"
+    ],
+    "windows": "#fd38",
+    "trim": null,
+    "count": 14,
+    "spacing": 140,
+    "width": 90,
+    "minHeight": 90,
+    "heightVariation": 80,
+    "parallax": 0.4
+   },
+   "ground": {
+    "color": "#d8c6a4",
+    "line": "#000",
+    "marks": "#0002",
+    "top": 320
+   }
+  },
+  "tower": {
+   "sky": {
+    "top": "#4a2a5a",
+    "bottom": "#a0667a"
+   },
+   "stars": {
+    "count": 0
+   },
+   "moon": null,
+   "buildings": {
+    "colors": [
+     "#a89888",
+     "#8a7aa0"
+    ],
+    "windows": "#fd38",
+    "trim": null,
+    "count": 14,
+    "spacing": 140,
+    "width": 90,
+    "minHeight": 90,
+    "heightVariation": 80,
+    "parallax": 0.4
+   },
+   "ground": {
+    "color": "#d8c6a4",
+    "line": "#000",
+    "marks": "#0002",
+    "top": 320
+   }
+  },
+  "night": {
+   "sky": {
+    "top": "#03040b",
+    "bottom": "#1a1d3a"
+   },
+   "stars": {
+    "count": 110,
+    "color": "#ffffff",
+    "minSize": 0.8,
+    "maxSize": 2.4,
+    "twinkle": 2.2,
+    "area": 0.78,
+    "parallax": 0.05
+   },
+   "moon": {
+    "x": 540,
+    "y": 60,
+    "r": 22,
+    "color": "#f4f0d6",
+    "glow": "#f4f0d622"
+   },
+   "buildings": {
+    "colors": [
+     "#1b1b21",
+     "#26262e",
+     "#7a141c"
+    ],
+    "windows": "#ff2a3d",
+    "trim": "#c4161f",
+    "count": 14,
+    "spacing": 140,
+    "width": 90,
+    "minHeight": 90,
+    "heightVariation": 80,
+    "parallax": 0.4
+   },
+   "ground": {
+    "color": "#d8c6a4",
+    "line": "#000",
+    "marks": "#0002",
+    "top": 320
+   }
+  }
+ },
+ "obstacles": {
+  "crate": {
+   "hits": 1,
+   "width": 56,
+   "gold": [
+    1,
+    4
+   ],
+   "colors": {
+    "body": "#b98a52",
+    "dark": "#7a5530",
+    "edge": "#000"
+   }
+  },
+  "barricade": {
+   "hits": 2,
+   "width": 60,
+   "gold": [
+    2,
+    6
+   ],
+   "colors": {
+    "body": "#e8c547",
+    "stripe": "#d22",
+    "post": "#4a4a52",
+    "edge": "#000"
+   }
+  },
+  "wall": {
+   "hits": 3,
+   "width": 64,
+   "gold": [
+    3,
+    8
+   ],
+   "colors": {
+    "body": "#8a8a96",
+    "dark": "#5e5e6a",
+    "bolt": "#d0d0d8",
+    "edge": "#000"
+   }
+  }
+ },
+ "obstacleRules": {
+  "chance": 0.6,
+  "secondChance": 0.25,
+  "longStage": 2600
+ },
+ "effects": {
+  "slash": {
+   "color": "#ffffff",
+   "width": 11,
+   "radius": 40,
+   "grow": 80,
+   "arc": 2
+  },
+  "ring": {
+   "width": 6,
+   "radius": 10,
+   "grow": 60
+  },
+  "burst": {
+   "count": 8,
+   "spread": 38,
+   "size": 6
+  },
+  "plus": {
+   "size": 26,
+   "rise": 60
+  },
+  "bolt": {
+   "color": "#ffff88",
+   "width": 7,
+   "height": 220,
+   "jitter": 18,
+   "segments": 5
+  },
+  "projectile": {
+   "radius": 10,
+   "outline": "#000000",
+   "trail": 0.7
+  }
+ },
+ "abilityFx": {},
+ "abilities": {
+  "melee": {
+   "icon": "🗡️",
+   "cd": 0.45
+  },
+  "block": {
+   "icon": "🛡️",
+   "cd": 0.6
+  },
+  "magic": {
+   "icon": "🔮",
+   "cd": 8
+  },
+  "dash": {
+   "icon": "💨",
+   "cd": 3
+  },
+  "heal": {
+   "icon": "🩹",
+   "cd": 15
+  },
+  "storm": {
+   "icon": "⚡",
+   "cd": 10
+  },
+  "voidpull": {
+   "icon": "🌀",
+   "cd": 12
+  },
+  "fire": {
+   "icon": "🔥",
+   "cd": 5
+  },
+  "whirl": {
+   "icon": "🌪️",
+   "cd": 5
+  },
+  "quake": {
+   "icon": "💥",
+   "cd": 9
+  },
+  "freeze": {
+   "icon": "❄️",
+   "cd": 11
+  },
+  "nova": {
+   "icon": "✨",
+   "cd": 9
+  },
+  "rage": {
+   "icon": "😡",
+   "cd": 20
+  },
+  "adren": {
+   "icon": "⚡",
+   "cd": 20
+  },
+  "meteor": {
+   "icon": "☄️",
+   "cd": 14
+  },
+  "drain": {
+   "icon": "🧛",
+   "cd": 3
+  },
+  "shockwave": {
+   "icon": "🌊",
+   "cd": 10
+  },
+  "bubble": {
+   "icon": "🫧",
+   "cd": 14
+  },
+  "snipe": {
+   "icon": "🎯",
+   "cd": 6
+  },
+  "chain": {
+   "icon": "🔥",
+   "cd": 7
+  },
+  "lifesong": {
+   "icon": "🎶",
+   "cd": 22
+  },
+  "timewarp": {
+   "icon": "⏳",
+   "cd": 30
+  },
+  "dodge": {
+   "icon": "💨",
+   "cd": 0,
+   "passive": 1
+  },
+  "orbital": {
+   "icon": "🛰️",
+   "cd": 28
+  },
+  "flood": {
+   "icon": "☣️",
+   "cd": 26
+  },
+  "takeover": {
+   "icon": "💼",
+   "cd": 30
+  }
+ },
+ "hud": {
+  "portrait": {
+   "show": true,
+   "x": 40,
+   "y": 42,
+   "r": 32,
+   "ring": "#fff",
+   "outline": "#000"
+  },
+  "hp": {
+   "show": true,
+   "x": 70,
+   "y": 14,
+   "w": 230,
+   "h": 24,
+   "back": "#400",
+   "fill": "#f00",
+   "text": "#fff",
+   "textSize": 13
+  },
+  "xp": {
+   "show": true,
+   "x": 70,
+   "y": 44,
+   "w": 190,
+   "h": 12,
+   "back": "#fff",
+   "fill": "#ad7"
+  },
+  "level": {
+   "show": true,
+   "x": 70,
+   "y": 80,
+   "size": 15,
+   "color": "#fff"
+  },
+  "gold": {
+   "show": true,
+   "x": 130,
+   "y": 80,
+   "size": 15,
+   "color": "#fd3"
+  },
+  "scrap": {
+   "show": true,
+   "x": 215,
+   "y": 80,
+   "size": 15,
+   "color": "#fff"
+  },
+  "points": {
+   "show": true,
+   "x": 300,
+   "y": 80,
+   "size": 13,
+   "color": "#9f9"
+  },
+  "skills": {
+   "show": true,
+   "x": -224,
+   "y": 10,
+   "size": 48,
+   "gap": 6,
+   "ready": "#fff",
+   "cooling": "#aaa",
+   "setReady": "#fd3",
+   "locked": "#555",
+   "shade": "#000a",
+   "keyColor": "#fd3",
+   "keySize": 13,
+   "iconSize": 26
+  },
+  "itemLine": {
+   "show": true,
+   "x": -12,
+   "y": 96,
+   "size": 13,
+   "color": "#9f9"
+  },
+  "message": {
+   "show": true,
+   "y": 104,
+   "w": 600,
+   "back": "#fffd",
+   "text": "#000",
+   "size": 14,
+   "minSize": 11
+  },
+  "bossBar": {
+   "show": true,
+   "y": -28,
+   "w": 440,
+   "h": 18,
+   "back": "#400",
+   "fill": "#e22",
+   "text": "#fff",
+   "textSize": 15
+  },
+  "stageCard": {
+   "show": true,
+   "y": 150,
+   "w": 460,
+   "h": 50,
+   "back": "#fd3",
+   "text": "#000",
+   "size": 20
+  },
+  "levelUp": {
+   "show": true,
+   "y": 210,
+   "size": 44,
+   "color": "#fd3"
+  },
+  "timer": {
+   "show": true,
+   "y": 52,
+   "size": 28,
+   "color": "#fd3"
+  },
+  "party": {
+   "show": true,
+   "y": 22,
+   "size": 13,
+   "color": "#8ff"
+  }
+ },
+ "ui": {
+  "button": "#fd3",
+  "buttonText": "#000",
+  "buttonDanger": "#f88",
+  "outline": "#000",
+  "buttonRadius": 10,
+  "panelRadius": 14,
+  "panelBorder": 4,
+  "titleLine": "#fd3",
+  "focus": "#fd3",
+  "rarity": [
+   "#fff",
+   "#7cf",
+   "#d9f",
+   "#fb3"
+  ]
+ },
+ "identity": {
+  "title": "Black Boy Go!",
+  "titleLines": [
+   "BLACK BOY",
+   "GO!"
+  ],
+  "titleColors": [
+   "#fff",
+   "#fd3"
+  ],
+  "colors": {
+   "bg": "#1d1b2e",
+   "fg": "#fff",
+   "panel": "#2c2846",
+   "accent": "#e33",
+   "titleSkyTop": "#2d2a55",
+   "titleSkyBottom": "#7a5a8a",
+   "titleGround": "#b89c78"
+  },
+  "fonts": {
+   "title": "Anton,Impact,'Arial Black',sans-serif",
+   "body": "'Comic Neue','Comic Sans MS',cursive"
+  }
+ },
+ "bossIntro": {
+  "slamAt": 1.3,
+  "shake": 14,
+  "flash": 0.3,
+  "textAt": 2.2,
+  "typeSpeed": 35,
+  "bossScale": 1.15,
+  "breathe": 0.02,
+  "anim": "intro"
+ },
+ "anims": {},
+ "texts": {
+  "en": {
+   "items.sword.name": "Rusty Sword",
+   "items.goldsword.name": "Banana Blade",
+   "items.sunblade.name": "Sunblade (rare)",
+   "items.stormrod.name": "Stormrod (boss craft)",
+   "items.voidlance.name": "Voidlance (boss craft)",
+   "items.wshield.name": "Plank Shield",
+   "items.bshield.name": "Ice Shield",
+   "items.cap.name": "Backwards Cap",
+   "items.helm.name": "Knight Helm",
+   "items.tunic.name": "Lame Tunic",
+   "items.plate.name": "Tin Plate",
+   "items.boots.name": "Speedy Kicks",
+   "items.greaves.name": "Heavy Boots",
+   "items.charm.name": "Nerd Charm",
+   "items.clover.name": "Lucky Clover",
+   "items.axe.name": "Ye Olde Axe",
+   "items.katana.name": "Pixel Katana",
+   "items.wand.name": "Wand of Mild Inconvenience",
+   "items.vampfang.name": "Vampire Fang (boss craft)",
+   "items.meteorstaff.name": "Meteor Staff (boss craft)",
+   "items.tower.name": "Tower Shield",
+   "items.lid.name": "Pot Lid",
+   "items.crown.name": "Crown of Mild Authority",
+   "items.wizhat.name": "Wizard Hat",
+   "items.visor.name": "Cool Visor",
+   "items.hoodie.name": "Cozy Hoodie",
+   "items.cape.name": "Hero Cape",
+   "items.robe.name": "Mage Robe",
+   "items.rocket.name": "Rocket Sneakers",
+   "items.slippers.name": "Fuzzy Slippers",
+   "items.rabbit.name": "Rabbit Foot",
+   "items.amulet.name": "Heart Amulet",
+   "items.dice.name": "Lucky Die",
+   "items.mace.name": "Spiked Mace",
+   "items.rapier.name": "Fancy Rapier",
+   "items.riot.name": "Riot Shield",
+   "items.mirror.name": "Mirror Shield",
+   "items.phones.name": "Studio Headphones",
+   "items.icecrown.name": "Ice Crown",
+   "items.neonjacket.name": "Neon Jacket",
+   "items.frostplate.name": "Frost Plate",
+   "items.neonkicks.name": "Neon Kicks",
+   "items.mecha.name": "Mecha Boots",
+   "items.gearheart.name": "Gear Heart",
+   "items.quantum.name": "Quantum Die",
+   "items.cryocore.name": "Cryo Core",
+   "items.potion_luck.name": "Fortune Potion",
+   "items.potion_luck.desc": "+8 CHANCE 25s",
+   "items.potion_mega.name": "Full Restore",
+   "items.potion_mega.desc": "Full HP",
+   "items.elixir.name": "Rainbow Elixir",
+   "items.elixir.desc": "+3 all stats 30s",
+   "items.megahelm.name": "M.E.G.A. Helm",
+   "items.megaplate.name": "M.E.G.A. Plate",
+   "items.sewerhat.name": "Sewer Goggle Hat",
+   "items.sewercoat.name": "Slime Coat",
+   "items.ceohat.name": "Top Hat of Doom",
+   "items.ceosuit.name": "Hostile Suit",
+   "items.potion_haste.name": "Haste Potion",
+   "items.potion_haste.desc": "+4 HASTE 20s",
+   "items.potion_big.name": "Mega Healing",
+   "items.potion_big.desc": "+150 HP",
+   "items.potion_def.name": "Iron Potion",
+   "items.potion_def.desc": "+5 DEF 20s",
+   "items.potion_int.name": "Brain Juice",
+   "items.potion_int.desc": "+5 INT 20s",
+   "items.potion_hp.name": "Healing Potion",
+   "items.potion_hp.desc": "+50 HP",
+   "items.potion_str.name": "Strength Potion",
+   "items.potion_str.desc": "+5 STR 20s",
+   "items.potion_spd.name": "Speed Potion",
+   "items.potion_spd.desc": "+3 SPD 20s",
+   "items.core.name": "M.E.G.A. Core",
+   "items.core2.name": "Sewer Core",
+   "items.core3.name": "Tower Core",
+   "items.scrap.name": "Scrap Metal",
+   "items.cog.name": "Cog",
+   "items.chip.name": "Shiny Chip",
+   "items.material": "Crafting material",
+   "items.setLine": "Set: {set} ({slots}) → ✨ {abil} on [{key}]",
+   "items.value": "Value: {n} gold",
+   "enemies.robot": "Bolt Bro",
+   "enemies.citizen": "Zombified Dave",
+   "enemies.shooter": "Pew-Bot",
+   "enemies.boss": "M.E.G.A. Bot",
+   "enemies.boss2": "Sir Sewer-Bot",
+   "enemies.boss3": "CEO Overlord 9000",
+   "enemies.bat": "Buzz-Bat",
+   "enemies.bomber": "Drop-Bot",
+   "enemies.shield": "Shield-Bot",
+   "enemies.exploder": "Boom-Bot",
+   "enemies.splitter": "Split-Bot",
+   "enemies.mini": "Mini-Bot",
+   "enemies.medic": "Medic-Bot",
+   "enemies.pinata": "Pinata-Bot",
+   "enemies.drone": "Buzz-Drone",
+   "enemies.frostbot": "Frost-Bot",
+   "enemies.sentinel": "Sentinel",
+   "enemies.brute": "Tank-o-Bot",
+   "sets.mega": "M.E.G.A. Gear",
+   "sets.sewer": "Sewer Royalty",
+   "sets.ceo": "Hostile Takeover",
+   "tree.dodge": "Passive: double-tap dash gets faster and longer.",
+   "tree.melee": "Short-range slash (STR).",
+   "tree.block": "Guard: 85% less damage from the front.",
+   "tree.magic": "Straight magic ball (INT, ACC).",
+   "tree.dash": "Lunge forward, long slash.",
+   "tree.rage": "+STR for 8s.",
+   "tree.fire": "Faster, stronger fireball.",
+   "tree.freeze": "Freeze nearby enemies.",
+   "tree.heal": "Heal yourself (INT).",
+   "tree.whirl": "Spin hit on both sides.",
+   "tree.quake": "Ground slam shockwave.",
+   "tree.adren": "+HASTE and +SPD for 8s.",
+   "tree.nova": "Sparks fly both ways.",
+   "tree.shockwave": "Huge shockwave around you.",
+   "tree.bubble": "Brief invulnerability.",
+   "tree.snipe": "Very fast, hard-hitting shot.",
+   "tree.chain": "Three fireballs in 3 lanes.",
+   "tree.lifesong": "Big heal + DEF boost.",
+   "tree.timewarp": "Freeze time for nearby enemies.",
+   "tree.setSkillNote": "Boss/set skill: usable while its gear is equipped.",
+   "tree.tip": "{desc} | cooldown {cd}s | level {lvl} (+20-25% power per level)",
+   "tree.needs": "needs {name}",
+   "tree.upgrade": "Upgrade",
+   "tree.unlock": "Unlock",
+   "tree.title": "Skill Tree — {pts} points (hover a skill for details)",
+   "tree.bossSkills": "Boss & Set Skills",
+   "tree.setProgress": "{n} equipped ({own} owned)",
+   "abilities.melee.name": "Slash",
+   "abilities.melee.desc": "Slash enemies in front (STR x1.5).",
+   "abilities.block.name": "Block",
+   "abilities.block.desc": "Raise guard briefly: 85% less damage from the front.",
+   "abilities.magic.name": "Magic Ball",
+   "abilities.magic.desc": "Straight magic ball (INT x2.2, speed and crit from ACC).",
+   "abilities.dash.name": "Dash Slash",
+   "abilities.dash.desc": "Lunge forward with a long slash (STR x2).",
+   "abilities.heal.name": "Patch Up",
+   "abilities.heal.desc": "Heal 20 + 10 per level + INT.",
+   "abilities.storm.name": "Storm Call",
+   "abilities.storm.desc": "Lightning strikes every enemy in range (INT x2.2 + STR).",
+   "abilities.voidpull.name": "Void Pull",
+   "abilities.voidpull.desc": "Drag enemies in front of you and crush them (STR x2.5).",
+   "abilities.fire.name": "Fire Ball",
+   "abilities.fire.desc": "Fast fireball (INT x3).",
+   "abilities.whirl.name": "Whirlwind",
+   "abilities.whirl.desc": "Spin and hit both sides (STR x1.8).",
+   "abilities.quake.name": "Ground Slam",
+   "abilities.quake.desc": "Ground slam shockwave around you (STR x2.4).",
+   "abilities.freeze.name": "Frost Nova",
+   "abilities.freeze.desc": "Freeze nearby enemies for 2+level seconds and hurt them (INT).",
+   "abilities.nova.name": "Spark Nova",
+   "abilities.nova.desc": "Sparks fly in both directions (INT x2).",
+   "abilities.rage.name": "Berserk",
+   "abilities.rage.desc": "+STR for 8s (4 + 2 per level).",
+   "abilities.adren.name": "Adrenaline",
+   "abilities.adren.desc": "+HASTE and +2 SPD for 8s.",
+   "abilities.meteor.name": "Meteor Shower",
+   "abilities.meteor.desc": "Meteors hit up to 5 enemies (INT x3).",
+   "abilities.drain.name": "Vampire Bite",
+   "abilities.drain.desc": "Bite that heals you for each enemy hit (STR x1.8).",
+   "abilities.shockwave.name": "Shockwave",
+   "abilities.shockwave.desc": "Shockwave around you (STR x2.2).",
+   "abilities.bubble.name": "Bubble Shield",
+   "abilities.bubble.desc": "Invulnerable for ~1s.",
+   "abilities.snipe.name": "Snipe Shot",
+   "abilities.snipe.desc": "Fast shot (INT x4 + ACC).",
+   "abilities.chain.name": "Triple Fire",
+   "abilities.chain.desc": "3 fireballs in 3 lanes (INT x1.8 each).",
+   "abilities.lifesong.name": "Life Song",
+   "abilities.lifesong.desc": "Heal 40+14/level+2xINT and +DEF 10s.",
+   "abilities.timewarp.name": "Time Warp",
+   "abilities.timewarp.desc": "Freeze nearby enemies 1.5s+.",
+   "abilities.dodge.name": "Quick Dash",
+   "abilities.dodge.desc": "Passive: each level makes the double-tap dash faster (+12%), longer, quicker to recharge.",
+   "abilities.orbital.name": "Orbital Strike",
+   "abilities.orbital.desc": "SET SKILL: calls down strikes on up to 5 enemies ((STR+INT) x4).",
+   "abilities.flood.name": "Toxic Flood",
+   "abilities.flood.desc": "SET SKILL: toxic wave over the screen, hurts and freezes briefly.",
+   "abilities.takeover.name": "Hostile Takeover",
+   "abilities.takeover.desc": "SET SKILL: damages everyone nearby and pays you 15 gold per enemy hit.",
+   "levels.0.name": "Downtown Rustville",
+   "levels.0.boss": "M.E.G.A. Bot",
+   "levels.0.lines": [
+    "So... the little organic reached my office.",
+    "I turned your city into a very efficient parking lot.",
+    "Also, yes, I know you're a sprite. The 4th wall is just a wall. I own it.",
+    "PREPARE TO BE... updated!"
+   ],
+   "levels.1.name": "Sewer Circuit",
+   "levels.1.boss": "Sir Sewer-Bot",
+   "levels.1.lines": [
+    "You smell that? That's the smell of premium recycled water.",
+    "I flush heroes for a living.",
+    "Fun fact: this level is just a recolor of the last boss. Shhh.",
+    "Prepare to be... drained!"
+   ],
+   "levels.2.name": "Overlord Tower",
+   "levels.2.boss": "CEO Overlord 9000",
+   "levels.2.lines": [
+    "Welcome to my tower. Please take a number.",
+    "I own the city, the robots, and your save file.",
+    "Yes, I read the source code. Line 1 says I win.",
+    "Quarterly review: YOU'RE FIRED!"
+   ],
+   "stages.pinata.name": "Whack-a-Bot!",
+   "stages.pinata.rules": "Pinata-Bots are dancing around! Hit as many as you can in 30 seconds: each one bursts into coins. They are harmless. Then walk right to leave.",
+   "stages.rain.name": "Loot Rain!",
+   "stages.rain.rules": "Coins and goodies fall from the sky for 25 seconds: run around and grab them! Watch the red circles, falling anvils hurt. Then walk right to leave.",
+   "stages.slip.name": "Slip-n-Slide Brawl",
+   "stages.slip.rules": "The floor is covered in banana oil: you slide when you move! Defeat all the enemies, then head right. Tip: double-tap to dash and steer!",
+   "stages.conveyor.name": "Conveyor Belt",
+   "stages.conveyor.rules": "The floor is a conveyor belt that drags you to the left. Keep pushing right!",
+   "stages.hazard.name": "Lightning Storm",
+   "stages.hazard.rules": "Red columns show where lightning will strike in about a second. Keep moving!",
+   "stages.timeUp": "Time! Head right to leave.",
+   "stages.rainStopped": "The rain stopped! Head right to leave.",
+   "hints.shield": "Shield-Bots block hits from the front: wait for them to turn, or hit them from behind!",
+   "hints.bat": "Flying enemies hover out of reach: jump to hit them, use magic, or wait for their dive.",
+   "hints.bomber": "Drop-Bots hover and drop bombs: stay out of the red circles!",
+   "hints.exploder": "Boom-Bots explode after a short fuse: kill them first or back away!",
+   "hints.splitter": "Split-Bots break into 2 mini-bots when they die.",
+   "hints.medic": "Medic-Bots heal other enemies: take them out first!",
+   "adlib.0": "SKRRT!",
+   "adlib.1": "WHAT?!",
+   "adlib.2": "YEAH!",
+   "adlib.3": "AYY!",
+   "adlib.4": "OKAY!",
+   "buildings.arcadeHello": "The arcade eats your scrap, not quarters. Inflation.",
+   "buildings.forgeHello": "The blacksmith squints: \"Bring coin. Or a twin.\"",
+   "buildings.house.0": "Nobody's home. Or everyone is a robot.",
+   "buildings.house.1": "The door says 'Beware of Dog'. The dog is a Roomba.",
+   "buildings.house.2": "This house is decor. Devs got lazy. Don't tell them I said so.",
+   "buildings.chest.0": "Chest opened! It was not a mimic. This time.",
+   "buildings.chest.1": "Loot! The chest tips its lid politely.",
+   "buildings.chapel.0": "The chapel heals you. Tithe: one (1) good joke.",
+   "buildings.chapel.1": "Fully healed! The priest is a Roomba. Do not ask.",
+   "buildings.chapel.2": "Amen! HP restored.",
+   "buildings.gateLeaderOnly": "Only the party leader can pick the mission!",
+   "buildings.portalHello": "Step into the portal: create or join a party!",
+   "buildings.shopHello": "Welcome! Everything is 100% legally obtained scrap.",
+   "buildings.names.House": "House",
+   "buildings.names.SHOP": "SHOP",
+   "buildings.names.ARCADE": "ARCADE",
+   "buildings.names.CHAPEL": "CHAPEL",
+   "buildings.names.FORGE": "FORGE",
+   "buildings.names.PARTY": "PARTY",
+   "buildings.names.GO!": "GO!",
+   "buildings.sign.shop": "SHOP",
+   "buildings.sign.party": "PARTY",
+   "buildings.chestOpen": "[{key}] open",
+   "buildings.gateNext": "Mission {n}: {level}. Let's go!",
+   "combat.wallSmash.0": "Barricade smashed! Property damage: priceless.",
+   "combat.wallSmash.1": "CRASH! The wall had it coming.",
+   "boss.megaSummon": "Boss: \"Interns! Assemble!\"",
+   "boss.ceoSummon": "CEO: \"Meet my... consultants.\"",
+   "boss.ceoRage": "CEO: \"THIS MEETING COULD HAVE BEEN AN EMAIL!\"",
+   "jokes.robotDown.0": "Bzzt. Tell my toaster I loved it.",
+   "jokes.robotDown.1": "Robot down! Union rep will hear of this.",
+   "jokes.robotDown.2": "You monster. He had a 401(k).",
+   "jokes.robotDown.3": "Plot twist: that was Dave.",
+   "player.levelUp.0": "LEVEL UP! Nobody asked, but congrats.",
+   "player.levelUp.1": "Level up! The dev did not balance this. Enjoy.",
+   "player.levelUp.2": "DING! +1 stat point, +1 skill point. Spend them or the menu gets lonely.",
+   "player.needSet": "Equip a full boss set (3 pieces) to unlock the special skill!",
+   "game.allLevelsCleared": "ALL LEVELS CLEARED! The robots reboot... back to level 1 for another round, with all your loot.",
+   "game.levelCleared": "LEVEL CLEARED! Welcome to the next lobby.",
+   "game.rebooted": "You got rebooted! Back to the lobby of level 1. You keep all your loot and gold. The robots keep their dignity.",
+   "game.areaClear": "Area clear! Go right, hero →",
+   "game.lobbyWelcome": "Lobby of {level}! Gate = next mission, Shop = stuff, Arcade = craft. Also: menu is [{key}].",
+   "game.boss": "BOSS",
+   "game.stageOf": "Stage {n}/{total}",
+   "game.stageStart": [
+    "Stage {n}. Cue dramatic music.",
+    "Entering stage {n}. Hydrate. Or rust."
+   ],
+   "mp.leaderOnlyStart": "Only the party leader (or a living ally if the leader is down) can start stages.",
+   "mp.waitLeader": "Waiting for the party leader to go on...",
+   "mp.joinTimeout": "Party not found or connection timed out",
+   "mp.leaderStarted": "The party leader started the stage!",
+   "mp.sharedShop": "A party member opened the shop: everyone shops while the world waits.",
+   "mp.revivedByAlly": "You were revived by an ally!",
+   "mp.reviveNoGold": "Not enough gold to revive!",
+   "mp.createFailNet": "Could not create the party. Check your connection and try again.",
+   "mp.createFail": "Could not create the party. Please try again.",
+   "mp.typeCode": "Type a party code first!",
+   "mp.joinFailNet": "Could not join that party. Check the code and connection.",
+   "mp.joinFail": "Could not join that party. Please try again.",
+   "mp.leaveFail": "Could not leave cleanly; refreshing the portal.",
+   "mp.reviveHint": "[{key}] Revive {cost}",
+   "mp.youAreDown": "You are down! An ally can revive you ({key})...",
+   "mp.partyCreated": "Party created! Share the code {code}",
+   "mp.allyRevived": "Ally revived! (-{cost} gold)",
+   "mp.reviveCost": "Reviving costs {cost} gold!",
+   "mp.player": "Player",
+   "intro.warning": "⚠ WARNING ⚠",
+   "intro.levelBoss": "— LEVEL BOSS —",
+   "intro.waitPlayers": "Waiting for the other players...",
+   "world.smashMe": "SMASH ME!",
+   "world.go": "GO ▶",
+   "forge.needCopy": "Merging needs a second copy (your last copy is never consumed).",
+   "forge.notEnough": "Not enough gold or boss materials.",
+   "forge.nothing": "No gear to upgrade.",
+   "forge.spareCopy": "1 spare copy",
+   "forge.upgraded": "CLANG! Upgraded to +{lvl}.",
+   "forge.title": "BLACKSMITH",
+   "forge.help": "Upgrade ONE item (+15% stats per level, max +10) with gold, or by merging a spare copy into it. Only that copy gets stronger. Boss gear needs its Core + gold.",
+   "forge.equipped": "(equipped)",
+   "forge.merge": "Merge (1 spare copy)",
+   "shop.noGold": "Not enough gold. Try robbing a robot.",
+   "shop.nothingToSell": "Nothing to sell.",
+   "shop.buyTitle": "Buy {item}",
+   "shop.buyTotal": "Total: {total} (you have {have})",
+   "shop.sellTitle": "Sell {item}",
+   "shop.youGet": "You get: {what}",
+   "shop.title": "SHOP",
+   "shop.tabs.buy": "BUY",
+   "shop.tabs.sell": "SELL",
+   "title.eraseRestart": "Erase & restart",
+   "title.leaveGame": "Leave game",
+   "title.start": "START GAME",
+   "title.newAsk": "Start a NEW game?<br><small>This will ERASE your saved progress. Do you really want to restart from scratch?</small>",
+   "title.quitAsk": "Leave the game and go back to the main menu?<br><small>Everything not saved (this stage's progress and loot since your last save) will be lost.</small>",
+   "title.continue": "CONTINUE",
+   "title.mission": "Level {n}/{total}",
+   "title.newGame": "NEW GAME",
+   "title.fullscreen": "Fullscreen",
+   "arcade.bossTab": "BOSS CRAFTS",
+   "arcade.noDismantle": "No gear to dismantle.",
+   "arcade.craftTitle": "Craft {item}",
+   "arcade.uses": "Uses:",
+   "arcade.dismantleTitle": "Dismantle {item}",
+   "arcade.title": "ARCADE",
+   "arcade.tabs.craft": "CRAFT",
+   "arcade.tabs.boss": "BOSS CRAFTS",
+   "arcade.tabs.dismantle": "DISMANTLE",
+   "arcade.craft": "Craft",
+   "arcade.dismantle": "Dismantle",
+   "controls.pressKey": "press a key…",
+   "controls.pressButton": "press a button…",
+   "controls.padConnected": "🎮 Gamepad connected: ",
+   "controls.noPadLine": "🎮 No gamepad detected: plug one in and press a button.",
+   "controls.leftHanded": "left-handed (joystick right)",
+   "controls.rightHanded": "right-handed (joystick left)",
+   "controls.cancelled": "Cancelled.",
+   "controls.noPad": "No gamepad detected: plug one in and press a button.",
+   "controls.restored": "Default controls restored.",
+   "controls.saved": "Controls saved.",
+   "controls.title": "Controls",
+   "controls.help": "Arrow keys always move too. Esc closes menus.",
+   "controls.touch": "Touch screen",
+   "controls.size": "Button size:",
+   "controls.hand": "Hand:",
+   "controls.swap": "Swap",
+   "controls.touchOnly": "(applies on phones and tablets)",
+   "controls.reset": "Reset all controls",
+   "controls.reserved": "{key} is reserved.",
+   "controls.swapped": "{key} moved here from “{from}” (which now uses {now}).",
+   "controls.actions.left": "Move left",
+   "controls.actions.right": "Move right",
+   "controls.actions.up": "Move up (back lane)",
+   "controls.actions.down": "Move down (front lane)",
+   "controls.actions.jump": "Jump",
+   "controls.actions.a1": "Ability 1",
+   "controls.actions.a2": "Ability 2",
+   "controls.actions.a3": "Ability 3",
+   "controls.actions.sp": "Set skill (boss set)",
+   "controls.actions.use": "Use item",
+   "controls.actions.next": "Switch item",
+   "controls.actions.act": "Interact / revive",
+   "controls.actions.menu": "Menu",
+   "controls.actions.mute": "Music on/off",
+   "hud.youAreDown": "YOU ARE DOWN",
+   "hud.levelUp": "LEVEL UP!",
+   "hud.lv": "LV",
+   "hud.pointsToSpend": "! points to spend [{key}]",
+   "hud.itemLine": "[{use}] {item} x{n}  [{next}] switch",
+   "hud.downHelp": "An ally can revive you ({key}, costs them gold). Everyone down = back to the lobby.",
+   "menu.bagEmpty": "Empty. Like the dev's promises.",
+   "menu.tabs.equip": "EQUIP",
+   "menu.tabs.loadout": "LOADOUT",
+   "menu.tabs.tree": "TREE",
+   "menu.tabs.stats": "STATS",
+   "menu.tabs.items": "ITEMS",
+   "menu.tabs.controls": "CONTROLS",
+   "menu.close": "Close",
+   "menu.quit": "⏏ Quit",
+   "menu.empty": "empty",
+   "menu.equip": "Equip",
+   "menu.statsTitle": "Stats ({pts} points)",
+   "menu.base": "base {n}",
+   "menu.statsHelp": "HP {hp} · Str=melee dmg · Def=armor+HP · Spd=move · Haste=faster cooldowns · Int=magic · Acc=ranged speed+crit · Chance=more loot",
+   "menu.bag": "Bag",
+   "menu.use": "Use",
+   "menu.back": "Back",
+   "menu.on": "on",
+   "menu.off": "off",
+   "menu.leave": "Leave",
+   "party.youLead": "You are the leader: you pick missions and start stages.",
+   "party.leaderPicks": "The leader picks missions.",
+   "party.leaderTag": "👑 leader",
+   "party.leaving": "Leaving…",
+   "party.leave": "Leave party",
+   "party.connecting": "Connecting…",
+   "party.create": "Create party",
+   "party.title": "PARTY PORTAL",
+   "party.code": "Party code:",
+   "party.share": "Share this code. Friends press \"Join party\" and type it.",
+   "party.you": "you",
+   "party.playOnline": "Play online",
+   "party.needNet": "Online play needs an internet connection. Create a party and share its code.",
+   "party.nickname": "Nickname:",
+   "party.codeLabel": "Code:",
+   "party.codeHint": "e.g. k7m2",
+   "party.join": "Join party",
+   "rules.bonus": "🎉 BONUS STAGE",
+   "rules.stage": "⚠ STAGE RULES",
+   "rules.go": "Let's go!",
+   "stats.str": "STR",
+   "stats.def": "DEF",
+   "stats.spd": "SPD",
+   "stats.haste": "HASTE",
+   "stats.int": "INT",
+   "stats.acc": "ACC",
+   "stats.chance": "CHANCE",
+   "stats.hp": "HP",
+   "ask.upgradeSkill": "Upgrade {name} for {n} skill pts?",
+   "ask.unlockSkill": "Unlock {name}?",
+   "ask.raiseStat": "Raise {stat} for {n} pts?",
+   "ask.forgeUpgrade": "Upgrade {item} to +{lvl} for {cost}?",
+   "cats.all": "all",
+   "cats.weapon": "weapon",
+   "cats.armor": "armor",
+   "cats.charm": "charm",
+   "cats.potion": "potion",
+   "cats.material": "material",
+   "rarity.1": "Common",
+   "rarity.2": "Rare",
+   "rarity.3": "Epic",
+   "rarity.4": "Legendary",
+   "slots.weapon": "weapon",
+   "slots.shield": "shield",
+   "slots.head": "head",
+   "slots.body": "body",
+   "slots.foot": "foot",
+   "slots.talisman": "talisman",
+   "dialog.quantity": "Quantity:",
+   "dialog.max": "Max ({n})",
+   "dialog.confirm": "Confirm",
+   "dialog.cancel": "Cancel",
+   "dialog.yes": "Yes!",
+   "dialog.no": "Nope",
+   "dialog.yesPlain": "Yes",
+   "loadout.title": "Loadout — equip {n} abilities",
+   "loadout.special": "Special key [{key}] — boss sets",
+   "loadout.known": "Known abilities",
+   "loadout.fromItem": "(from item)",
+   "loadout.cd": "cd {n}s",
+   "lang.title": "Language",
+   "keys.space": "SPACE",
+   "hint.joystick": "Joystick",
+   "hint.stick": "Stick",
+   "hint.line": "{move} move · {jump} jump · {a1} {a2} {a3} abilities · {sp} set skill · {use} use · {next} switch · {act} interact · {menu} menu",
+   "touch.a1": "J",
+   "touch.a2": "K",
+   "touch.a3": "L",
+   "touch.jump": "JMP",
+   "touch.sp": "H",
+   "touch.act": "E",
+   "touch.use": "USE",
+   "touch.next": "⇄",
+   "touch.menu": "☰",
+   "pwa.update": "A new version of {title} is ready. Reload now? Your saved game will be kept.",
+   "pad.12": "D-pad ↑",
+   "pad.13": "D-pad ↓",
+   "pad.14": "D-pad ←",
+   "pad.15": "D-pad →"
+  },
+  "fr": {
+   "items.sword.name": "Épée rouillée",
+   "items.goldsword.name": "Lame banane",
+   "items.sunblade.name": "Lame solaire (rare)",
+   "items.stormrod.name": "Bâton-tempête (craft boss)",
+   "items.voidlance.name": "Lance du vide (craft boss)",
+   "items.wshield.name": "Bouclier planche",
+   "items.bshield.name": "Bouclier de glace",
+   "items.cap.name": "Casquette à l’envers",
+   "items.helm.name": "Heaume de chevalier",
+   "items.tunic.name": "Tunique nulle",
+   "items.plate.name": "Plastron en fer-blanc",
+   "items.boots.name": "Baskets turbo",
+   "items.greaves.name": "Bottes lourdes",
+   "items.charm.name": "Grigri d’intello",
+   "items.clover.name": "Trèfle porte-bonheur",
+   "items.axe.name": "Hache d’antan",
+   "items.katana.name": "Katana pixel",
+   "items.wand.name": "Baguette de léger désagrément",
+   "items.vampfang.name": "Croc de vampire (craft boss)",
+   "items.meteorstaff.name": "Bâton météore (craft boss)",
+   "items.tower.name": "Pavois",
+   "items.lid.name": "Couvercle de casserole",
+   "items.crown.name": "Couronne d’autorité modérée",
+   "items.wizhat.name": "Chapeau de sorcier",
+   "items.visor.name": "Visière stylée",
+   "items.hoodie.name": "Sweat douillet",
+   "items.cape.name": "Cape de héros",
+   "items.robe.name": "Robe de mage",
+   "items.rocket.name": "Baskets fusées",
+   "items.slippers.name": "Chaussons moelleux",
+   "items.rabbit.name": "Patte de lapin",
+   "items.amulet.name": "Amulette cœur",
+   "items.dice.name": "Dé chanceux",
+   "items.mace.name": "Masse à pointes",
+   "items.rapier.name": "Rapière chic",
+   "items.riot.name": "Bouclier anti-émeute",
+   "items.mirror.name": "Bouclier miroir",
+   "items.phones.name": "Casque de studio",
+   "items.icecrown.name": "Couronne de glace",
+   "items.neonjacket.name": "Veste néon",
+   "items.frostplate.name": "Plastron de givre",
+   "items.neonkicks.name": "Baskets néon",
+   "items.mecha.name": "Bottes méca",
+   "items.gearheart.name": "Cœur d’engrenage",
+   "items.quantum.name": "Dé quantique",
+   "items.cryocore.name": "Noyau cryo",
+   "items.potion_luck.name": "Potion de fortune",
+   "items.potion_luck.desc": "+8 CHANCE 25 s",
+   "items.potion_mega.name": "Restauration totale",
+   "items.potion_mega.desc": "PV au max",
+   "items.elixir.name": "Élixir arc-en-ciel",
+   "items.elixir.desc": "+3 à toutes les stats 30 s",
+   "items.megahelm.name": "Casque M.E.G.A.",
+   "items.megaplate.name": "Plastron M.E.G.A.",
+   "items.sewerhat.name": "Chapeau à lunettes d’égout",
+   "items.sewercoat.name": "Manteau de slime",
+   "items.ceohat.name": "Haut-de-forme fatal",
+   "items.ceosuit.name": "Costume hostile",
+   "items.potion_haste.name": "Potion de hâte",
+   "items.potion_haste.desc": "+4 HÂTE 20 s",
+   "items.potion_big.name": "Méga-soin",
+   "items.potion_big.desc": "+150 PV",
+   "items.potion_def.name": "Potion de fer",
+   "items.potion_def.desc": "+5 DÉF 20 s",
+   "items.potion_int.name": "Jus de cerveau",
+   "items.potion_int.desc": "+5 INT 20 s",
+   "items.potion_hp.name": "Potion de soin",
+   "items.potion_hp.desc": "+50 PV",
+   "items.potion_str.name": "Potion de force",
+   "items.potion_str.desc": "+5 FOR 20 s",
+   "items.potion_spd.name": "Potion de vitesse",
+   "items.potion_spd.desc": "+3 VIT 20 s",
+   "items.core.name": "Noyau M.E.G.A.",
+   "items.core2.name": "Noyau d’égout",
+   "items.core3.name": "Noyau de la tour",
+   "items.scrap.name": "Ferraille",
+   "items.cog.name": "Engrenage",
+   "items.chip.name": "Puce brillante",
+   "items.material": "Matériau de craft",
+   "items.setLine": "Set : {set} ({slots}) → ✨ {abil} sur [{key}]",
+   "items.value": "Valeur : {n} or",
+   "enemies.robot": "Boulon-Bro",
+   "enemies.citizen": "Dave zombifié",
+   "enemies.shooter": "Piou-Bot",
+   "enemies.boss": "M.E.G.A. Bot",
+   "enemies.boss2": "Sire Égout-Bot",
+   "enemies.boss3": "PDG Suzerain 9000",
+   "enemies.bat": "Bzz-Bat",
+   "enemies.bomber": "Largue-Bot",
+   "enemies.shield": "Bouclier-Bot",
+   "enemies.exploder": "Boum-Bot",
+   "enemies.splitter": "Scission-Bot",
+   "enemies.mini": "Mini-Bot",
+   "enemies.medic": "Toubib-Bot",
+   "enemies.pinata": "Piñata-Bot",
+   "enemies.drone": "Bzz-Drone",
+   "enemies.frostbot": "Givre-Bot",
+   "enemies.sentinel": "Sentinelle",
+   "enemies.brute": "Tank-o-Bot",
+   "sets.mega": "Équipement M.E.G.A.",
+   "sets.sewer": "Royauté des égouts",
+   "sets.ceo": "OPA hostile",
+   "tree.dodge": "Passif : la ruée par double appui devient plus rapide et plus longue.",
+   "tree.melee": "Coup court (FOR).",
+   "tree.block": "Garde : 85 % de dégâts en moins de face.",
+   "tree.magic": "Boule magique en ligne droite (INT, PRÉ).",
+   "tree.dash": "Fente en avant, long coup.",
+   "tree.rage": "+FOR pendant 8 s.",
+   "tree.fire": "Boule de feu plus rapide et plus forte.",
+   "tree.freeze": "Gèle les ennemis proches.",
+   "tree.heal": "Te soigne (INT).",
+   "tree.whirl": "Tourbillon des deux côtés.",
+   "tree.quake": "Onde de choc au sol.",
+   "tree.adren": "+HÂTE et +VIT pendant 8 s.",
+   "tree.nova": "Des étincelles partent des deux côtés.",
+   "tree.shockwave": "Énorme onde de choc autour de toi.",
+   "tree.bubble": "Invulnérabilité brève.",
+   "tree.snipe": "Tir très rapide et puissant.",
+   "tree.chain": "Trois boules de feu sur 3 couloirs.",
+   "tree.lifesong": "Gros soin + bonus de DÉF.",
+   "tree.timewarp": "Fige le temps pour les ennemis proches.",
+   "tree.setSkillNote": "Compétence de boss/set : utilisable tant que son équipement est porté.",
+   "tree.tip": "{desc} | recharge {cd} s | niveau {lvl} (+20-25 % de puissance par niveau)",
+   "tree.needs": "demande {name}",
+   "tree.upgrade": "Améliorer",
+   "tree.unlock": "Débloquer",
+   "tree.title": "Arbre de compétences — {pts} points (survole une compétence pour les détails)",
+   "tree.bossSkills": "Compétences de boss et de set",
+   "tree.setProgress": "{n} équipé(s) ({own} possédé(s))",
+   "abilities.melee.name": "Entaille",
+   "abilities.melee.desc": "Frappe les ennemis devant toi (FOR x1,5).",
+   "abilities.block.name": "Garde",
+   "abilities.block.desc": "Lève ta garde un instant : 85 % de dégâts en moins de face.",
+   "abilities.magic.name": "Boule magique",
+   "abilities.magic.desc": "Boule magique en ligne droite (INT x2,2, vitesse et critique via PRÉ).",
+   "abilities.dash.name": "Ruée tranchante",
+   "abilities.dash.desc": "Fente en avant avec un long coup (FOR x2).",
+   "abilities.heal.name": "Rafistolage",
+   "abilities.heal.desc": "Soigne 20 + 10 par niveau + INT.",
+   "abilities.storm.name": "Appel de l’orage",
+   "abilities.storm.desc": "La foudre frappe chaque ennemi à portée (INT x2,2 + FOR).",
+   "abilities.voidpull.name": "Attraction du vide",
+   "abilities.voidpull.desc": "Attire les ennemis devant toi et les écrase (FOR x2,5).",
+   "abilities.fire.name": "Boule de feu",
+   "abilities.fire.desc": "Boule de feu rapide (INT x3).",
+   "abilities.whirl.name": "Tourbillon",
+   "abilities.whirl.desc": "Tourne et frappe des deux côtés (FOR x1,8).",
+   "abilities.quake.name": "Frappe sismique",
+   "abilities.quake.desc": "Onde de choc au sol autour de toi (FOR x2,4).",
+   "abilities.freeze.name": "Nova de givre",
+   "abilities.freeze.desc": "Gèle les ennemis proches 2 s + niveau et les blesse (INT).",
+   "abilities.nova.name": "Nova d’étincelles",
+   "abilities.nova.desc": "Des étincelles partent dans les deux sens (INT x2).",
+   "abilities.rage.name": "Berserk",
+   "abilities.rage.desc": "+FOR pendant 8 s (4 + 2 par niveau).",
+   "abilities.adren.name": "Adrénaline",
+   "abilities.adren.desc": "+HÂTE et +2 VIT pendant 8 s.",
+   "abilities.meteor.name": "Pluie de météores",
+   "abilities.meteor.desc": "Des météores frappent jusqu’à 5 ennemis (INT x3).",
+   "abilities.drain.name": "Morsure de vampire",
+   "abilities.drain.desc": "Morsure qui te soigne pour chaque ennemi touché (FOR x1,8).",
+   "abilities.shockwave.name": "Onde de choc",
+   "abilities.shockwave.desc": "Onde de choc autour de toi (FOR x2,2).",
+   "abilities.bubble.name": "Bulle-bouclier",
+   "abilities.bubble.desc": "Invulnérable pendant ~1 s.",
+   "abilities.snipe.name": "Tir de précision",
+   "abilities.snipe.desc": "Tir rapide (INT x4 + PRÉ).",
+   "abilities.chain.name": "Triple feu",
+   "abilities.chain.desc": "3 boules de feu sur 3 couloirs (INT x1,8 chacune).",
+   "abilities.lifesong.name": "Chant de vie",
+   "abilities.lifesong.desc": "Soigne 40 + 14/niveau + 2xINT et +DÉF 10 s.",
+   "abilities.timewarp.name": "Distorsion temporelle",
+   "abilities.timewarp.desc": "Fige les ennemis proches 1,5 s et plus.",
+   "abilities.dodge.name": "Ruée éclair",
+   "abilities.dodge.desc": "Passif : chaque niveau rend la ruée par double appui plus rapide (+12 %), plus longue et plus vite rechargée.",
+   "abilities.orbital.name": "Frappe orbitale",
+   "abilities.orbital.desc": "COMPÉTENCE DE SET : frappes du ciel sur jusqu’à 5 ennemis ((FOR+INT) x4).",
+   "abilities.flood.name": "Déluge toxique",
+   "abilities.flood.desc": "COMPÉTENCE DE SET : vague toxique sur tout l’écran, blesse et gèle un instant.",
+   "abilities.takeover.name": "OPA hostile",
+   "abilities.takeover.desc": "COMPÉTENCE DE SET : blesse tous les ennemis proches et te paie 15 or par ennemi touché.",
+   "levels.0.name": "Rouilleville centre",
+   "levels.0.boss": "M.E.G.A. Bot",
+   "levels.0.lines": [
+    "Alors... le petit organique est arrivé jusqu’à mon bureau.",
+    "J’ai transformé ta ville en parking très efficace.",
+    "Et oui, je sais que tu es un sprite. Le quatrième mur, c’est juste un mur. Il est à moi.",
+    "PRÉPARE-TOI À ÊTRE... mis à jour !"
+   ],
+   "levels.1.name": "Circuit des égouts",
+   "levels.1.boss": "Sire Égout-Bot",
+   "levels.1.lines": [
+    "Tu sens ça ? C’est l’odeur de l’eau recyclée premium.",
+    "Je tire la chasse sur les héros, c’est mon métier.",
+    "Anecdote : ce niveau est juste le boss d’avant en une autre couleur. Chut.",
+    "Prépare-toi à être... vidangé !"
+   ],
+   "levels.2.name": "Tour du Suzerain",
+   "levels.2.boss": "PDG Suzerain 9000",
+   "levels.2.lines": [
+    "Bienvenue dans ma tour. Prenez un ticket.",
+    "Je possède la ville, les robots et ta sauvegarde.",
+    "Oui, j’ai lu le code source. Ligne 1 : je gagne.",
+    "Entretien annuel : T’ES VIRÉ !"
+   ],
+   "stages.pinata.name": "Tape-le-Bot !",
+   "stages.pinata.rules": "Des Piñata-Bots dansent partout ! Tapes-en un maximum en 30 secondes : chacun explose en pièces. Ils sont inoffensifs. Ensuite, va à droite pour sortir.",
+   "stages.rain.name": "Pluie de butin !",
+   "stages.rain.rules": "Pièces et bonus tombent du ciel pendant 25 secondes : cours partout et ramasse tout ! Attention aux cercles rouges, les enclumes font mal. Ensuite, va à droite pour sortir.",
+   "stages.slip.name": "Baston savonnette",
+   "stages.slip.rules": "Le sol est couvert d’huile de banane : tu glisses quand tu bouges ! Bats tous les ennemis, puis va à droite. Astuce : double appui pour ruer et te diriger !",
+   "stages.conveyor.name": "Tapis roulant",
+   "stages.conveyor.rules": "Le sol est un tapis roulant qui t’entraîne vers la gauche. Continue de pousser vers la droite !",
+   "stages.hazard.name": "Orage électrique",
+   "stages.hazard.rules": "Les colonnes rouges montrent où la foudre tombera dans une seconde environ. Bouge sans arrêt !",
+   "stages.timeUp": "Temps écoulé ! Va à droite pour sortir.",
+   "stages.rainStopped": "La pluie s’est arrêtée ! Va à droite pour sortir.",
+   "hints.shield": "Les Bouclier-Bots bloquent les coups de face : attends qu’ils se retournent ou frappe-les par-derrière !",
+   "hints.bat": "Les ennemis volants restent hors de portée : saute pour les toucher, utilise la magie ou attends leur piqué.",
+   "hints.bomber": "Les Largue-Bots planent et lâchent des bombes : reste hors des cercles rouges !",
+   "hints.exploder": "Les Boum-Bots explosent après une courte mèche : tue-les d’abord ou recule !",
+   "hints.splitter": "Les Scission-Bots se divisent en 2 mini-bots en mourant.",
+   "hints.medic": "Les Toubib-Bots soignent les autres ennemis : élimine-les en premier !",
+   "adlib.0": "SKRRT !",
+   "adlib.1": "QUOI ?!",
+   "adlib.2": "OUAIS !",
+   "adlib.3": "AYY !",
+   "adlib.4": "OKAY !",
+   "buildings.arcadeHello": "L’arcade mange ta ferraille, pas tes pièces. L’inflation.",
+   "buildings.forgeHello": "Le forgeron plisse les yeux : « Apporte de l’or. Ou un jumeau. »",
+   "buildings.house.0": "Personne. Ou alors tout le monde est un robot.",
+   "buildings.house.1": "La porte dit « Attention au chien ». Le chien est un aspirateur robot.",
+   "buildings.house.2": "Cette maison est du décor. Les devs ont eu la flemme. Ne leur dis pas que j’ai dit ça.",
+   "buildings.chest.0": "Coffre ouvert ! Ce n’était pas un mimique. Cette fois.",
+   "buildings.chest.1": "Butin ! Le coffre soulève poliment son couvercle.",
+   "buildings.chapel.0": "La chapelle te soigne. Dîme : une (1) bonne blague.",
+   "buildings.chapel.1": "Soigné à fond ! Le prêtre est un aspirateur robot. Ne pose pas de questions.",
+   "buildings.chapel.2": "Amen ! PV restaurés.",
+   "buildings.gateLeaderOnly": "Seul le chef de groupe peut choisir la mission !",
+   "buildings.portalHello": "Entre dans le portail : crée ou rejoins un groupe !",
+   "buildings.shopHello": "Bienvenue ! Toute cette ferraille est 100 % légale.",
+   "buildings.names.House": "Maison",
+   "buildings.names.SHOP": "BOUTIQUE",
+   "buildings.names.ARCADE": "ARCADE",
+   "buildings.names.CHAPEL": "CHAPELLE",
+   "buildings.names.FORGE": "FORGE",
+   "buildings.names.PARTY": "GROUPE",
+   "buildings.names.GO!": "GO !",
+   "buildings.sign.shop": "BOUTIQUE",
+   "buildings.sign.party": "GROUPE",
+   "buildings.chestOpen": "[{key}] ouvrir",
+   "buildings.gateNext": "Mission {n} : {level}. C'est parti !",
+   "combat.wallSmash.0": "Barricade détruite ! Dégâts matériels : inestimables.",
+   "combat.wallSmash.1": "CRAC ! Le mur l’avait bien cherché.",
+   "boss.megaSummon": "Boss : « Stagiaires ! Rassemblement ! »",
+   "boss.ceoSummon": "PDG : « Je vous présente mes... consultants. »",
+   "boss.ceoRage": "PDG : « CETTE RÉUNION AURAIT PU ÊTRE UN MAIL ! »",
+   "jokes.robotDown.0": "Bzzt. Dites à mon grille-pain que je l’aimais.",
+   "jokes.robotDown.1": "Robot à terre ! Le syndicat en entendra parler.",
+   "jokes.robotDown.2": "Monstre. Il avait un plan épargne retraite.",
+   "jokes.robotDown.3": "Rebondissement : c’était Dave.",
+   "player.levelUp.0": "NIVEAU SUPÉRIEUR ! Personne n’a demandé, mais bravo.",
+   "player.levelUp.1": "Niveau supérieur ! Le dev n’a pas équilibré ça. Profite.",
+   "player.levelUp.2": "DING ! +1 point de stat, +1 point de compétence. Dépense-les ou le menu va s’ennuyer.",
+   "player.needSet": "Équipe un set de boss complet (3 pièces) pour débloquer la compétence spéciale !",
+   "game.allLevelsCleared": "TOUS LES NIVEAUX TERMINÉS ! Les robots redémarrent... retour au niveau 1 pour un nouveau tour, avec tout ton butin.",
+   "game.levelCleared": "NIVEAU TERMINÉ ! Bienvenue au lobby suivant.",
+   "game.rebooted": "Tu as été redémarré ! Retour au lobby du niveau 1. Tu gardes tout ton butin et ton or. Les robots gardent leur dignité.",
+   "game.areaClear": "Zone nettoyée ! Va à droite, héros →",
+   "game.lobbyWelcome": "Lobby de {level} ! Portail = mission suivante, Boutique = matos, Arcade = craft. Et le menu, c'est [{key}].",
+   "game.boss": "BOSS",
+   "game.stageOf": "Niveau {n}/{total}",
+   "game.stageStart": [
+    "Niveau {n}. Musique dramatique, s’il vous plaît.",
+    "Entrée dans le niveau {n}. Hydrate-toi. Ou rouille."
+   ],
+   "mp.leaderOnlyStart": "Seul le chef de groupe (ou un allié vivant si le chef est à terre) peut lancer les niveaux.",
+   "mp.waitLeader": "On attend que le chef de groupe avance...",
+   "mp.joinTimeout": "Groupe introuvable ou connexion expirée",
+   "mp.leaderStarted": "Le chef de groupe a lancé le niveau !",
+   "mp.sharedShop": "Un membre du groupe a ouvert la boutique : tout le monde fait ses courses pendant que le monde attend.",
+   "mp.revivedByAlly": "Un allié t’a ranimé !",
+   "mp.reviveNoGold": "Pas assez d’or pour ranimer !",
+   "mp.createFailNet": "Impossible de créer le groupe. Vérifie ta connexion et réessaie.",
+   "mp.createFail": "Impossible de créer le groupe. Réessaie.",
+   "mp.typeCode": "Tape d’abord un code de groupe !",
+   "mp.joinFailNet": "Impossible de rejoindre ce groupe. Vérifie le code et la connexion.",
+   "mp.joinFail": "Impossible de rejoindre ce groupe. Réessaie.",
+   "mp.leaveFail": "Départ incomplet ; on actualise le portail.",
+   "mp.reviveHint": "[{key}] Ranimer {cost}",
+   "mp.youAreDown": "Tu es à terre ! Un allié peut te ranimer ({key})...",
+   "mp.partyCreated": "Groupe créé ! Partage le code {code}",
+   "mp.allyRevived": "Allié ranimé ! (-{cost} or)",
+   "mp.reviveCost": "Ranimer coûte {cost} or !",
+   "mp.player": "Joueur",
+   "intro.warning": "⚠ ALERTE ⚠",
+   "intro.levelBoss": "— BOSS DU NIVEAU —",
+   "intro.waitPlayers": "En attente des autres joueurs...",
+   "world.smashMe": "CASSE-MOI !",
+   "world.go": "GO ▶",
+   "forge.needCopy": "La fusion demande un deuxième exemplaire (ton dernier exemplaire n’est jamais consommé).",
+   "forge.notEnough": "Pas assez d’or ou de matériaux de boss.",
+   "forge.nothing": "Aucun équipement à améliorer.",
+   "forge.spareCopy": "1 exemplaire en trop",
+   "forge.upgraded": "CLANG ! Amélioré en +{lvl}.",
+   "forge.title": "FORGERON",
+   "forge.help": "Améliore UN objet (+15 % de stats par niveau, max +10) avec de l'or, ou en fusionnant un exemplaire en trop dedans. Seul cet exemplaire devient plus fort. L'équipement de boss demande son noyau + de l'or.",
+   "forge.equipped": "(équipé)",
+   "forge.merge": "Fusionner (1 exemplaire en trop)",
+   "shop.noGold": "Pas assez d’or. Essaie de dépouiller un robot.",
+   "shop.nothingToSell": "Rien à vendre.",
+   "shop.buyTitle": "Acheter {item}",
+   "shop.buyTotal": "Total : {total} (tu as {have})",
+   "shop.sellTitle": "Vendre {item}",
+   "shop.youGet": "Tu reçois : {what}",
+   "shop.title": "BOUTIQUE",
+   "shop.tabs.buy": "ACHETER",
+   "shop.tabs.sell": "VENDRE",
+   "title.eraseRestart": "Effacer et recommencer",
+   "title.leaveGame": "Quitter la partie",
+   "title.start": "JOUER",
+   "title.newAsk": "Commencer une NOUVELLE partie ?<br><small>Ta progression sauvegardée sera EFFACÉE. Tu veux vraiment tout recommencer ?</small>",
+   "title.quitAsk": "Quitter la partie et revenir au menu principal ?<br><small>Tout ce qui n’est pas sauvegardé (la progression et le butin de ce niveau depuis ta dernière sauvegarde) sera perdu.</small>",
+   "title.continue": "CONTINUER",
+   "title.mission": "Niveau {n}/{total}",
+   "title.newGame": "NOUVELLE PARTIE",
+   "title.fullscreen": "Plein écran",
+   "arcade.bossTab": "CRAFTS DE BOSS",
+   "arcade.noDismantle": "Aucun équipement à démonter.",
+   "arcade.craftTitle": "Fabriquer {item}",
+   "arcade.uses": "Utilise :",
+   "arcade.dismantleTitle": "Démonter {item}",
+   "arcade.title": "ARCADE",
+   "arcade.tabs.craft": "FABRIQUER",
+   "arcade.tabs.boss": "CRAFTS DE BOSS",
+   "arcade.tabs.dismantle": "DÉMONTER",
+   "arcade.craft": "Fabriquer",
+   "arcade.dismantle": "Démonter",
+   "controls.pressKey": "appuie sur une touche…",
+   "controls.pressButton": "appuie sur un bouton…",
+   "controls.padConnected": "🎮 Manette connectée : ",
+   "controls.noPadLine": "🎮 Aucune manette détectée : branche-en une et appuie sur un bouton.",
+   "controls.leftHanded": "gaucher (joystick à droite)",
+   "controls.rightHanded": "droitier (joystick à gauche)",
+   "controls.cancelled": "Annulé.",
+   "controls.noPad": "Aucune manette détectée : branche-en une et appuie sur un bouton.",
+   "controls.restored": "Contrôles par défaut restaurés.",
+   "controls.saved": "Contrôles enregistrés.",
+   "controls.title": "Contrôles",
+   "controls.help": "Les flèches font aussi bouger. Échap ferme les menus.",
+   "controls.touch": "Écran tactile",
+   "controls.size": "Taille des boutons :",
+   "controls.hand": "Main :",
+   "controls.swap": "Inverser",
+   "controls.touchOnly": "(s’applique sur téléphone et tablette)",
+   "controls.reset": "Réinitialiser les contrôles",
+   "controls.reserved": "{key} est réservée.",
+   "controls.swapped": "{key} vient de « {from} » (qui utilise maintenant {now}).",
+   "controls.actions.left": "Aller à gauche",
+   "controls.actions.right": "Aller à droite",
+   "controls.actions.up": "Monter (couloir du fond)",
+   "controls.actions.down": "Descendre (couloir de devant)",
+   "controls.actions.jump": "Sauter",
+   "controls.actions.a1": "Capacité 1",
+   "controls.actions.a2": "Capacité 2",
+   "controls.actions.a3": "Capacité 3",
+   "controls.actions.sp": "Compétence de set (boss)",
+   "controls.actions.use": "Utiliser l’objet",
+   "controls.actions.next": "Changer d’objet",
+   "controls.actions.act": "Interagir / ranimer",
+   "controls.actions.menu": "Menu",
+   "controls.actions.mute": "Musique on/off",
+   "hud.youAreDown": "TU ES À TERRE",
+   "hud.levelUp": "NIVEAU SUP !",
+   "hud.lv": "NIV",
+   "hud.pointsToSpend": "! points à dépenser [{key}]",
+   "hud.itemLine": "[{use}] {item} x{n}  [{next}] changer",
+   "hud.downHelp": "Un allié peut te ranimer ({key}, ça lui coûte de l’or). Tout le monde à terre = retour au lobby.",
+   "menu.bagEmpty": "Vide. Comme les promesses du dev.",
+   "menu.tabs.equip": "ÉQUIPEMENT",
+   "menu.tabs.loadout": "COMPÉTENCES",
+   "menu.tabs.tree": "ARBRE",
+   "menu.tabs.stats": "STATS",
+   "menu.tabs.items": "OBJETS",
+   "menu.tabs.controls": "CONTRÔLES",
+   "menu.close": "Fermer",
+   "menu.quit": "⏏ Quitter",
+   "menu.empty": "vide",
+   "menu.equip": "Équiper",
+   "menu.statsTitle": "Stats ({pts} points)",
+   "menu.base": "base {n}",
+   "menu.statsHelp": "PV {hp} · For=dégâts de mêlée · Déf=armure+PV · Vit=déplacement · Hâte=recharges plus rapides · Int=magie · Pré=vitesse des tirs+critique · Chance=plus de butin",
+   "menu.bag": "Sac",
+   "menu.use": "Utiliser",
+   "menu.back": "Retour",
+   "menu.on": "oui",
+   "menu.off": "non",
+   "menu.leave": "Partir",
+   "party.youLead": "Tu es le chef : tu choisis les missions et lances les niveaux.",
+   "party.leaderPicks": "Le chef choisit les missions.",
+   "party.leaderTag": "👑 chef",
+   "party.leaving": "Départ…",
+   "party.leave": "Quitter le groupe",
+   "party.connecting": "Connexion…",
+   "party.create": "Créer un groupe",
+   "party.title": "PORTAIL DE GROUPE",
+   "party.code": "Code du groupe :",
+   "party.share": "Partage ce code. Tes amis appuient sur « Rejoindre » et le tapent.",
+   "party.you": "toi",
+   "party.playOnline": "Jouer en ligne",
+   "party.needNet": "Le jeu en ligne demande une connexion internet. Crée un groupe et partage son code.",
+   "party.nickname": "Pseudo :",
+   "party.codeLabel": "Code :",
+   "party.codeHint": "ex. k7m2",
+   "party.join": "Rejoindre",
+   "rules.bonus": "🎉 NIVEAU BONUS",
+   "rules.stage": "⚠ RÈGLES DU NIVEAU",
+   "rules.go": "C’est parti !",
+   "stats.str": "FOR",
+   "stats.def": "DÉF",
+   "stats.spd": "VIT",
+   "stats.haste": "HÂTE",
+   "stats.int": "INT",
+   "stats.acc": "PRÉ",
+   "stats.chance": "CHANCE",
+   "stats.hp": "PV",
+   "ask.upgradeSkill": "Améliorer {name} pour {n} points de compétence ?",
+   "ask.unlockSkill": "Débloquer {name} ?",
+   "ask.raiseStat": "Augmenter {stat} pour {n} points ?",
+   "ask.forgeUpgrade": "Améliorer {item} en +{lvl} pour {cost} ?",
+   "cats.all": "tout",
+   "cats.weapon": "armes",
+   "cats.armor": "armures",
+   "cats.charm": "talismans",
+   "cats.potion": "potions",
+   "cats.material": "matériaux",
+   "rarity.1": "Commun",
+   "rarity.2": "Rare",
+   "rarity.3": "Épique",
+   "rarity.4": "Légendaire",
+   "slots.weapon": "arme",
+   "slots.shield": "bouclier",
+   "slots.head": "tête",
+   "slots.body": "corps",
+   "slots.foot": "pieds",
+   "slots.talisman": "talisman",
+   "dialog.quantity": "Quantité :",
+   "dialog.max": "Max ({n})",
+   "dialog.confirm": "Confirmer",
+   "dialog.cancel": "Annuler",
+   "dialog.yes": "Oui !",
+   "dialog.no": "Nan",
+   "dialog.yesPlain": "Oui",
+   "loadout.title": "Compétences — équipe {n} capacités",
+   "loadout.special": "Touche spéciale [{key}] — sets de boss",
+   "loadout.known": "Capacités connues",
+   "loadout.fromItem": "(via un objet)",
+   "loadout.cd": "recharge {n} s",
+   "lang.title": "Langue",
+   "keys.space": "ESPACE",
+   "hint.joystick": "Joystick",
+   "hint.stick": "Stick",
+   "hint.line": "{move} bouger · {jump} sauter · {a1} {a2} {a3} capacités · {sp} compétence de set · {use} utiliser · {next} changer · {act} interagir · {menu} menu",
+   "touch.a1": "J",
+   "touch.a2": "K",
+   "touch.a3": "L",
+   "touch.jump": "SAUT",
+   "touch.sp": "H",
+   "touch.act": "E",
+   "touch.use": "OBJ",
+   "touch.next": "⇄",
+   "touch.menu": "☰",
+   "pwa.update": "Une nouvelle version de {title} est prête. Recharger maintenant ? Ta sauvegarde sera conservée.",
+   "pad.12": "Croix ↑",
+   "pad.13": "Croix ↓",
+   "pad.14": "Croix ←",
+   "pad.15": "Croix →"
+  }
+ }
+}

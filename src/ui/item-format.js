@@ -12,6 +12,7 @@ import { P } from '../core/state.js';
 import { ABILDESC } from './skill-menus.js';
 import { keyName } from '../input/bindings.js';
 import { tr } from '../i18n/i18n.js';
+import { baseId } from '../items/instances.js';
 
 export const CATS=['all','weapon','armor','charm','potion','material'],SUB={}; // utility tabs: add a category = new entry here + a rule in cat()
 export const cat=k=>{const t=ITEMS[k];return t.slot=='weapon'?'weapon':t.slot=='talisman'?'charm':t.slot?'armor':t.use?'potion':'material'};
@@ -19,7 +20,7 @@ export const byUtil=(a,b)=>CATS.indexOf(cat(a))-CATS.indexOf(cat(b))||ITEMS[a].p
 export const chips=key=>`<div class="chips">${CATS.map(q=>`<button ${(SUB[key]||'all')==q?'disabled':''} onclick="A.sub('${key}','${q}')">${tr('cats.'+q)}</button>`).join('')}</div>`,inSub=(key,k)=>(SUB[key]||'all')=='all'||cat(k)==SUB[key];
 export const ICO={},ICOC={potion_hp:'#e44',potion_big:'#e4a',potion_str:'#f93',potion_spd:'#4cf',potion_haste:'#fd3',potion_def:'#aaa',potion_int:'#a6f'};
 export function itip(k){const t=ITEMS[k];return t.name+' - '+tr('rarity.'+rar(k))+' '+(t.slot?tr('slots.'+t.slot):t.use?tr('cats.potion'):tr('cats.material'))+'\n'+(st(k)||t.desc||tr('items.material'))+(t.abil?'\n✨ '+ABIL[t.abil].name+': '+ABILDESC[t.abil]:'')+(t.set?'\n'+tr('items.setLine',{set:SETS[t.set].name,slots:setSlots(t.set).map(q=>tr('slots.'+q)).join(' + '),abil:ABIL[SETS[t.set].abil].name,key:keyName('sp')}):'')+'\n'+tr('items.value',{n:t.price})}
-export function ico(k){const it=ITEMS[k],im='style="vertical-align:middle;margin-right:5px;width:24px;height:24px"';if(IMG['icon_'+k]&&IMG['icon_'+k].naturalWidth)return `<img ${im} src="${IMG['icon_'+k].src}">`; // loadSprite('icon_sword','sword_icon.png') overrides
+export function ico(k){k=baseId(k);const it=ITEMS[k],im='style="vertical-align:middle;margin-right:5px;width:24px;height:24px"';if(IMG['icon_'+k]&&IMG['icon_'+k].naturalWidth)return `<img ${im} src="${IMG['icon_'+k].src}">`; // loadSprite('icon_sword','sword_icon.png') overrides
  if(!ICO[k]){const cv2=document.createElement('canvas');cv2.width=cv2.height=32;const o=c;setC(cv2.getContext('2d'));c.translate(16,29);c.scale(.55,.55);const col=it.color||'#9cf',sl=it.slot;
   if(sl=='weapon'){c.rotate(.6);poly(col,[[-6,0],[6,0],[8,-30],[0,-48],[-8,-30]]);poly('#9cd',[[-14,-2],[0,-10],[14,-2],[0,4]])}else if(sl=='shield')poly(col,[[-14,-40],[14,-40],[16,-12],[0,4],[-16,-12]]);
   else if(sl=='head')box(-16,-40,32,26,col,12);else if(sl=='body')box(-15,-42,30,38,col,8);else if(sl=='foot')box(-17,-18,34,18,col,8);else if(sl=='talisman')crc(0,-20,13,col);

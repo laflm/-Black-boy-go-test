@@ -18,5 +18,4 @@ export const ENEMY={
  frostbot:{skin:'robot',col:'#9df',base:{str:8,def:5,spd:2,haste:1,int:0,acc:0},hpMul:1.3,xp:22,gold:[8,16],drops:{scrap:.6,cog:.4,chip:.15,frostplate:.03,cryocore:.03}},
  sentinel:{skin:'robot',col:'#e99',ranged:1,base:{str:7,def:3,spd:2,haste:2,int:0,acc:3},hpMul:.8,xp:26,gold:[10,20],drops:{cog:.5,chip:.2,potion_big:.05,mirror:.04,mecha:.03}},
  
- 
  brute:{skin:'robot',col:'#aab',base:{str:6,def:4,spd:1,haste:1,int:0,acc:0},hpMul:1.2,xp:16,gold:[6,12],drops:{scrap:.6,cog:.4,greaves:.08,plate:.04,bshield:.05,tower:.04,axe:.04,rocket:.03}}};

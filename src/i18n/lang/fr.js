@@ -469,7 +469,6 @@ export const LANG_FR={
    "2": "Amen ! PV restaurés."
   },
   "gateLeaderOnly": "Seul le chef de groupe peut choisir la mission !",
-  "go": "Go !",
   "portalHello": "Entre dans le portail : crée ou rejoins un groupe !",
   "shopHello": "Bienvenue ! Toute cette ferraille est 100 % légale.",
   "names": {
@@ -485,7 +484,8 @@ export const LANG_FR={
    "shop": "BOUTIQUE",
    "party": "GROUPE"
   },
-  "chestOpen": "[{key}] ouvrir"
+  "chestOpen": "[{key}] ouvrir",
+  "gateNext": "Mission {n} : {level}. C'est parti !"
  },
  "combat": {
   "wallSmash": {
@@ -515,11 +515,11 @@ export const LANG_FR={
   "needSet": "Équipe un set de boss complet (3 pièces) pour débloquer la compétence spéciale !"
  },
  "game": {
-  "allLevelsCleared": "NIVEAU TERMINÉ ! D’autres niveaux arrivent... quand le dev les ajoutera à LEVELS[].",
-  "levelCleared": "NIVEAU TERMINÉ !",
-  "rebooted": "Tu as été redémarré ! Tu gardes tout ton butin et ton or. Les robots gardent leur dignité.",
+  "allLevelsCleared": "TOUS LES NIVEAUX TERMINÉS ! Les robots redémarrent... retour au niveau 1 pour un nouveau tour, avec tout ton butin.",
+  "levelCleared": "NIVEAU TERMINÉ ! Bienvenue au lobby suivant.",
+  "rebooted": "Tu as été redémarré ! Retour au lobby du niveau 1. Tu gardes tout ton butin et ton or. Les robots gardent leur dignité.",
   "areaClear": "Zone nettoyée ! Va à droite, héros →",
-  "lobbyWelcome": "Bienvenue au lobby de Rouilleville ! Portail = missions, Boutique = matos, Arcade = craft. Et le menu, c’est [{key}].",
+  "lobbyWelcome": "Lobby de {level} ! Portail = mission suivante, Boutique = matos, Arcade = craft. Et le menu, c'est [{key}].",
   "boss": "BOSS",
   "stageOf": "Niveau {n}/{total}",
   "stageStart": [
@@ -564,7 +564,7 @@ export const LANG_FR={
   "spareCopy": "1 exemplaire en trop",
   "upgraded": "CLANG ! Amélioré en +{lvl}.",
   "title": "FORGERON",
-  "help": "Améliore ton équipement (+15 % de stats par niveau, max +10) avec de l’or, ou fusionne un exemplaire en trop. L’équipement de boss demande son noyau + de l’or.",
+  "help": "Améliore UN objet (+15 % de stats par niveau, max +10) avec de l'or, ou en fusionnant un exemplaire en trop dedans. Seul cet exemplaire devient plus fort. L'équipement de boss demande son noyau + de l'or.",
   "equipped": "(équipé)",
   "merge": "Fusionner (1 exemplaire en trop)"
  },
@@ -588,7 +588,7 @@ export const LANG_FR={
   "newAsk": "Commencer une NOUVELLE partie ?<br><small>Ta progression sauvegardée sera EFFACÉE. Tu veux vraiment tout recommencer ?</small>",
   "quitAsk": "Quitter la partie et revenir au menu principal ?<br><small>Tout ce qui n’est pas sauvegardé (la progression et le butin de ce niveau depuis ta dernière sauvegarde) sera perdu.</small>",
   "continue": "CONTINUER",
-  "mission": "Mission {n}/{total}",
+  "mission": "Niveau {n}/{total}",
   "newGame": "NOUVELLE PARTIE",
   "fullscreen": "Plein écran"
  },
@@ -716,9 +716,6 @@ export const LANG_FR={
   "unlockSkill": "Débloquer {name} ?",
   "raiseStat": "Augmenter {stat} pour {n} points ?",
   "forgeUpgrade": "Améliorer {item} en +{lvl} pour {cost} ?"
- },
- "gate": {
-  "missions": "Missions"
  },
  "cats": {
   "all": "tout",

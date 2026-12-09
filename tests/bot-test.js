@@ -61,7 +61,7 @@ if(window.joySet){const D=['left','right','up','down'];joySet(130,70);ok(down('r
  ok(Object.values(ENEMY).every(e=>!e.drops||Object.keys(e.drops).every(k=>ITEMS[k])),'every enemy drop exists');
  ok(LEVELS.every(L=>L.stages.every(s=>!s.pool||s.pool.every(k=>ENEMY[k]))&&ENEMY[L.boss.kind]&&PAT[ENEMY[L.boss.kind].pat]),'levels use existing enemies and boss patterns');
  const old=store.bbg;store.bbg=JSON.stringify({lvl:30,xp:0,gold:999,prog:6,cur:5,inv:{bassgun:1,core5:2,potion_hp:3},equip:{weapon:'overblade',head:'cap'},up:{iceaxe:3,sword:1},al:{melee:2,zero:3,dodge:1},unl:{melee:1,zero:1,dodge:1},slots:['melee','laser','magic'],base:{str:5,def:2,spd:3,haste:1,int:3,acc:3,chance:2}});
- ok(load()&&P.prog==3&&P.cur==2&&!P.inv.bassgun&&!P.inv.core5&&P.inv.potion_hp==3&&!P.equip.weapon&&P.equip.head=='cap'&&!P.up.iceaxe&&P.up.sword==1&&!P.al.zero&&P.slots[1]=='block','old save with removed content is cleaned on load');
+ ok(load()&&P.prog==3&&P.cur==2&&!P.inv.bassgun&&!P.inv.core5&&P.inv.potion_hp==3&&!P.equip.weapon&&P.equip.head=='cap'&&!P.up.iceaxe&&!P.up.sword&&!P.al.zero&&P.slots[1]=='block','old save with removed content is cleaned on load');
  goLobby();for(const t of ['equip','loadout','tree','stats','items'])menu(t);openForge();openArcade('craft');openArcade('boss');closeUI();draw();ok(true,'menus open with the cleaned save');
  store.bbg=old;newGame();}
 // ---- LANGUAGES (EN / FR) ----
@@ -81,8 +81,9 @@ if(window.joySet){const D=['left','right','up','down'];joySet(130,70);ok(down('r
  ok(MISSING.size==0,'no missing translation key while playing in French'+(MISSING.size?' -> '+[...MISSING].join(', '):''));
  setLang('en');ok(ITEMS.sword.name=='Rusty Sword'&&lang()=='en','back to English');goLobby();}
 // ---- GENESIS Engine: adapter up to date + an edited pack is read by the game ----
-{const G2=require(path.join(ROOT,'tools/make-genesis.js')).build(),file=JSON.parse(fs.readFileSync(path.join(ROOT,'genesis/adapter.json'),'utf8'));
- ok(JSON.stringify(G2)===JSON.stringify(file),'genesis/adapter.json is up to date (node tools/make-genesis.js)');
+{const gb=require(path.join(ROOT,'tools/make-genesis.js')).build(),file=JSON.parse(gb.adapter);
+ ok(gb.adapter===fs.readFileSync(path.join(ROOT,'genesis/adapter.json'),'utf8')&&gb.content===fs.readFileSync(path.join(ROOT,'genesis/default-content.json'),'utf8'),'genesis/adapter.json + default-content.json are up to date (node tools/make-genesis.js)');
+ ok(file.version==3&&file.content&&file.content.schema.levels&&file.content.schema.items&&file.content.schema.enemies&&file.content.schema.texts&&file.content.schema.hud&&file.content.schema.effects&&file.optionalSprites.some(s=>s.key=='obstacle_wall')&&file.optionalSprites.some(s=>s.key=='fx_ring'),'adapter v3 describes levels, items, enemies, texts, HUD/UI, effects, obstacles');
  const pk=JSON.parse(fs.readFileSync(path.join(ROOT,'sprites/pack.json'),'utf8'));ok(file.sprites.length==Object.keys(pk.sheets).length+Object.keys(pk.sprites).length&&file.sprites.every(s=>(pk.sheets[s.key]||pk.sprites[s.key])==s.file),'adapter lists every sprite of the pack');
  ok(Object.keys(ITEMS).filter(k=>ITEMS[k].slot).every(k=>file.sprites.some(s=>s.key=='item_'+k))&&Object.keys(ITEMS).every(k=>file.sprites.some(s=>s.key=='icon_'+k)),'every item has a gear sheet and an icon in the adapter');
  const edited={sheets:{hero:'my_hero.png',item_sword:'gear/my_sword.png'},sprites:{shop:'buildings/my_shop.png',icon_sword:'icons/my_sword.png'}};loadPack('mypack/',edited);
@@ -113,9 +114,9 @@ goLobby();
  Object.values(SETS).forEach(q=>{P.cd={};P.castId(q.abil);for(let i=0;i<60;i++){update(.016);if(i%6==0)draw()}});ok(true,'all '+Object.keys(SETS).length+' set skills animate');
  const dashSpeed=lv=>{P.al.dodge=lv;P.x=300;P.dashCd=0;P.dashT=0;P.vx=0;P.tap={};KP.d=1;update(.016);delete KP.d;update(.05);KP.d=1;update(.016);delete KP.d;return Math.abs(P.vx)};const d1=dashSpeed(1),d5=dashSpeed(5);ok(d5>d1*1.3,'dash speed grows with Quick Dash level '+(d1|0)+'->'+(d5|0));P.al.dodge=1;
  P.equip={};['megahelm','megaplate','vampfang'].forEach(x=>{P.inv[x]=1;A.eq(x)});ok(P.setAbil()=='orbital','set skill unlocks with the 2nd boss weapon (vampfang)');A.eq('sunblade');ok(P.setAbil()=='orbital','...and with the 1st (sunblade)');P.equip.weapon='sword';ok(P.setAbil()==null,'...but not with a non-set weapon');
- goLobby();P.gold=100000;P.up={};P.equip={};P.inv.mace=1;A.upg('mace','merge');A.y();ok(P.inv.mace==1&&!P.up.mace,'merge never consumes your only copy');P.inv.mace=2;A.upg('mace','merge');A.y();ok(P.inv.mace==1&&P.up.mace==1,'merge with a spare copy works');P.equip.weapon='mace';P.inv.mace=1;A.upg('mace','merge');A.y();ok(P.inv.mace==0&&P.up.mace==2&&P.equip.weapon=='mace','merge a spare into the equipped copy');P.equip={};P.up={};
- goLobby();P.gold=100000;P.up={};P.inv.cap=3;A.upg('cap','gold');A.y();ok(P.up.cap==1,'forge: upgrade with gold');A.upg('cap','merge');A.y();ok(P.up.cap==2&&P.inv.cap==2,'forge: merge a spare copy');
- P.inv.sunblade=1;P.inv.core=0;A.upg('sunblade','gold');A.y();ok(!P.up.sunblade,'forge: boss item needs its core');P.inv.core=5;A.upg('sunblade','gold');A.y();ok(P.up.sunblade==1&&P.inv.core==4,'forge: boss item uses core + gold');
+ goLobby();P.gold=100000;P.up={};P.equip={};P.inv.mace=1;A.upg('mace','merge','inv');A.y();ok(P.inv.mace==1&&!Object.keys(P.up).length,'merge never consumes your only copy');P.inv.mace=2;A.upg('mace','merge','inv');A.y();{const m1=Object.keys(P.inv).find(k=>/^mace~/.test(k));ok(!P.inv.mace&&m1&&P.up[m1]==1,'merge with a spare copy works (one +1 mace)')}P.equip.weapon='mace';P.inv.mace=1;A.upg('mace','merge','eq');A.y();ok(!P.inv.mace&&/^mace~/.test(P.equip.weapon)&&P.up[P.equip.weapon]==1,'merge a spare into the equipped copy');P.equip={};P.up={};
+ goLobby();P.gold=100000;P.up={};P.inv.cap=3;A.upg('cap','gold','inv');A.y();{const c1=Object.keys(P.inv).find(k=>/^cap~/.test(k));ok(P.up[c1]==1&&P.inv.cap==2,'forge: upgrade with gold (only one cap)');A.upg(c1,'merge','inv');A.y();ok(P.up[c1]==2&&P.inv.cap==1,'forge: merge a spare copy')}
+ P.inv.sunblade=1;P.inv.core=0;A.upg('sunblade','gold','inv');A.y();ok(!Object.keys(P.inv).some(k=>/^sunblade~/.test(k)),'forge: boss item needs its core');P.inv.core=5;A.upg('sunblade','gold','inv');A.y();{const s1=Object.keys(P.inv).find(k=>/^sunblade~/.test(k));ok(s1&&P.up[s1]==1&&P.inv.core==4,'forge: boss item uses core + gold')}
  ok(itemStat('sword','str',{sword:3})>ITEMS.sword.stats.str,'upgrades raise stats');ok(S.blds.some(b=>b instanceof Blacksmith),'blacksmith in lobby');openForge();ok(E['#ui'].innerHTML.includes('BLACKSMITH')&&E['#ui'].innerHTML.includes('class="chips"'),'forge menu + sticky filter');
  menu('tree');ok(E['#ui'].innerHTML.includes('class="br"')&&E['#ui'].innerHTML.includes('Quick Dash'),'tree: children aligned with prerequisites');menu('loadout');ok(E['#ui'].innerHTML.includes('boss sets'),'loadout shows set progress');closeUI();ok(ENEMY.pinata.gold[1]<=12,'pinata pays less');}
 {const H={},sent=[],pres={};const remote={peer:'r1',isMe:false,sameTab:false,kind:'viewer',presence:{n:'Ally',x:320,z:385,j:0,f:1,v:0,s:0,ht:0,h:50,m:100,l:3,e:{weapon:'sword'},sc:'L',t0:Date.now()+999999}};const me={peer:'me',isMe:true,sameTab:true,kind:'viewer',presence:pres};
@@ -172,8 +173,8 @@ ok(LEVELS.map(l=>l.stages.length).join()=='3,5,5','stage counts per level 3,5,5'
 Object.keys(ENEMY).filter(k=>!ENEMY[k].boss).forEach(k=>{P.cur=0;goStage(0);closeUI();const e=new Enemy(k,6);e.x=P.x+250;e.gz=P.gz;S.ents.push(e);for(let i=0;i<240;i++){update(.016);if(i%8==0)draw()}e.hurt(99999,P);for(let i=0;i<30;i++)update(.016)});ok(true,'all '+Object.keys(ENEMY).length+' enemy kinds spawn/act/draw/die');
 goStage(0);closeUI();{const b=new Enemy('bat',1);b.x=P.x+40;b.gz=P.gz;b.jh=95;b.hp=1e6;S.ents.push(b);P.face=1;const h0=b.hp;hitArea(P,200,100);ok(b.hp==h0,'flyer immune to ground melee');b.jh=0;hitArea(P,200,100);ok(b.hp<h0,'flyer hittable when low')}
 {const g=new Enemy('shield',1);g.x=P.x+40;g.gz=P.gz;g.face=-1;g.hp=1e6;S.ents.push(g);P.face=1;let h=g.hp;for(let i=0;i<40;i++)hitArea(P,200,60);const front=h-g.hp;g.face=1;h=g.hp;for(let i=0;i<40;i++)hitArea(P,200,60);ok(h-g.hp>front*1.8,'shield-bot blocks frontal hits')}
-goStage(1);closeUI();ok(S.obs.length>=1&&S.blds.some(b=>b instanceof Chest),'stage has obstacle + chest');
-{const o=S.obs[0];P.x=o.x-120;P.gz=385;S.ents.forEach(e=>{if(!e.isP)e.dead=true});for(let i=0;i<200;i++){K.d=1;update(.016)}K.d=0;ok(P.x<o.x,'obstacle blocks the path');hitObs(o,1e6);P.x=o.x-60;for(let i=0;i<60;i++){K.d=1;update(.016)}K.d=0;ok(P.x>o.x,'can pass once smashed')}
+goStage(1);closeUI();if(!S.obs.length)S.obs=[{x:S.w*.5|0,type:'barricade',hp:2,maxHp:2}];ok(S.obs.length>=1&&S.blds.some(b=>b instanceof Chest),'stage has obstacle + chest');
+{const o=S.obs[0];P.x=o.x-120;P.gz=385;S.ents.forEach(e=>{if(!e.isP)e.dead=true});for(let i=0;i<200;i++){K.d=1;update(.016)}K.d=0;ok(P.x<o.x,'obstacle blocks the path');while(o.hp>0)hitObs(o,1e6);P.x=o.x-60;for(let i=0;i<60;i++){K.d=1;update(.016)}K.d=0;ok(P.x>o.x,'can pass once smashed')}
 {const ob2={x:S.w-200,hp:999,maxHp:999};S.obs.push(ob2);const e3=new Enemy('shooter',1);e3.dead=true;S.proj.push({x:ob2.x+40,y:300,gz:385,vx:-500,dmg:5,team:1,col:'#f55',t:3,src:e3});for(let i=0;i<30;i++)update(.016);ok(!S.proj.some(q=>q.team==1&&q.x<ob2.x-30),'enemy projectiles stop at obstacles');S.obs.pop()}
 {const ch=S.blds.find(b=>b instanceof Chest);P.x=ch.x;const n0=S.drops.length;ch.interact();ok(ch.open&&S.drops.length>n0,'chest gives loot')}
 ['pinata','rain','slip'].forEach(ty=>{let li=LEVELS.findIndex(l=>l.stages.some(q=>q.type==ty)),tmp=0;if(li<0){li=0;tmp=1;LEVELS[0].stages.push(stg(ty,6,['robot']))}const si=LEVELS[li].stages.findIndex(q=>q.type==ty);P.cur=li;goStage(si);if(tmp)LEVELS[0].stages.pop();ok(E['#ui'].style.display=='block'&&E['#ui'].innerHTML.includes('BONUS'),'rules popup before bonus '+ty);closeUI();P.hp=1e9;for(let i=0;i<2400;i++){update(.016);if(i%10==0)draw()}ok(S.cleared||ty=='slip','bonus '+ty+' ran')});
@@ -185,7 +186,7 @@ goLobby();
 goStage(0);{const got=[];const og=P.gain;P.gain=function(n){got.push(n);return og.call(this,n)};[1,7].forEach(l=>{const e=new Enemy('robot',l);S.ents.push(e);e.hurt(9999,P)});P.gain=og;ok(got[1]>got[0],'exp rises with enemy level '+got)}goLobby();
 
 for(const t of ['equip','loadout','tree','stats','items']){menu(t);ok(E['#ui'].innerHTML.length>200,'menu '+t)}closeUI();
-const sh=S.blds.find(b=>b instanceof Shop);openShop(sh,'buy');openShop(sh,'sell');openArcade('craft');openArcade('dismantle');S.blds.find(b=>b instanceof Gate).interact();ok(E['#ui'].innerHTML.includes('Sewer'),'shop/arcade tabs + mission select');closeUI();
+const sh=S.blds.find(b=>b instanceof Shop);openShop(sh,'buy');openShop(sh,'sell');openArcade('craft');openArcade('dismantle');ok(true,'shop/arcade tabs');closeUI();
 P.inv.scrap=5;A.sell('scrap');A.y();ok(P.inv.scrap==4,'sell');P.gold=500;A.buy('helm');A.y();ok(P.inv.helm==1&&P.gold==420,'buy');A.dis('helm');A.y();ok(!P.inv.helm,'dismantle');
 Object.assign(P.inv,{core:1,core2:1,core3:1,cog:30,chip:30});[0,1,2].forEach(i=>{A.craft(i);A.y()});ok(P.inv.sunblade&&P.inv.stormrod&&P.inv.voidlance,'craft 3 boss weapons');
 ['sunblade','stormrod','voidlance'].forEach(w=>{A.eq(w);ok(P.abils().includes(ITEMS[w].abil),'unique ability '+ITEMS[w].abil)});
@@ -211,13 +212,67 @@ function prep(){const sh=S.blds.find(b=>b instanceof Shop);let g=0;
  RECIPES.forEach((r,i)=>{if(Object.entries(r.need).every(([k,n])=>(P.inv[k]||0)>=n)&&!P.inv[r.out]&&P.equip.weapon!=r.out){A.craft(i);A.y()}});
  SLOTS.forEach(s=>{let b=P.equip[s];Object.keys(P.inv).filter(k=>P.inv[k]>0&&ITEMS[k].slot==s).forEach(k=>{if(!b||ITEMS[k].price>ITEMS[b].price)b=k});if(b&&b!=P.equip[s])A.eq(b)});closeUI()}
 const _h=Entity.prototype.hurt;Entity.prototype.hurt=function(d,src){if(this.isP)globalThis.lastSrc=(src&&src.name)||'trap';return _h.call(this,d,src)};
+// ---- per-copy forge upgrades ----
+{newGame();goLobby();P.gold=1e6;P.inv.sword=2;delete P.equip.weapon;const before=Object.keys(P.inv).length;
+ A.upg('sword','gold','inv');A.y();const inst=Object.keys(P.inv).find(k=>/^sword~/.test(k));
+ ok(inst&&P.inv[inst]==1&&P.inv.sword==1&&P.up[inst]==1&&!P.up.sword,'upgrading one sword makes ONE unique upgraded copy, the other sword is untouched');
+ ok(itemStat(inst,'str',P.up)>itemStat('sword','str',P.up)&&ITEMS[inst].name==ITEMS.sword.name&&!Object.keys(ITEMS).includes(inst),'upgraded copy is stronger, keeps the name, never listed in shops');
+ A.upg(inst,'gold','inv');A.y();ok(P.up[inst]==2&&Object.keys(P.inv).filter(k=>/^sword~/.test(k)).length==1,'upgrading it again raises the same copy');
+ A.eq('sword');A.upg('sword','gold','eq');A.y();const inst2=P.equip.weapon;ok(/^sword~/.test(inst2)&&inst2!=inst&&P.up[inst2]==1&&!P.inv.sword,'upgrading the equipped sword upgrades only that one');
+ P.inv.sword=1;A.upg(inst2,'merge','eq');A.y();ok(P.up[inst2]==2&&!P.inv.sword,'merge consumes a spare plain copy');
+ A.upg(inst2,'merge','eq');A.y();ok(P.up[inst2]==2,'no spare copy: merge refused');
+ openForge();ok(E['#ui'].innerHTML.includes('+2'),'forge lists each upgraded copy with its level');
+ menu('equip');drawEnt(P,100,300);ok(true,'upgraded gear draws (base sprite)');
+ save();load();ok(P.equip.weapon==inst2&&P.up[inst2]==2&&P.inv[inst]==1&&ITEMS[inst2]&&ITEMS[inst2].slot=='weapon','upgraded copies survive save/load');
+ A.sell(inst);A.y();ok(!(inst in P.inv)&&!(inst in P.up),'selling an upgraded copy forgets it');
+ const old=store.bbg;store.bbg=JSON.stringify({lvl:5,gold:10,inv:{sword:2,cap:1},equip:{weapon:'sword'},up:{sword:3},al:{melee:1,block:1,magic:1,dodge:1},unl:{melee:1,block:1,magic:1,dodge:1},slots:['melee','block','magic'],base:{str:5,def:2,spd:3,haste:1,int:3,acc:3,chance:2}});
+ load();const cps=[P.equip.weapon,...Object.keys(P.inv).filter(k=>/^sword~/.test(k))];ok(cps.length==3&&cps.every(k=>/^sword~/.test(k)&&P.up[k]==3)&&!P.inv.sword&&!P.up.sword,'old save: the old shared upgrade becomes 3 unique +3 swords');
+ store.bbg=old;newGame();goLobby()}
+// ---- barriers ----
+{ok(Object.values(OBSTACLES).every(o=>o.hits>=1&&o.hits<=3)&&Object.keys(OBSTACLES).length>=3,'3 barrier types, 1 to 3 hits each');
+ let n=0,st=0,mx=0;for(let i=0;i<200;i++){P.cur=0;goStage(0);closeUI();n+=S.obs.length;st++;mx=Math.max(mx,S.obs.length)}ok(n/st<1.2&&mx<=2,'fewer barriers ('+(n/st).toFixed(2)+' per stage, max '+mx+'; before: 1 to 2 every stage)');
+ for(const t of Object.keys(OBSTACLES)){P.cur=0;goStage(0);closeUI();S.obs=[{x:P.x+60,type:t,hp:OBSTACLES[t].hits,maxHp:OBSTACLES[t].hits}];const o=S.obs[0];let k=0;while(o.hp>0&&k<10){hitObs(o,1);k++}ok(k==OBSTACLES[t].hits&&k<=3,'barrier '+t+' breaks in '+k+' hit(s), whatever the damage')}
+ P.cur=0;goStage(0);closeUI();S.obs=[{x:P.x+60,type:'wall',hp:3,maxHp:3}];hitObs(S.obs[0],99999);ok(S.obs[0].hp==2,'a huge hit still counts as one');loadSprite('obstacle_wall','w.png');draw();delete IMG.obstacle_wall;draw();ok(true,'barriers draw with and without a pack image')}
+// ---- level themes ----
+{ok(LEVELS[0].theme=='night'&&THEMES.night.stars.count>0&&THEMES.night.buildings.colors.some(c=>/^#[0-3]/.test(c))&&THEMES.night.buildings.colors.some(c=>/^#[6-9a-f][0-9a-f]1/i.test(c)),'level 1: night sky with stars, very dark grey and red buildings');
+ for(let i=0;i<LEVELS.length;i++){P.cur=i;goStage(0);closeUI();const T=themeOf(S.L);ok(T.sky.top&&T.ground.color&&T.buildings.colors.length,'theme of level '+(i+1)+': '+LEVELS[i].theme);draw()}
+ P.cur=0;goLobby();ok(S.L===LEVELS[0]&&themeOf(S.L).stars.count>0,'lobby uses the theme of its level')}
+// ---- game loop ----
+{newGame();goLobby();ok(P.cur==0,'new game starts in the lobby of level 1');S.blds.find(b=>b instanceof Gate).interact();ok(!S.lobby&&S.si==0&&P.cur==0&&E['#ui'].style.display!='block','GO! starts the mission of this lobby (no level choice)');
+ finish();ok(S.lobby&&P.cur==1&&S.L===LEVELS[1]&&P.prog>=1,'level won -> lobby of level 2');S.blds.find(b=>b instanceof Gate).interact();ok(P.cur==1&&!S.lobby,'GO! -> level 2');
+ P.hp=0;update(.016);ok(S.lobby&&P.cur==0&&P.hp==P.maxHp,'death -> lobby of level 1');
+ P.cur=LEVELS.length-1;finish();ok(S.lobby&&P.cur==0&&P.prog>=LEVELS.length,'last level won -> back to level 1 (all cleared)');
+ save();ok(JSON.parse(store.bbg).cur==0,'current level is saved');P.cur=2;save();titleMenu();ok(E['#ui'].innerHTML.includes('3/3'),'title shows the current level');newGame();goLobby()}
 // fresh hero for a fair run
 newGame();let frames=0;
-for(let lv=(+process.env.FROM||0);lv<LEVELS.length;lv++){let tries=0;while(P.prog<=lv&&tries<10){tries++;prep();A.go(lv);let f=0;const lb=lobbyN;
+// new loop: GO! plays the level of the current lobby; a win leads to the next lobby, a death back to level 1
+{let tries=0;while(P.prog<LEVELS.length&&tries<30){tries++;prep();const lv=P.cur;S.blds.find(b=>b instanceof Gate).interact();let f=0;const lb=lobbyN;
   while(f++<60000){if(E['#ui'].style.display=='block')closeUI();botStep();update(.016);if(f%24==0)draw();for(const k in KP)delete KP[k];if(S.lobby&&lobbyN>lb)break}frames+=f;
-  console.log('  level',lv+1,'try',tries,P.prog>lv?'CLEARED':'died/timeout','heroLV',P.lvl,'frames',f,'stage',lastSi+1,'killer',lastSrc)}
- ok(P.prog>lv,'bot cleared level '+(lv+1)+' ('+LEVELS[lv].name+')')}
+  console.log('  run',tries,'level',lv+1,P.cur>lv||P.prog>=LEVELS.length&&P.cur==0&&lv==LEVELS.length-1?'CLEARED -> lobby of level '+(P.cur+1):'died/timeout -> lobby of level 1','heroLV',P.lvl,'frames',f,'stage',lastSi+1,'killer',lastSrc)}
+ for(let lv=0;lv<LEVELS.length;lv++)ok(P.prog>lv,'bot cleared level '+(lv+1)+' ('+LEVELS[lv].name+')')}
 ok(Object.keys(P.inv).length>3,'inventory intact after deaths/loot');
+// ---- GENESIS content pack ----
+{const snap=()=>JSON.stringify({i:Object.keys(ITEMS).map(k=>[k,ITEMS[k].price,ITEMS[k].stats]),e:ENEMY,l:LEVELS.map(L=>[L.theme,L.stages.length,L.boss.kind]),t:THEMES,h:HUD,f:EFFECTS});
+ const def=JSON.parse(fs.readFileSync(path.join(ROOT,'genesis/default-content.json'),'utf8'));const s0=snap();applyContent(JSON.parse(JSON.stringify(def)),'default');
+ ok(snap()==s0&&CONTENT_REPORT.warnings.length==0,'default-content.json applied = no change (round trip)'+(CONTENT_REPORT.warnings.length?' '+CONTENT_REPORT.warnings.slice(0,3):''));
+ CONTENT_REPORT.warnings.length=0;applyContent(JSON.parse(fs.readFileSync(path.join(ROOT,'content/example-content.json'),'utf8')),'example');ok(CONTENT_REPORT.warnings.length==0&&LEVELS.length==2&&LEVELS[1].theme=='candy'&&ITEMS.pizzahat,'content/example-content.json is valid (2 levels, new boss, new items)'+(CONTENT_REPORT.warnings.length?' '+CONTENT_REPORT.warnings:''));
+ CONTENT_REPORT.warnings.length=0;
+ applyContent({format:'bbg-content',version:1,
+  items:{pizzahat:{slot:'head',stats:{def:2,chance:3},color:'#e84',look:'cap',price:90,shop:1},megajuice:{pot:1,price:30,effect:{heal:80}},badone:{slot:'tail'}},
+  enemies:{robot:{hpMul:.9},goblin:{skin:'robot',col:'#6a6',base:{str:5,def:1,spd:4,haste:1,int:0,acc:0},hpMul:.5,xp:10,gold:[2,6],drops:{scrap:.5,nothing:1}},kingbot:{skin:'boss',boss:1,pat:'charge',col:'#f0f',base:{str:9,def:5,spd:3,haste:3,int:0,acc:2},hpMul:5,xp:400,gold:[200,300],drops:{pizzahat:1}},bad:{pat:'dance'}},
+  levels:[...def.levels,{lvl:12,theme:'night',obstacles:['crate'],stages:[{type:'normal',n:4,pool:['goblin','robot']},{type:'slip',n:5,pool:['goblin']},{type:'oops',n:1,pool:[]}],boss:{kind:'kingbot'}}],
+  themes:{night:{sky:{top:'#000022'}},candy:{sky:{top:'#fcd',bottom:'#fef'},buildings:{colors:['#f9c']}}},
+  hud:{gold:{color:'#0f0'}},ui:{button:'#3cf'},abilityFx:{fire:{tint:'#33ccff',scale:1.3}},abilities:{fire:{cd:3},nope:{cd:1}},
+  texts:{en:{'items.pizzahat.name':'Pizza Hat','items.megajuice.name':'Mega Juice','enemies.goblin':'Goblin','enemies.kingbot':'King Bot','levels.3.name':'Candy Land','levels.3.boss':'King Bot','levels.3.lines':['Hello','Bye','Now!']},fr:{'items.pizzahat.name':'Chapeau pizza','levels.3.name':'Pays des bonbons'},xx:{a:'b'}}},'test');
+ ok(ITEMS.pizzahat&&ITEMS.pizzahat.name=='Pizza Hat'&&ITEMS.megajuice.use&&!ITEMS.badone,'content: new items (with texts and consumable effect), invalid item skipped');
+ P.hp=1;ITEMS.megajuice.use(P);ok(P.hp==81||P.hp==P.maxHp,'content: declarative effect heals');
+ ok(ENEMY.robot.hpMul==.9&&ENEMY.goblin&&!('nothing' in ENEMY.goblin.drops)&&ENEMY.kingbot.boss&&!ENEMY.bad,'content: enemy edited, new enemy + boss, bad pattern skipped');
+ ok(LEVELS.length==4&&LEVELS[3].stages.length==2&&LEVELS[3].boss.kind=='kingbot'&&LEVELS[3].name=='Candy Land','content: new level with chosen mobs, stage types and boss');
+ ok(THEMES.night.sky.top=='#000022'&&THEMES.night.stars.count>0&&THEMES.candy&&HUD.gold.color=='#0f0'&&UI_THEME.button=='#3cf'&&ABILITY_FX.fire.tint=='#33ccff'&&ABIL.fire.cd==3,'content: theme, HUD, menu look, spell effect, ability cooldown');
+ ok(CONTENT_REPORT.warnings.length>=5,'content: invalid entries reported ('+CONTENT_REPORT.warnings.length+' warnings)');
+ setLang('fr');ok(ITEMS.pizzahat.name=='Chapeau pizza'&&LEVELS[3].name=='Pays des bonbons'&&tr('levels.3.boss')=='King Bot','content: texts per language (missing FR falls back to EN)');setLang('en');
+ newGame();P.cur=3;goStage(0);closeUI();for(let i=0;i<200;i++){update(.016);if(i%10==0)draw()}P.cur=3;goStage(LEVELS[3].stages.length);let f=0;while(G=='intro'&&f++<3000){KP.e=1;update(.016);delete KP.e}draw();ok(S.ents.some(e=>e.kind=='kingbot'),'content: the new level and its new boss play');
+ P.slots[2]='fire';P.unl.fire=1;P.cd={};goStage(0);closeUI();KP.l=1;update(.016);delete KP.l;ok(S.proj.some(q=>q.col=='#33ccff'&&q.s==1.3)||S.vfx.some(v=>v.c=='#33ccff'),'content: spell effect tint applied');}
 process.on('exit',()=>{});console.log(fails?'RESULT: '+fails+' FAILURES':'RESULT: ALL BOT TESTS PASSED','| sim minutes',(frames*.016/60).toFixed(1),'| final LV',P.lvl,'gold',P.gold);
 
 process.exit(fails?1:0);

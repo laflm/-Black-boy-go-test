@@ -1,0 +1,6205 @@
+{
+ "format": "genesis-adapter",
+ "version": 3,
+ "game": "black-boy-go",
+ "pack": {
+  "format": "bbg-pack",
+  "version": 1,
+  "manifest": "pack.json",
+  "installPath": "sprites/",
+  "manifestShape": {
+   "sheets": "key -> PNG (grid sprites: characters and gear)",
+   "sprites": "key -> PNG (single images and strips: icons, buildings, obstacles, effects, backgrounds)",
+   "anims": "optional {sheetKey:{anim:{row,n,fps}}}",
+   "dims": "optional {sheetKey:{fw,fh,ax,ay}}"
+  },
+  "imageLayout": "grid sheets: one row per animation, frame 0 on the left, frames face RIGHT; strips: square frames left to right; single: one image",
+  "missing": "any missing key or file falls back to the drawing made in code"
+ },
+ "character": {
+  "frameWidth": 260,
+  "frameHeight": 200,
+  "columns": 6,
+  "rows": 4,
+  "animations": {
+   "idle": {
+    "row": 0,
+    "frames": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fps": 6
+   },
+   "walk": {
+    "row": 1,
+    "frames": [
+     0,
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "fps": 10
+   },
+   "attack": {
+    "row": 2,
+    "frames": [
+     0,
+     1,
+     2,
+     3
+    ],
+    "fps": 14
+   },
+   "hurt": {
+    "row": 3,
+    "frames": [
+     0,
+     1
+    ],
+    "fps": 8
+   }
+  },
+  "anchorPx": [
+   130,
+   180
+  ]
+ },
+ "layers": [
+  {
+   "slot": "foot",
+   "source": "equipped item",
+   "keyPattern": "item_<itemId>",
+   "drawnOn": "hero"
+  },
+  {
+   "slot": "body",
+   "source": "equipped item",
+   "keyPattern": "item_<itemId>",
+   "drawnOn": "hero"
+  },
+  {
+   "slot": "talisman",
+   "source": "equipped item",
+   "keyPattern": "item_<itemId>",
+   "drawnOn": "hero"
+  },
+  {
+   "slot": "head",
+   "source": "equipped item",
+   "keyPattern": "item_<itemId>",
+   "drawnOn": "hero"
+  },
+  {
+   "slot": "shield",
+   "source": "equipped item",
+   "keyPattern": "item_<itemId>",
+   "drawnOn": "hero"
+  },
+  {
+   "slot": "weapon",
+   "source": "equipped item",
+   "keyPattern": "item_<itemId>",
+   "drawnOn": "hero"
+  }
+ ],
+ "slots": [
+  "weapon",
+  "shield",
+  "head",
+  "body",
+  "foot",
+  "talisman"
+ ],
+ "sprites": [
+  {
+   "key": "hero",
+   "file": "hero_sheet.png",
+   "category": "character",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Hero BARE body (no gear), facing right."
+  },
+  {
+   "key": "citizen",
+   "file": "citizen_sheet.png",
+   "category": "character",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Hypnotised citizen (red eyes, antenna), facing right."
+  },
+  {
+   "key": "robot",
+   "file": "robot_sheet.png",
+   "category": "character",
+   "frameWidth": 160,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    80,
+    180
+   ],
+   "notes": "SYS robot, white: the game tints colour variants."
+  },
+  {
+   "key": "flyer",
+   "file": "flyer_sheet.png",
+   "category": "character",
+   "frameWidth": 140,
+   "frameHeight": 120,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.8333
+   ],
+   "anchorPx": [
+    70,
+    100
+   ],
+   "notes": "Flying robot (wings), facing right."
+  },
+  {
+   "key": "pinata",
+   "file": "pinata_sheet.png",
+   "category": "character",
+   "frameWidth": 120,
+   "frameHeight": 140,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.8571
+   ],
+   "anchorPx": [
+    60,
+    120
+   ],
+   "notes": "Pinata-Bot for the bonus stage."
+  },
+  {
+   "key": "boss",
+   "file": "boss_sheet.png",
+   "category": "character",
+   "frameWidth": 260,
+   "frameHeight": 260,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9038
+   ],
+   "anchorPx": [
+    130,
+    235
+   ],
+   "notes": "Boss robot, facing right. Can have extra rows \"intro\" and \"cast\" (see content.anims)."
+  },
+  {
+   "key": "item_sword",
+   "file": "gear/item_sword.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"sword\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_goldsword",
+   "file": "gear/item_goldsword.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"goldsword\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_sunblade",
+   "file": "gear/item_sunblade.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"sunblade\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_stormrod",
+   "file": "gear/item_stormrod.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"stormrod\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_voidlance",
+   "file": "gear/item_voidlance.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"voidlance\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_wshield",
+   "file": "gear/item_wshield.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"wshield\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_bshield",
+   "file": "gear/item_bshield.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"bshield\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_cap",
+   "file": "gear/item_cap.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"cap\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_helm",
+   "file": "gear/item_helm.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"helm\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_tunic",
+   "file": "gear/item_tunic.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"tunic\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_plate",
+   "file": "gear/item_plate.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"plate\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_boots",
+   "file": "gear/item_boots.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"boots\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_greaves",
+   "file": "gear/item_greaves.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"greaves\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_charm",
+   "file": "gear/item_charm.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"charm\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_clover",
+   "file": "gear/item_clover.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"clover\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_axe",
+   "file": "gear/item_axe.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"axe\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_katana",
+   "file": "gear/item_katana.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"katana\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_wand",
+   "file": "gear/item_wand.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"wand\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_vampfang",
+   "file": "gear/item_vampfang.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"vampfang\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_meteorstaff",
+   "file": "gear/item_meteorstaff.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"meteorstaff\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_tower",
+   "file": "gear/item_tower.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"tower\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_lid",
+   "file": "gear/item_lid.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"lid\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_crown",
+   "file": "gear/item_crown.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"crown\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_wizhat",
+   "file": "gear/item_wizhat.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"wizhat\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_visor",
+   "file": "gear/item_visor.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"visor\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_hoodie",
+   "file": "gear/item_hoodie.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"hoodie\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_cape",
+   "file": "gear/item_cape.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"cape\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_robe",
+   "file": "gear/item_robe.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"robe\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_rocket",
+   "file": "gear/item_rocket.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"rocket\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_slippers",
+   "file": "gear/item_slippers.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"slippers\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_rabbit",
+   "file": "gear/item_rabbit.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"rabbit\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_amulet",
+   "file": "gear/item_amulet.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"amulet\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_dice",
+   "file": "gear/item_dice.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"dice\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_mace",
+   "file": "gear/item_mace.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"mace\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_rapier",
+   "file": "gear/item_rapier.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"rapier\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_riot",
+   "file": "gear/item_riot.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"riot\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_mirror",
+   "file": "gear/item_mirror.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"mirror\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_phones",
+   "file": "gear/item_phones.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"phones\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_icecrown",
+   "file": "gear/item_icecrown.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"icecrown\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_neonjacket",
+   "file": "gear/item_neonjacket.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"neonjacket\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_frostplate",
+   "file": "gear/item_frostplate.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"frostplate\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_neonkicks",
+   "file": "gear/item_neonkicks.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"neonkicks\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_mecha",
+   "file": "gear/item_mecha.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"mecha\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_gearheart",
+   "file": "gear/item_gearheart.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"gearheart\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_quantum",
+   "file": "gear/item_quantum.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"quantum\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_cryocore",
+   "file": "gear/item_cryocore.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"cryocore\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_megahelm",
+   "file": "gear/item_megahelm.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"megahelm\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_megaplate",
+   "file": "gear/item_megaplate.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"megaplate\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_sewerhat",
+   "file": "gear/item_sewerhat.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"sewerhat\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_sewercoat",
+   "file": "gear/item_sewercoat.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"sewercoat\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_ceohat",
+   "file": "gear/item_ceohat.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"ceohat\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "item_ceosuit",
+   "file": "gear/item_ceosuit.png",
+   "category": "gear",
+   "frameWidth": 260,
+   "frameHeight": 200,
+   "columns": 6,
+   "rows": 4,
+   "layout": "grid",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 6
+    },
+    "walk": {
+     "row": 1,
+     "frames": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5
+     ],
+     "fps": 10
+    },
+    "attack": {
+     "row": 2,
+     "frames": [
+      0,
+      1,
+      2,
+      3
+     ],
+     "fps": 14
+    },
+    "hurt": {
+     "row": 3,
+     "frames": [
+      0,
+      1
+     ],
+     "fps": 8
+    }
+   },
+   "anchor": [
+    0.5,
+    0.9
+   ],
+   "anchorPx": [
+    130,
+    180
+   ],
+   "notes": "Overlay of item \"ceosuit\" drawn on the hero grid: only the pixels the item adds."
+  },
+  {
+   "key": "icon_sword",
+   "file": "icons/sword.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"sword\"."
+  },
+  {
+   "key": "icon_goldsword",
+   "file": "icons/goldsword.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"goldsword\"."
+  },
+  {
+   "key": "icon_sunblade",
+   "file": "icons/sunblade.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"sunblade\"."
+  },
+  {
+   "key": "icon_stormrod",
+   "file": "icons/stormrod.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"stormrod\"."
+  },
+  {
+   "key": "icon_voidlance",
+   "file": "icons/voidlance.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"voidlance\"."
+  },
+  {
+   "key": "icon_wshield",
+   "file": "icons/wshield.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"wshield\"."
+  },
+  {
+   "key": "icon_bshield",
+   "file": "icons/bshield.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"bshield\"."
+  },
+  {
+   "key": "icon_cap",
+   "file": "icons/cap.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"cap\"."
+  },
+  {
+   "key": "icon_helm",
+   "file": "icons/helm.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"helm\"."
+  },
+  {
+   "key": "icon_tunic",
+   "file": "icons/tunic.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"tunic\"."
+  },
+  {
+   "key": "icon_plate",
+   "file": "icons/plate.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"plate\"."
+  },
+  {
+   "key": "icon_boots",
+   "file": "icons/boots.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"boots\"."
+  },
+  {
+   "key": "icon_greaves",
+   "file": "icons/greaves.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"greaves\"."
+  },
+  {
+   "key": "icon_charm",
+   "file": "icons/charm.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"charm\"."
+  },
+  {
+   "key": "icon_clover",
+   "file": "icons/clover.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"clover\"."
+  },
+  {
+   "key": "icon_axe",
+   "file": "icons/axe.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"axe\"."
+  },
+  {
+   "key": "icon_katana",
+   "file": "icons/katana.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"katana\"."
+  },
+  {
+   "key": "icon_wand",
+   "file": "icons/wand.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"wand\"."
+  },
+  {
+   "key": "icon_vampfang",
+   "file": "icons/vampfang.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"vampfang\"."
+  },
+  {
+   "key": "icon_meteorstaff",
+   "file": "icons/meteorstaff.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"meteorstaff\"."
+  },
+  {
+   "key": "icon_tower",
+   "file": "icons/tower.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"tower\"."
+  },
+  {
+   "key": "icon_lid",
+   "file": "icons/lid.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"lid\"."
+  },
+  {
+   "key": "icon_crown",
+   "file": "icons/crown.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"crown\"."
+  },
+  {
+   "key": "icon_wizhat",
+   "file": "icons/wizhat.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"wizhat\"."
+  },
+  {
+   "key": "icon_visor",
+   "file": "icons/visor.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"visor\"."
+  },
+  {
+   "key": "icon_hoodie",
+   "file": "icons/hoodie.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"hoodie\"."
+  },
+  {
+   "key": "icon_cape",
+   "file": "icons/cape.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"cape\"."
+  },
+  {
+   "key": "icon_robe",
+   "file": "icons/robe.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"robe\"."
+  },
+  {
+   "key": "icon_rocket",
+   "file": "icons/rocket.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"rocket\"."
+  },
+  {
+   "key": "icon_slippers",
+   "file": "icons/slippers.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"slippers\"."
+  },
+  {
+   "key": "icon_rabbit",
+   "file": "icons/rabbit.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"rabbit\"."
+  },
+  {
+   "key": "icon_amulet",
+   "file": "icons/amulet.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"amulet\"."
+  },
+  {
+   "key": "icon_dice",
+   "file": "icons/dice.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"dice\"."
+  },
+  {
+   "key": "icon_mace",
+   "file": "icons/mace.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"mace\"."
+  },
+  {
+   "key": "icon_rapier",
+   "file": "icons/rapier.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"rapier\"."
+  },
+  {
+   "key": "icon_riot",
+   "file": "icons/riot.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"riot\"."
+  },
+  {
+   "key": "icon_mirror",
+   "file": "icons/mirror.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"mirror\"."
+  },
+  {
+   "key": "icon_phones",
+   "file": "icons/phones.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"phones\"."
+  },
+  {
+   "key": "icon_icecrown",
+   "file": "icons/icecrown.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"icecrown\"."
+  },
+  {
+   "key": "icon_neonjacket",
+   "file": "icons/neonjacket.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"neonjacket\"."
+  },
+  {
+   "key": "icon_frostplate",
+   "file": "icons/frostplate.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"frostplate\"."
+  },
+  {
+   "key": "icon_neonkicks",
+   "file": "icons/neonkicks.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"neonkicks\"."
+  },
+  {
+   "key": "icon_mecha",
+   "file": "icons/mecha.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"mecha\"."
+  },
+  {
+   "key": "icon_gearheart",
+   "file": "icons/gearheart.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"gearheart\"."
+  },
+  {
+   "key": "icon_quantum",
+   "file": "icons/quantum.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"quantum\"."
+  },
+  {
+   "key": "icon_cryocore",
+   "file": "icons/cryocore.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"cryocore\"."
+  },
+  {
+   "key": "icon_potion_luck",
+   "file": "icons/potion_luck.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_luck\"."
+  },
+  {
+   "key": "icon_potion_mega",
+   "file": "icons/potion_mega.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_mega\"."
+  },
+  {
+   "key": "icon_elixir",
+   "file": "icons/elixir.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"elixir\"."
+  },
+  {
+   "key": "icon_megahelm",
+   "file": "icons/megahelm.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"megahelm\"."
+  },
+  {
+   "key": "icon_megaplate",
+   "file": "icons/megaplate.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"megaplate\"."
+  },
+  {
+   "key": "icon_sewerhat",
+   "file": "icons/sewerhat.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"sewerhat\"."
+  },
+  {
+   "key": "icon_sewercoat",
+   "file": "icons/sewercoat.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"sewercoat\"."
+  },
+  {
+   "key": "icon_ceohat",
+   "file": "icons/ceohat.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"ceohat\"."
+  },
+  {
+   "key": "icon_ceosuit",
+   "file": "icons/ceosuit.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"ceosuit\"."
+  },
+  {
+   "key": "icon_potion_haste",
+   "file": "icons/potion_haste.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_haste\"."
+  },
+  {
+   "key": "icon_potion_big",
+   "file": "icons/potion_big.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_big\"."
+  },
+  {
+   "key": "icon_potion_def",
+   "file": "icons/potion_def.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_def\"."
+  },
+  {
+   "key": "icon_potion_int",
+   "file": "icons/potion_int.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_int\"."
+  },
+  {
+   "key": "icon_potion_hp",
+   "file": "icons/potion_hp.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_hp\"."
+  },
+  {
+   "key": "icon_potion_str",
+   "file": "icons/potion_str.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_str\"."
+  },
+  {
+   "key": "icon_potion_spd",
+   "file": "icons/potion_spd.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"potion_spd\"."
+  },
+  {
+   "key": "icon_core",
+   "file": "icons/core.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"core\"."
+  },
+  {
+   "key": "icon_core2",
+   "file": "icons/core2.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"core2\"."
+  },
+  {
+   "key": "icon_core3",
+   "file": "icons/core3.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"core3\"."
+  },
+  {
+   "key": "icon_scrap",
+   "file": "icons/scrap.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"scrap\"."
+  },
+  {
+   "key": "icon_cog",
+   "file": "icons/cog.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"cog\"."
+  },
+  {
+   "key": "icon_chip",
+   "file": "icons/chip.png",
+   "category": "icon",
+   "frameWidth": 64,
+   "frameHeight": 64,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0,
+    0
+   ],
+   "anchorPx": [
+    0,
+    0
+   ],
+   "notes": "Menu icon of item \"chip\"."
+  },
+  {
+   "key": "shop",
+   "file": "buildings/shop.png",
+   "category": "building",
+   "frameWidth": 280,
+   "frameHeight": 380,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0.5,
+    1
+   ],
+   "anchorPx": [
+    140,
+    380
+   ],
+   "notes": "Building \"shop\", centred, bottom edge slightly below the ground line."
+  },
+  {
+   "key": "arcade",
+   "file": "buildings/arcade.png",
+   "category": "building",
+   "frameWidth": 280,
+   "frameHeight": 380,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0.5,
+    1
+   ],
+   "anchorPx": [
+    140,
+    380
+   ],
+   "notes": "Building \"arcade\", centred, bottom edge slightly below the ground line."
+  },
+  {
+   "key": "house",
+   "file": "buildings/house.png",
+   "category": "building",
+   "frameWidth": 280,
+   "frameHeight": 380,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0.5,
+    1
+   ],
+   "anchorPx": [
+    140,
+    380
+   ],
+   "notes": "Building \"house\", centred, bottom edge slightly below the ground line."
+  },
+  {
+   "key": "gate",
+   "file": "buildings/gate.png",
+   "category": "building",
+   "frameWidth": 240,
+   "frameHeight": 380,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0.5,
+    1
+   ],
+   "anchorPx": [
+    120,
+    380
+   ],
+   "notes": "Building \"gate\", centred, bottom edge slightly below the ground line."
+  },
+  {
+   "key": "church",
+   "file": "buildings/church.png",
+   "category": "building",
+   "frameWidth": 300,
+   "frameHeight": 320,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0.5,
+    1
+   ],
+   "anchorPx": [
+    150,
+    320
+   ],
+   "notes": "Building \"church\", centred, bottom edge slightly below the ground line."
+  },
+  {
+   "key": "forge",
+   "file": "buildings/forge.png",
+   "category": "building",
+   "frameWidth": 300,
+   "frameHeight": 340,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0.5,
+    1
+   ],
+   "anchorPx": [
+    150,
+    340
+   ],
+   "notes": "Building \"forge\", centred, bottom edge slightly below the ground line."
+  },
+  {
+   "key": "chest",
+   "file": "buildings/chest.png",
+   "category": "building",
+   "frameWidth": 152,
+   "frameHeight": 140,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0.5,
+    1
+   ],
+   "anchorPx": [
+    76,
+    140
+   ],
+   "notes": "Building \"chest\", centred, bottom edge slightly below the ground line."
+  },
+  {
+   "key": "chest_open",
+   "file": "buildings/chest_open.png",
+   "category": "building",
+   "frameWidth": 152,
+   "frameHeight": 140,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "animations": {
+    "idle": {
+     "row": 0,
+     "frames": [
+      0
+     ],
+     "fps": 1
+    }
+   },
+   "anchor": [
+    0.5,
+    1
+   ],
+   "anchorPx": [
+    76,
+    140
+   ],
+   "notes": "Building \"chest_open\", centred, bottom edge slightly below the ground line."
+  }
+ ],
+ "optionalSprites": [
+  {
+   "key": "obstacle_crate",
+   "file": null,
+   "category": "obstacle",
+   "frameWidth": 86,
+   "frameHeight": 140,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "anchor": [
+    0.5,
+    1
+   ],
+   "notes": "Barrier \"crate\" covering the 3 walking lanes (1 hit(s) to break). Bottom = front lane."
+  },
+  {
+   "key": "obstacle_barricade",
+   "file": null,
+   "category": "obstacle",
+   "frameWidth": 90,
+   "frameHeight": 140,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "anchor": [
+    0.5,
+    1
+   ],
+   "notes": "Barrier \"barricade\" covering the 3 walking lanes (2 hit(s) to break). Bottom = front lane."
+  },
+  {
+   "key": "obstacle_wall",
+   "file": null,
+   "category": "obstacle",
+   "frameWidth": 94,
+   "frameHeight": 140,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "anchor": [
+    0.5,
+    1
+   ],
+   "notes": "Barrier \"wall\" covering the 3 walking lanes (3 hit(s) to break). Bottom = front lane."
+  },
+  {
+   "key": "fx_slash",
+   "file": null,
+   "category": "effect",
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "columns": 8,
+   "rows": 1,
+   "layout": "strip",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "notes": "Effect \"slash\": horizontal strip of square frames played over the effect duration, centred on the hit point."
+  },
+  {
+   "key": "fx_ring",
+   "file": null,
+   "category": "effect",
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "columns": 8,
+   "rows": 1,
+   "layout": "strip",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "notes": "Effect \"ring\": horizontal strip of square frames played over the effect duration, centred on the hit point."
+  },
+  {
+   "key": "fx_burst",
+   "file": null,
+   "category": "effect",
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "columns": 8,
+   "rows": 1,
+   "layout": "strip",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "notes": "Effect \"burst\": horizontal strip of square frames played over the effect duration, centred on the hit point."
+  },
+  {
+   "key": "fx_plus",
+   "file": null,
+   "category": "effect",
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "columns": 8,
+   "rows": 1,
+   "layout": "strip",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "notes": "Effect \"plus\": horizontal strip of square frames played over the effect duration, centred on the hit point."
+  },
+  {
+   "key": "fx_bolt",
+   "file": null,
+   "category": "effect",
+   "frameWidth": 128,
+   "frameHeight": 128,
+   "columns": 8,
+   "rows": 1,
+   "layout": "strip",
+   "anchor": [
+    0.5,
+    0.5
+   ],
+   "notes": "Effect \"bolt\": horizontal strip of square frames played over the effect duration, centred on the hit point."
+  },
+  {
+   "key": "<theme sky image>",
+   "file": null,
+   "category": "background",
+   "frameWidth": 800,
+   "frameHeight": 385,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "anchor": [
+    0,
+    0
+   ],
+   "notes": "Any sprite key put in content.themes.<name>.sky.image replaces the sky gradient (stretched to the screen)."
+  },
+  {
+   "key": "<theme buildings image>",
+   "file": null,
+   "category": "background",
+   "frameWidth": 800,
+   "frameHeight": 200,
+   "columns": 1,
+   "rows": 1,
+   "layout": "single",
+   "anchor": [
+    0,
+    1
+   ],
+   "notes": "Any sprite key put in content.themes.<name>.buildings.image is repeated as the far buildings row (parallax)."
+  }
+ ],
+ "content": {
+  "format": "bbg-content",
+  "version": 1,
+  "installPath": "content/content.json",
+  "tryUrl": "?content=<url of a json>",
+  "default": "genesis/default-content.json",
+  "rule": "every section is optional and merged over the game data; unknown or invalid entries are skipped with a console warning",
+  "schema": {
+   "items": {
+    "key": "item id (lowercase, no spaces)",
+    "fields": {
+     "slot": "enum slots | absent = not equippable",
+     "stats": "{stat:number} (enum stats)",
+     "color": "#rrggbb (drawn gear)",
+     "look": "enum looks.<slot>",
+     "price": "number (gold)",
+     "shop": "1 = sold in shops",
+     "set": "boss set id",
+     "abil": "enum abilities (granted while equipped)",
+     "pot": "1 = consumable",
+     "effect": "{heal:number|\"full\", buff:{stat|\"all\":number}, time:seconds}",
+     "mat": "1 = crafting material"
+    },
+    "texts": "items.<id>.name, items.<id>.desc",
+    "sprites": "item_<id> (gear grid, if equippable), icon_<id> (64x64)"
+   },
+   "removeItems": "[item ids] removed from the game",
+   "enemies": {
+    "key": "enemy id",
+    "fields": {
+     "skin": "enum skins (or a sheet key of the pack)",
+     "col": "#rrggbb tint",
+     "base": "{str,def,spd,haste,int,acc}",
+     "hpMul": "number (HP multiplier)",
+     "xp": "number",
+     "gold": "[min,max]",
+     "drops": "{itemId:chance 0..1}",
+     "pat": "enum patterns (behaviour / boss attacks)",
+     "boss": "1 = boss (big HP bar, intro, ends the level)",
+     "ranged": "1 = shoots",
+     "guard": "1 = blocks frontal hits",
+     "split": "1 = splits on death",
+     "sc": "size multiplier"
+    },
+    "texts": "enemies.<id> (name); boss lines: levels.<index>.lines"
+   },
+   "removeEnemies": "[enemy ids]",
+   "sets": {
+    "key": "set id",
+    "fields": {
+     "abil": "enum abilities (set skill on the special key)",
+     "core": "item id needed at the forge for the set pieces"
+    },
+    "texts": "sets.<id>"
+   },
+   "itemCores": "{itemId: core item id} (boss weapons that are not in a set)",
+   "recipes": "[{out:itemId, lv:bosses beaten needed, need:{itemId:count}}] (replaces the list)",
+   "levels": {
+    "type": "list (replaces the built-in levels; order = play order)",
+    "fields": {
+     "lvl": "enemy level of stage 1",
+     "theme": "enum themes",
+     "obstacles": "[enum obstacles] allowed barrier types",
+     "stages": "[{type: enum stageTypes, n: enemy count, pool: [enemy ids] | null (bonus stages), len: px (optional), shop: 1 (optional)}]",
+     "boss": "{kind: enemy id with boss:1}"
+    },
+    "texts": "levels.<index>.name, levels.<index>.boss, levels.<index>.lines (list)"
+   },
+   "themes": {
+    "key": "theme id",
+    "fields": {
+     "sky": "{top,bottom (#colors), image (sprite key, optional)}",
+     "stars": "{count,color,minSize,maxSize,twinkle,area 0..1,parallax}",
+     "moon": "{x,y,r,color,glow} | null",
+     "buildings": "{colors:[...],windows,trim|null,count,spacing,width,minHeight,heightVariation,parallax,image (optional)}",
+     "ground": "{color,line,marks,top}"
+    }
+   },
+   "obstacles": {
+    "key": "barrier type",
+    "fields": {
+     "hits": "1..3",
+     "width": "px",
+     "gold": "[min,max] per coin (3 coins)",
+     "colors": "{body,dark,stripe,post,bolt,edge} (drawing)"
+    },
+    "sprites": "obstacle_<type>"
+   },
+   "obstacleRules": "{chance (one barrier per normal stage), secondChance, longStage (px)}",
+   "effects": {
+    "key": "enum effectKinds + projectile",
+    "fields": "numbers / colours of each drawing (see default-content)",
+    "sprites": "fx_<kind>"
+   },
+   "abilityFx": {
+    "key": "ability id",
+    "fields": {
+     "tint": "#color (all effects + projectiles of the spell)",
+     "scale": "size multiplier",
+     "speed": "animation speed multiplier",
+     "sprite": "sprite key drawn instead of each effect",
+     "projectileSprite": "sprite key of the spell projectiles"
+    }
+   },
+   "abilities": {
+    "key": "ability id (existing only: behaviours are code)",
+    "fields": {
+     "icon": "emoji",
+     "cd": "cooldown seconds"
+    },
+    "texts": "abilities.<id>.name, abilities.<id>.desc, tree.<id>"
+   },
+   "hud": "canvas HUD layout: every element {show,x,y,w,h,size,colors}; negative x/y = from the right/bottom edge (800x450 screen)",
+   "ui": "menu look: {button,buttonText,buttonDanger,outline,buttonRadius,panelRadius,panelBorder,titleLine,focus,rarity[4]}",
+   "identity": "{title,titleLines[2],titleColors[2],colors:{bg,fg,panel,accent,titleSkyTop,titleSkyBottom,titleGround},fonts:{title,body}}",
+   "bossIntro": "{slamAt,shake,flash,textAt,typeSpeed,bossScale,breathe,anim}",
+   "anims": "{sheetKey:{animName:{row,n (frames),fps}}} per-sheet animations (animStates: idle walk attack hurt intro cast)",
+   "texts": "{language:{\"flat.key\":\"text\"}} every text of the game (menus, items, enemies, dialogues, jokes, hints); {name} placeholders must stay"
+  },
+  "enums": {
+   "slots": [
+    "weapon",
+    "shield",
+    "head",
+    "body",
+    "foot",
+    "talisman"
+   ],
+   "stats": [
+    "str",
+    "def",
+    "spd",
+    "haste",
+    "int",
+    "acc",
+    "chance"
+   ],
+   "stageTypes": [
+    "normal",
+    "pinata",
+    "rain",
+    "slip",
+    "conveyor",
+    "hazard"
+   ],
+   "bonusStageTypes": [
+    "pinata",
+    "rain",
+    "slip"
+   ],
+   "patterns": [
+    "mega",
+    "charge",
+    "ceo",
+    "fly",
+    "bomber",
+    "bomb",
+    "medic",
+    "wander"
+   ],
+   "skins": [
+    "flyer",
+    "pinata",
+    "hero",
+    "robot",
+    "boss",
+    "citizen"
+   ],
+   "abilities": [
+    "melee",
+    "block",
+    "magic",
+    "dash",
+    "heal",
+    "storm",
+    "voidpull",
+    "fire",
+    "whirl",
+    "quake",
+    "freeze",
+    "nova",
+    "rage",
+    "adren",
+    "meteor",
+    "drain",
+    "shockwave",
+    "bubble",
+    "snipe",
+    "chain",
+    "lifesong",
+    "timewarp",
+    "dodge",
+    "orbital",
+    "flood",
+    "takeover"
+   ],
+   "effectKinds": [
+    "slash",
+    "ring",
+    "burst",
+    "plus",
+    "bolt"
+   ],
+   "themes": [
+    "day",
+    "sewer",
+    "tower",
+    "night"
+   ],
+   "obstacles": [
+    "crate",
+    "barricade",
+    "wall"
+   ],
+   "languages": [
+    "en",
+    "fr"
+   ],
+   "animStates": [
+    "idle",
+    "walk",
+    "attack",
+    "hurt",
+    "intro",
+    "cast"
+   ],
+   "looks": {
+    "head": [
+     "cap",
+     "helm",
+     "crown",
+     "cone",
+     "megahead",
+     "sewerhat",
+     "ceohat",
+     "visor",
+     "phones"
+    ],
+    "body": [
+     "plain",
+     "cape",
+     "megaplate",
+     "sewercoat",
+     "ceosuit"
+    ],
+    "shield": [
+     "kite",
+     "round"
+    ],
+    "weapon": [
+     "sword",
+     "sun",
+     "bolt",
+     "lance",
+     "axe",
+     "wand"
+    ]
+   }
+  }
+ },
+ "texts": {
+  "languages": [
+   "en",
+   "fr"
+  ],
+  "files": "src/i18n/lang/<code>.js",
+  "editableIn": "content.texts"
+ }
+}

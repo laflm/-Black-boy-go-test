@@ -32,7 +32,8 @@ tests/                   bot-test.js (Node), browser-test.js (Playwright), lib/b
 tools/export-sprites.js  regenerates sprites/ from the drawn art
 tools/update-sw.js       refreshes the offline file list of service-worker.js
 tools/make-genesis.js    regenerates genesis/adapter.json
-genesis/                 adapter.json + PATCH_NOTES.md for GENESIS Engine
+genesis/                 adapter.json, default-content.json, PATCH_NOTES.md for GENESIS Engine
+content/                 optional content pack made with GENESIS (content.json) + example
 service-worker.js, manifest.webmanifest, icons/   PWA (offline + install)
 GUIDE_MODIFICATIONS.md   how to change anything, with examples
 DEPLOY.md                hosting notes

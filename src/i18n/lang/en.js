@@ -469,7 +469,6 @@ export const LANG_EN={
    "2": "Amen! HP restored."
   },
   "gateLeaderOnly": "Only the party leader can pick the mission!",
-  "go": "Go!",
   "portalHello": "Step into the portal: create or join a party!",
   "shopHello": "Welcome! Everything is 100% legally obtained scrap.",
   "names": {
@@ -485,7 +484,8 @@ export const LANG_EN={
    "shop": "SHOP",
    "party": "PARTY"
   },
-  "chestOpen": "[{key}] open"
+  "chestOpen": "[{key}] open",
+  "gateNext": "Mission {n}: {level}. Let's go!"
  },
  "combat": {
   "wallSmash": {
@@ -515,11 +515,11 @@ export const LANG_EN={
   "needSet": "Equip a full boss set (3 pieces) to unlock the special skill!"
  },
  "game": {
-  "allLevelsCleared": "LEVEL CLEARED! More levels coming... when the dev adds them to LEVELS[].",
-  "levelCleared": "LEVEL CLEARED!",
-  "rebooted": "You got rebooted! You keep all your loot and gold. The robots keep their dignity.",
+  "allLevelsCleared": "ALL LEVELS CLEARED! The robots reboot... back to level 1 for another round, with all your loot.",
+  "levelCleared": "LEVEL CLEARED! Welcome to the next lobby.",
+  "rebooted": "You got rebooted! Back to the lobby of level 1. You keep all your loot and gold. The robots keep their dignity.",
   "areaClear": "Area clear! Go right, hero →",
-  "lobbyWelcome": "Welcome to Rustville Lobby! Gate = missions, Shop = stuff, Arcade = craft. Also: menu is [{key}].",
+  "lobbyWelcome": "Lobby of {level}! Gate = next mission, Shop = stuff, Arcade = craft. Also: menu is [{key}].",
   "boss": "BOSS",
   "stageOf": "Stage {n}/{total}",
   "stageStart": [
@@ -564,7 +564,7 @@ export const LANG_EN={
   "spareCopy": "1 spare copy",
   "upgraded": "CLANG! Upgraded to +{lvl}.",
   "title": "BLACKSMITH",
-  "help": "Upgrade gear (+15% stats per level, max +10) with gold, or merge a spare copy. Boss gear needs its Core + gold.",
+  "help": "Upgrade ONE item (+15% stats per level, max +10) with gold, or by merging a spare copy into it. Only that copy gets stronger. Boss gear needs its Core + gold.",
   "equipped": "(equipped)",
   "merge": "Merge (1 spare copy)"
  },
@@ -588,7 +588,7 @@ export const LANG_EN={
   "newAsk": "Start a NEW game?<br><small>This will ERASE your saved progress. Do you really want to restart from scratch?</small>",
   "quitAsk": "Leave the game and go back to the main menu?<br><small>Everything not saved (this stage's progress and loot since your last save) will be lost.</small>",
   "continue": "CONTINUE",
-  "mission": "Mission {n}/{total}",
+  "mission": "Level {n}/{total}",
   "newGame": "NEW GAME",
   "fullscreen": "Fullscreen"
  },
@@ -716,9 +716,6 @@ export const LANG_EN={
   "unlockSkill": "Unlock {name}?",
   "raiseStat": "Raise {stat} for {n} pts?",
   "forgeUpgrade": "Upgrade {item} to +{lvl} for {cost}?"
- },
- "gate": {
-  "missions": "Missions"
  },
  "cats": {
   "all": "all",
